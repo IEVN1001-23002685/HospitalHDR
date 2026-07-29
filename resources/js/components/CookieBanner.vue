@@ -84,8 +84,10 @@
 import { ref, computed, onMounted } from 'vue';
 import { useCookies } from '../composables/useCookies.js';
 import { COOKIE_CONFIG, getDefaultConsentState } from '../data/cookieConfig.js';
+import { initializeThirdPartyScripts } from '../utils/cookieLoaders.js';
 
-const { showBanner, acceptAll, rejectAll, saveCustomConsent, isInitialized } = useCookies();
+const GA_ID = 'G-670PPK6R47';
+const { showBanner, acceptAll, rejectAll, saveCustomConsent, isInitialized, consent } = useCookies();
 
 const view = ref('main');
 const customConsent = ref(getDefaultConsentState());
@@ -106,8 +108,16 @@ const toggleExpanded = (type) => {
   }
 };
 
+const loadAnalyticsIfAllowed = () => {
+  if (typeof window === 'undefined' || window.gtag) return;
+  if (consent.value.analytics) {
+    initializeThirdPartyScripts({ googleAnalyticsId: GA_ID });
+  }
+};
+
 const handleAcceptAll = async () => {
   await acceptAll();
+  loadAnalyticsIfAllowed();
 };
 
 const handleRejectAll = async () => {
@@ -116,13 +126,14 @@ const handleRejectAll = async () => {
 
 const handleSaveCustom = async () => {
   await saveCustomConsent(customConsent.value);
+  loadAnalyticsIfAllowed();
   view.value = 'main';
 };
 
 onMounted(() => {
   if (isInitialized.value) {
-
-    customConsent.value = { ...getDefaultConsentState(), ...showBanner.value };
+    customConsent.value = { ...getDefaultConsentState(), ...consent.value };
+    loadAnalyticsIfAllowed();
   }
 });
 </script>
