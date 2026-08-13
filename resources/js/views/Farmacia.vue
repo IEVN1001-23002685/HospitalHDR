@@ -40,7 +40,7 @@
     </section>
     <section class="py-4 md:py-18">
         <article class="grid grid-cols-2 md:grid-cols-3 md:grid-rows-3 place-content-center">
-            <figure class="col-span-2 md:pr-4 md:col-span-1 md:row-span-3 place-content-center">
+            <figure class="col-span-2 md:col-span-1 md:row-span-3 md:pr-4 place-content-center">
                 <header class="text-center md:mb-14">
                     <span class="text-xs font-medium tracking-wide md:text-sm text-plata-700">
                         Medicamentos y promociones de la Farmacia Lucía
@@ -53,32 +53,32 @@
                     class="object-center w-full my-4 rounded-2xl">
             </figure>
             <figure
-                class="w-full row-start-2 bg-plata-100 auto-rows-min md:row-start-auto rounded-tl-2xl md:max-w-120 md:justify-self-end md:place-items-end">
+                class="w-full bg-plata-100 md:col-start-2 md:row-start-1 md:justify-self-end md:place-items-end md:max-w-120 rounded-tl-2xl">
                 <img src="/images/farmacia/medicamentos/etral-etoricoxib-caja-90-mg.jpeg" alt="" width="168"
                     heigth="117" class="object-center w-full p-2 rounded-2xl min-w-42 md:max-w-100">
             </figure>
             <figure
-                class="w-full row-start-2 bg-plata-100 auto-rows-min md:row-start-auto rounded-tr-2xl md:max-w-120 md:justify-self-start md:place-items-start">
+                class="w-full bg-plata-100 md:col-start-3 md:row-start-1 md:justify-self-start md:place-items-start md:max-w-120 rounded-tr-2xl">
                 <img src="/images/farmacia/medicamentos/etral-etoricoxib-caja-120-mg.jpeg" alt="" width="168"
-                    heigth="117" class="object-center w-full p-2 rounded-2xl min-w-42 md:max-w-100 h-">
+                    heigth="117" class="object-center w-full p-2 rounded-2xl min-w-42 md:max-w-100">
             </figure>
             <figure
-                class="w-full row-start-2 bg-plata-100 auto-rows-min md:row-start-auto md:max-w-120 md:justify-self-end md:place-items-end">
+                class="w-full bg-plata-100 md:col-start-2 md:row-start-2 md:justify-self-end md:place-items-end md:max-w-120">
                 <img src="/images/farmacia/medicamentos/dorsal-carisoprodol-meloxicam.jpeg" alt="" width="168"
                     heigth="117" class="object-center w-full p-2 rounded-2xl min-w-42 md:max-w-100">
             </figure>
             <figure
-                class="w-full row-start-2 bg-plata-100 auto-rows-min md:row-start-auto md:max-w-120 md:justify-self-start md:place-items-start">
+                class="w-full bg-plata-100 md:col-start-3 md:row-start-2 md:justify-self-start md:place-items-start md:max-w-120">
                 <img src="/images/farmacia/medicamentos/keral-dexketoprofeno.jpeg" alt="" width="168" heigth="117"
                     class="object-center w-full p-2 rounded-2xl min-w-42 md:max-w-100">
             </figure>
             <figure
-                class="w-full row-start-2 bg-plata-100 auto-rows-min md:row-start-auto md:max-w-120 md:justify-self-end md:place-items-end md:rounded-br-none rounded-br-2xl md:rounded-bl-2xl">
+                class="w-full bg-plata-100 md:col-start-2 md:row-start-3 md:justify-self-end md:place-items-end md:max-w-120 rounded-bl-2xl">
                 <img src="/images/farmacia/medicamentos/velian-dexketoprofeno.jpeg" alt="" width="168" heigth="117"
                     class="object-center w-full p-2 rounded-2xl min-w-42 md:max-w-100">
             </figure>
             <figure
-                class="w-full row-start-2 bg-plata-100 auto-rows-min md:row-start-auto md:max-w-120 md:justify-self-start md:place-items-start md:rounded-bl-none md:rounded-br-2xl rounded-bl-2xl">
+                class="w-full bg-plata-100 md:col-start-3 md:row-start-3 md:justify-self-start md:place-items-start md:max-w-120 rounded-br-2xl">
                 <img src="/images/farmacia/medicamentos/dalexiadol.jpeg" alt="" width="168" heigth="117"
                     class="object-center w-full p-2 rounded-2xl min-w-42 md:max-w-100">
             </figure>
