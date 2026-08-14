@@ -44,7 +44,7 @@ jobs:
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
             "echo 'SSH connection successful'"
 
-      - name: Deploy files
+      - name: Deploy Laravel
         run: |
           rsync -az --delete \
             --exclude='.git/' \
@@ -57,6 +57,15 @@ jobs:
             -e "ssh -i ~/.ssh/github_actions_hospitalhdr -p ${{ secrets.HOSTINGER_PORT }} -o StrictHostKeyChecking=no" \
             ./ \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR/"
+
+      - name: Deploy public files
+        run: |
+          rsync -az --delete \
+            --exclude='index.php' \
+            --exclude='.htaccess' \
+            -e "ssh -i ~/.ssh/github_actions_hospitalhdr -p ${{ secrets.HOSTINGER_PORT }} -o StrictHostKeyChecking=no" \
+            public/ \
+            "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/home/u932571146/domains/hospitalhdr.com/public_html/"
 
       - name: Install Laravel dependencies
         run: |
