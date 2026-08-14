@@ -32,13 +32,17 @@ jobs:
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
 
-          echo "$HOSTINGER_SSH_KEY" > ~/.ssh/github_actions_hospitalhdr
+          printf '%s\n' "$HOSTINGER_SSH_KEY" > ~/.ssh/github_actions_hospitalhdr
           chmod 600 ~/.ssh/github_actions_hospitalhdr
 
-          ssh-keyscan -p "${{ secrets.HOSTINGER_PORT }}" \
-            "${{ secrets.HOSTINGER_HOST }}" >> ~/.ssh/known_hosts
-
-          chmod 644 ~/.ssh/known_hosts
+      - name: Test SSH connection
+        run: |
+          ssh \
+            -i ~/.ssh/github_actions_hospitalhdr \
+            -p "${{ secrets.HOSTINGER_PORT }}" \
+            -o StrictHostKeyChecking=no \
+            "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
+            "echo 'SSH connection successful'"
 
       - name: Deploy files
         run: |
@@ -50,7 +54,7 @@ jobs:
             --exclude='node_modules/' \
             --exclude='vendor/' \
             --exclude='storage/' \
-            -e "ssh -i ~/.ssh/github_actions_hospitalhdr -p ${{ secrets.HOSTINGER_PORT }}" \
+            -e "ssh -i ~/.ssh/github_actions_hospitalhdr -p ${{ secrets.HOSTINGER_PORT }} -o StrictHostKeyChecking=no" \
             ./ \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR/"
 
@@ -59,6 +63,7 @@ jobs:
           ssh \
             -i ~/.ssh/github_actions_hospitalhdr \
             -p "${{ secrets.HOSTINGER_PORT }}" \
+            -o StrictHostKeyChecking=no \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
             "cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR && \
              composer install --no-dev --prefer-dist --optimize-autoloader"
@@ -68,6 +73,7 @@ jobs:
           ssh \
             -i ~/.ssh/github_actions_hospitalhdr \
             -p "${{ secrets.HOSTINGER_PORT }}" \
+            -o StrictHostKeyChecking=no \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
             "cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR && \
              php artisan optimize"
