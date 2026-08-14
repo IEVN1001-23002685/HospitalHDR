@@ -10,7 +10,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Obtener el código de production
+
+      # 1. Obtener código de production
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -21,11 +22,11 @@ jobs:
           node-version: 22
           cache: npm
 
-      # 3. Instalar dependencias de Node
+      # 3. Instalar dependencias Node
       - name: Install Node dependencies
         run: npm ci
 
-      # 4. Generar build de Vue/Vite
+      # 4. Generar build Vue/Vite
       - name: Build frontend
         run: npm run build
 
@@ -37,7 +38,9 @@ jobs:
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
 
-          printf '%s\n' "$HOSTINGER_SSH_KEY" > ~/.ssh/github_actions_hospitalhdr
+          printf '%s\n' "$HOSTINGER_SSH_KEY" \
+            > ~/.ssh/github_actions_hospitalhdr
+
           chmod 600 ~/.ssh/github_actions_hospitalhdr
 
       # 6. Comprobar conexión SSH
@@ -52,7 +55,7 @@ jobs:
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
             "echo 'SSH connection successful'"
 
-      # 7. Desplegar proyecto Laravel
+      # 7. Desplegar Laravel
       - name: Deploy Laravel
         run: |
           rsync -az --delete \
@@ -63,22 +66,94 @@ jobs:
             --exclude='node_modules/' \
             --exclude='vendor/' \
             --exclude='storage/' \
-            -e "ssh -4 -i ~/.ssh/github_actions_hospitalhdr -p ${{ secrets.HOSTINGER_PORT }} -o StrictHostKeyChecking=no" \
+            -e "ssh -4 \
+              -i ~/.ssh/github_actions_hospitalhdr \
+              -p ${{ secrets.HOSTINGER_PORT }} \
+              -o StrictHostKeyChecking=no" \
             ./ \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR/"
 
-      # 8. Actualizar archivos públicos
-      #
-      # public_html es el document root del dominio.
-      # Conservamos index.php y .htaccess personalizados.
-      - name: Deploy public files
+      # 8. Crear .env de producción
+      - name: Create production .env
+        env:
+          APP_KEY: ${{ secrets.APP_KEY }}
+          DB_DATABASE: ${{ secrets.DB_DATABASE }}
+          DB_USERNAME: ${{ secrets.DB_USERNAME }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
         run: |
-          rsync -az --delete \
-            --exclude='index.php' \
-            --exclude='.htaccess' \
-            -e "ssh -4 -i ~/.ssh/github_actions_hospitalhdr -p ${{ secrets.HOSTINGER_PORT }} -o StrictHostKeyChecking=no" \
-            public/ \
-            "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/home/u932571146/domains/hospitalhdr.com/public_html/"
+          ssh \
+            -4 \
+            -i ~/.ssh/github_actions_hospitalhdr \
+            -p "${{ secrets.HOSTINGER_PORT }}" \
+            -o StrictHostKeyChecking=no \
+            "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
+            "cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR && \
+             cat > .env <<'EOF'
+          APP_NAME=Hospital-DR
+          APP_ENV=production
+          APP_KEY=${APP_KEY}
+          APP_DEBUG=false
+          APP_URL=https://hospitalhdr.com
+
+          APP_LOCALE=es
+          APP_FALLBACK_LOCALE=es
+          APP_FAKER_LOCALE=es_MX
+          APP_TIMEZONE=America/Mexico_City
+
+          APP_MAINTENANCE_DRIVER=file
+
+          BCRYPT_ROUNDS=12
+
+          LOG_CHANNEL=stack
+          LOG_STACK=single
+          LOG_DEPRECATIONS_CHANNEL=null
+          LOG_LEVEL=error
+
+          DB_CONNECTION=mysql
+          DB_HOST=127.0.0.1
+          DB_PORT=3306
+          DB_DATABASE=${DB_DATABASE}
+          DB_USERNAME=${DB_USERNAME}
+          DB_PASSWORD=${DB_PASSWORD}
+
+          SESSION_DRIVER=file
+          SESSION_LIFETIME=120
+          SESSION_ENCRYPT=false
+          SESSION_PATH=/
+          SESSION_DOMAIN=null
+          SESSION_SECURE_COOKIE=true
+
+          BROADCAST_CONNECTION=log
+          FILESYSTEM_DISK=local
+          QUEUE_CONNECTION=sync
+
+          CACHE_STORE=file
+
+          MEMCACHED_HOST=127.0.0.1
+
+          REDIS_CLIENT=phpredis
+          REDIS_HOST=127.0.0.1
+          REDIS_PASSWORD=null
+          REDIS_PORT=6379
+
+          MAIL_MAILER=log
+          MAIL_SCHEME=null
+          MAIL_HOST=127.0.0.1
+          MAIL_PORT=2525
+          MAIL_USERNAME=null
+          MAIL_PASSWORD=null
+          MAIL_FROM_ADDRESS="hello@hospitalhdr.com"
+          MAIL_FROM_NAME="\${APP_NAME}"
+
+          AWS_ACCESS_KEY_ID=
+          AWS_SECRET_ACCESS_KEY=
+          AWS_DEFAULT_REGION=us-east-1
+          AWS_BUCKET=
+          AWS_USE_PATH_STYLE_ENDPOINT=false
+
+          VITE_APP_NAME="\${APP_NAME}"
+          EOF
+          chmod 600 .env"
 
       # 9. Instalar dependencias PHP
       - name: Install Laravel dependencies
@@ -90,9 +165,12 @@ jobs:
             -o StrictHostKeyChecking=no \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
             "cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR && \
-             composer install --no-dev --prefer-dist --optimize-autoloader"
+             composer install \
+               --no-dev \
+               --prefer-dist \
+               --optimize-autoloader"
 
-      # 10. Crear estructura necesaria de storage
+      # 10. Preparar storage
       - name: Prepare Laravel storage
         run: |
           ssh \
@@ -121,3 +199,14 @@ jobs:
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
             "cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR && \
              php artisan optimize"
+
+      # 12. Desplegar public/
+      - name: Deploy public files
+        run: |
+          rsync -az --delete \
+            -e "ssh -4 \
+              -i ~/.ssh/github_actions_hospitalhdr \
+              -p ${{ secrets.HOSTINGER_PORT }} \
+              -o StrictHostKeyChecking=no" \
+            public/ \
+            "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/home/u932571146/domains/hospitalhdr.com/public_html/"
