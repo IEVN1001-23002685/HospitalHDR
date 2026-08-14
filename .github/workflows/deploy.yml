@@ -35,12 +35,23 @@ jobs:
           printf '%s\n' "$HOSTINGER_SSH_KEY" > ~/.ssh/github_actions_hospitalhdr
           chmod 600 ~/.ssh/github_actions_hospitalhdr
 
-      - name: Test SSH connection
+      - name: Debug SSH connection
         run: |
-          ssh \
+          echo "Testing DNS resolution..."
+          getent hosts "${{ secrets.HOSTINGER_HOST }}" || true
+
+          echo "Testing TCP connection..."
+          timeout 10 bash -c \
+            "</dev/tcp/${{ secrets.HOSTINGER_HOST }}/${{ secrets.HOSTINGER_PORT }}" \
+            && echo "TCP connection successful" \
+            || echo "TCP connection failed"
+
+          echo "Testing SSH..."
+          ssh -vvv \
             -i ~/.ssh/github_actions_hospitalhdr \
             -p "${{ secrets.HOSTINGER_PORT }}" \
             -o StrictHostKeyChecking=no \
+            -o ConnectTimeout=15 \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
             "echo 'SSH connection successful'"
 
