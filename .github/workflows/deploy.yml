@@ -1,4 +1,4 @@
-name: Deploy HospitalHDR
+name: Deploy production
 
 on:
   push:
@@ -6,22 +6,68 @@ on:
       - production
 
 jobs:
-  test-ssh:
+  deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Probar conexión SSH con Hostinger
-        uses: appleboy/ssh-action@v1.2.5
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          host: ${{ secrets.HOSTINGER_HOST }}
-          username: ${{ secrets.HOSTINGER_USER }}
-          port: ${{ secrets.HOSTINGER_PORT }}
-          key: ${{ secrets.HOSTINGER_SSH_KEY }}
-          script: |
-            echo "SSH conectado correctamente"
-            whoami
-            pwd
-            cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR
-            echo "Directorio del proyecto:"
-            pwd
-            echo "Conexión CD verificada"
+          node-version: 22
+          cache: npm
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Setup SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          echo "$SSH_PRIVATE_KEY" > ~/.ssh/github_actions_hospitalhdr
+          chmod 600 ~/.ssh/github_actions_hospitalhdr
+
+          ssh-keyscan -p "${{ secrets.SSH_PORT }}" \
+            "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
+
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Deploy files
+        run: |
+          rsync -az --delete \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.env' \
+            --exclude='.env.*' \
+            --exclude='node_modules/' \
+            --exclude='vendor/' \
+            --exclude='storage/' \
+            -e "ssh -i ~/.ssh/github_actions_hospitalhdr -p ${{ secrets.SSH_PORT }}" \
+            ./ \
+            "${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:${{ secrets.SSH_PATH }}/"
+
+      - name: Install Laravel dependencies
+        run: |
+          ssh \
+            -i ~/.ssh/github_actions_hospitalhdr \
+            -p "${{ secrets.SSH_PORT }}" \
+            "${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}" \
+            "cd '${{ secrets.SSH_PATH }}' && \
+             composer install --no-dev --prefer-dist --optimize-autoloader"
+
+      - name: Optimize Laravel
+        run: |
+          ssh \
+            -i ~/.ssh/github_actions_hospitalhdr \
+            -p "${{ secrets.SSH_PORT }}" \
+            "${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}" \
+            "cd '${{ secrets.SSH_PATH }}' && \
+             php artisan optimize"
