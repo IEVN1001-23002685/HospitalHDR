@@ -1,0 +1,123 @@
+name: Deploy production
+
+on:
+  push:
+    branches:
+      - production
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Obtener el código de production
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 2. Configurar Node.js
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # 3. Instalar dependencias de Node
+      - name: Install Node dependencies
+        run: npm ci
+
+      # 4. Generar build de Vue/Vite
+      - name: Build frontend
+        run: npm run build
+
+      # 5. Configurar SSH
+      - name: Setup SSH
+        env:
+          HOSTINGER_SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$HOSTINGER_SSH_KEY" > ~/.ssh/github_actions_hospitalhdr
+          chmod 600 ~/.ssh/github_actions_hospitalhdr
+
+      # 6. Comprobar conexión SSH
+      - name: Test SSH connection
+        run: |
+          ssh \
+            -4 \
+            -i ~/.ssh/github_actions_hospitalhdr \
+            -p "${{ secrets.HOSTINGER_PORT }}" \
+            -o StrictHostKeyChecking=no \
+            -o ConnectTimeout=15 \
+            "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
+            "echo 'SSH connection successful'"
+
+      # 7. Desplegar proyecto Laravel
+      - name: Deploy Laravel
+        run: |
+          rsync -az --delete \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.env' \
+            --exclude='.env.*' \
+            --exclude='node_modules/' \
+            --exclude='vendor/' \
+            --exclude='storage/' \
+            -e "ssh -4 -i ~/.ssh/github_actions_hospitalhdr -p ${{ secrets.HOSTINGER_PORT }} -o StrictHostKeyChecking=no" \
+            ./ \
+            "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR/"
+
+      # 8. Actualizar archivos públicos
+      #
+      # public_html es el document root del dominio.
+      # Conservamos index.php y .htaccess personalizados.
+      - name: Deploy public files
+        run: |
+          rsync -az --delete \
+            --exclude='index.php' \
+            --exclude='.htaccess' \
+            -e "ssh -4 -i ~/.ssh/github_actions_hospitalhdr -p ${{ secrets.HOSTINGER_PORT }} -o StrictHostKeyChecking=no" \
+            public/ \
+            "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/home/u932571146/domains/hospitalhdr.com/public_html/"
+
+      # 9. Instalar dependencias PHP
+      - name: Install Laravel dependencies
+        run: |
+          ssh \
+            -4 \
+            -i ~/.ssh/github_actions_hospitalhdr \
+            -p "${{ secrets.HOSTINGER_PORT }}" \
+            -o StrictHostKeyChecking=no \
+            "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
+            "cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR && \
+             composer install --no-dev --prefer-dist --optimize-autoloader"
+
+      # 10. Crear estructura necesaria de storage
+      - name: Prepare Laravel storage
+        run: |
+          ssh \
+            -4 \
+            -i ~/.ssh/github_actions_hospitalhdr \
+            -p "${{ secrets.HOSTINGER_PORT }}" \
+            -o StrictHostKeyChecking=no \
+            "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
+            "cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR && \
+             mkdir -p \
+               storage/app \
+               storage/framework/cache \
+               storage/framework/sessions \
+               storage/framework/views \
+               storage/logs && \
+             chmod -R 775 storage"
+
+      # 11. Optimizar Laravel
+      - name: Optimize Laravel
+        run: |
+          ssh \
+            -4 \
+            -i ~/.ssh/github_actions_hospitalhdr \
+            -p "${{ secrets.HOSTINGER_PORT }}" \
+            -o StrictHostKeyChecking=no \
+            "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
+            "cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR && \
+             php artisan optimize"
