@@ -1,5 +1,5 @@
 <template>
-    <section class="py-3 bg-plata-100 md:py-0 md:my-14 rounded-2xl">
+    <section class="py-3 md:py-0 md:my-14 rounded-2xl bg-plata-100">
         <header class="flex flex-col items-center md:py-11">
             <span class="text-xs font-medium tracking-wide md:text-sm text-plata-600">
                 Directorio del Hospital
@@ -11,14 +11,14 @@
         <form class="grid grid-cols-2 grid-rows-3 gap-3 mx-2 my-4 rounded-lg md:mx-17 md:grid-cols-6 md:grid-rows-1"
             @submit.prevent="buscarPorNombre">
             <select v-model="filtros.grado" aria-label="Seleciona la profesión" name="grado"
-                class="md:min-w-50 transition-[background] duration-1000 ease-in-out open:bg-sexto text-tertiary md:text-base font-medium bg-white px-4 py-2 rounded-2xl text-center flex items-center justify-center text-sm">
+                class="md:min-w-50 transition-[background] duration-1000 ease-in-out open:bg-sexto text-tertiary md:text-base font-medium bg-plata-200 px-4 py-2 rounded-2xl text-center flex items-center justify-center text-sm">
                 <option value="">Profesión</option>
                 <option value="Doctor">Doctor</option>
                 <option value="Doctora">Doctora</option>
                 <option value="Licenciatura">Licenciatura</option>
             </select>
             <select v-model="filtros.especialidad" aria-label="Seleciona la especialidad" name="especialidad"
-                class="md:min-w-50 transition-[background] duration-1000 ease-in-out open:bg-sexto text-tertiary md:text-base font-medium bg-white px-4 py-2 rounded-2xl text-center flex items-center justify-center text-sm">
+                class="md:min-w-50 transition-[background] duration-1000 ease-in-out open:bg-sexto text-tertiary md:text-base font-medium bg-plata-200 px-4 py-2 rounded-2xl text-center flex items-center justify-center text-sm">
                 <option value="">Especialidades</option>
                 <option value="Clínicas">Clínicas</option>
                 <option value="Quirúrgicas">Quirúrgicas</option>
@@ -27,7 +27,7 @@
                 <option value="Odontológicas">Odontológicas</option>
             </select>
             <select v-model="filtros.consultorio" aria-label="Seleciona el consultorio" name="consultorio"
-                class="md:min-w-50 transition-[background] duration-1000 ease-in-out open:bg-sexto text-tertiary md:text-base font-medium bg-white px-4 py-2 rounded-2xl text-center flex items-center justify-center text-sm">
+                class="md:min-w-50 transition-[background] duration-1000 ease-in-out open:bg-sexto text-tertiary md:text-base font-medium bg-plata-200 px-4 py-2 rounded-2xl text-center flex items-center justify-center text-sm">
                 <option value="">Consultorio</option>
                 <optgroup label="100 - 110">
                     <option value="102">102</option>
@@ -65,7 +65,7 @@
             </select>
             <input v-model="nombreBusqueda" type="search" placeholder="Ingresa el nombre" aria-label="Buscar por Nombre"
                 name="nombre"
-                class="md:min-w-50 transition-[background] duration-1000 ease-in-out open:bg-azul-500  text-tertiary md:text-base font-medium bg-white px-4 py-2 rounded-2xl text-center flex items-center justify-center md:col-span-2 text-sm">
+                class="md:min-w-50 transition-[background] duration-1000 ease-in-out open:bg-azul-500  text-tertiary md:text-base font-medium bg-plata-200 px-4 py-2 rounded-2xl text-center flex items-center justify-center md:col-span-2 text-sm">
             <button type="submit"
                 class="col-span-2 px-6 py-3 text-sm font-bold transition-all duration-500 ease-in-out transform bg-azul-500 rounded-2xl hover:animate-pulse md:col-start-6 md:text-base">
                 Buscar

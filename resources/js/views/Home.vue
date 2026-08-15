@@ -87,7 +87,7 @@ onMounted(() => {
             </h2>
         </header>
         <ul class="flex flex-col justify-around w-full gap-4 py-4 md:flex-row">
-            <li class="px-8 py-12 text-left border-2 border-gray-300 md:w-1/3 bg-gray-50 rounded-4xl">
+            <li class="px-8 py-12 text-left border-2 md:w-1/3 rounded-4xl border-plata-200 bg-plata-100">
                 <figure class="flex items-center justify-center w-16 h-16 mb-16 bg-blue-100 rounded-full">
                     <img src="/icons/capsule.svg" alt="Icono de paquetes quirúrgicos" class="w-11 h-11">
                 </figure>
@@ -104,7 +104,7 @@ onMounted(() => {
                         class="w-6 bg-gray-300 rounded-full">
                 </RouterLink>
             </li>
-            <li class="px-8 py-12 text-left border-2 border-gray-300 md:w-1/3 bg-gray-50 rounded-4xl">
+            <li class="px-8 py-12 text-left border-2 md:w-1/3 rounded-4xl border-plata-200 bg-plata-100">
                 <figure class="flex items-center justify-center w-16 h-16 mb-16 bg-gray-100 rounded-full">
                     <img src="/icons/hospital.svg" alt="Icono de servicios integrales" class="w-11 h-11">
                 </figure>
@@ -121,7 +121,7 @@ onMounted(() => {
                         class="w-6 bg-gray-300 rounded-full">
                 </RouterLink>
             </li>
-            <li class="px-8 py-12 text-left border-2 border-gray-300 md:w-1/3 bg-gray-50 rounded-4xl">
+            <li class="px-8 py-12 text-left border-2 md:w-1/3 rounded-4xl border-plata-200 bg-plata-100">
                 <figure class="flex items-center justify-center w-16 h-16 mb-16 bg-red-100 rounded-full">
                     <img src="/icons/heart-pulse.svg" alt="Icono de paquetes quirúrgicos" class="w-11 h-11">
                 </figure>
@@ -142,13 +142,9 @@ onMounted(() => {
     </section>
     <section class="flex flex-row items-center justify-center w-full py-6 md:flex-col">
         <div
-            class="flex flex-col-reverse w-full overflow-hidden rounded-3xl bg-linear-to-t from-blue-300 to-gray-200 md:h-160 md:flex-row md:bg-linear-to-r">
+            class="flex flex-col-reverse w-full overflow-hidden rounded-3xl bg-linear-to-t from-azul-400 to-gray-300 md:h-160 md:flex-row md:bg-linear-to-r">
             <picture class="md:w-1/2">
-                <source sizes="(min-width: 768px) 50vw, 93vw" srcset="/images/Home/Fachada-Del-Hospital-Dr-Raul-Hernadez-380.webp 380w,
-                            /images/Home/Fachada-Del-Hospital-Dr-Raul-Hernadez-480.webp 480w,
-                            /images/Home/Fachada-Del-Hospital-Dr-Raul-Hernadez-760.webp 760w,
-                            /images/Home/Fachada-Del-Hospital-Dr-Raul-Hernadez-1140.webp 1140w" type="image/webp">
-                <img src="/images/Home/Fachada-Del-Hospital-Dr-Raul-Hernadez-380.webp"
+                <img src="/images/Home/Fachada-Del-Hospital-Dr-Raul-Hernadez-760.webp"
                     alt="Fachada del Hospital Dr. Raúl Hernández" width="380" height="285" loading="lazy"
                     class="w-full h-auto md:rounded-3xl">
             </picture>
@@ -251,7 +247,7 @@ onMounted(() => {
             </h2>
         </header>
         <ul class="flex flex-col w-full grid-cols-4 grid-rows-2 gap-5 md:grid place-items-center">
-            <li class="text-center border-2 border-gray-300 bg-gray-50 rounded-4xl w-80 h-80">
+            <li class="text-center border-2 border-plata-200 bg-plata-100 rounded-4xl w-80 h-80">
                 <figure class="flex items-center justify-center m-4">
                     <img src="/images/Home/doctores/Dr-Santiago-Ignacio-Godinez-Hernandez.webp" width="174" height="174"
                         alt="Dr. Santiago Ignacio Godínez Hernández" class="object-cover rounded-full aspect-square"
@@ -260,7 +256,7 @@ onMounted(() => {
                 <h3 class="mb-4 text-2xl font-semibold">Dr. Santiago I. Godínez</h3>
                 <p class="text-base">Especialidad en genética médica</p>
             </li>
-            <li class="text-center border-2 border-gray-300 bg-gray-50 rounded-4xl w-80 h-80">
+            <li class="text-center border-2 border-plata-200 bg-plata-100 rounded-4xl w-80 h-80">
                 <figure class="flex items-center justify-center m-4">
                     <img src="/images/Home/doctores/Dr-Alberto-Antonio-Gonzalez-Bravo.webp" width="174" height="174"
                         alt="Dr. Alberto Antonio González Bravo" class="object-cover rounded-full aspect-square"
@@ -269,7 +265,7 @@ onMounted(() => {
                 <h3 class="mb-4 text-2xl font-semibold">Dr. Alberto González</h3>
                 <p class="text-base">Especialista en urología</p>
             </li>
-            <li class="text-center border-2 border-gray-300 bg-gray-50 rounded-4xl w-80 h-80">
+            <li class="text-center border-2 border-plata-200 bg-plata-100 rounded-4xl w-80 h-80">
                 <figure class="flex items-center justify-center m-4">
                     <img src="/images/Home/doctores/Dr-Aldo-Ivan-Galvan-Linares.webp" width="174" height="174"
                         alt="Dr. Aldo Iván Galván Linares" class="object-cover rounded-full aspect-square"
@@ -278,7 +274,7 @@ onMounted(() => {
                 <h3 class="mb-4 text-2xl font-semibold">Dr. Aldo Galvan</h3>
                 <p class="text-base">Anatomopatóloga</p>
             </li>
-            <li class="text-center border-2 border-gray-300 bg-gray-50 rounded-4xl w-80 h-80">
+            <li class="text-center border-2 border-plata-200 bg-plata-100 rounded-4xl w-80 h-80">
                 <figure class="flex items-center justify-center m-4">
                     <img src="/images/Home/doctores/Dr-Augusto-Ramirez-Solis.webp" width="174" height="174"
                         alt="Dr. Augusto Ramírez Solís" class="object-cover rounded-full aspect-square" loading="lazy">
@@ -286,7 +282,7 @@ onMounted(() => {
                 <h3 class="mb-4 text-2xl font-semibold">Dr. Augusto Ramírez</h3>
                 <p class="text-base">Especialidad en genética médica</p>
             </li>
-            <li class="text-center border-2 border-gray-300 bg-gray-50 rounded-4xl w-80 h-80">
+            <li class="text-center border-2 border-plata-200 bg-plata-100 rounded-4xl w-80 h-80">
                 <figure class="flex items-center justify-center m-4">
                     <img src="/images/Home/doctores/Dr-Benjamin-Sanchez-Trocino.webp" width="174" height="174"
                         alt="Dr. Benjamín Sánchez Trocino" class="object-cover rounded-full aspect-square"
@@ -295,7 +291,7 @@ onMounted(() => {
                 <h3 class="mb-4 text-2xl font-semibold">Dr. Benjamín Sánchez</h3>
                 <p class="text-base">Maxilofacial</p>
             </li>
-            <li class="text-center border-2 border-gray-300 bg-gray-50 rounded-4xl w-80 h-80">
+            <li class="text-center border-2 border-plata-200 bg-plata-100 rounded-4xl w-80 h-80">
                 <figure class="flex items-center justify-center m-4">
                     <img src="/images/Home/doctores/Dra-Carolina-Dominguez-Meza.webp" width="174" height="174"
                         alt="Dra. Carolina Domínguez Meza" class="object-cover rounded-full aspect-square"
@@ -304,7 +300,7 @@ onMounted(() => {
                 <h3 class="mb-4 text-2xl font-semibold">Dra. Carolina Domínguez</h3>
                 <p class="text-base">Otorrinolaringología</p>
             </li>
-            <li class="text-center border-2 border-gray-300 bg-gray-50 rounded-4xl w-80 h-80">
+            <li class="text-center border-2 border-plata-200 bg-plata-100 rounded-4xl w-80 h-80">
                 <figure class="flex items-center justify-center m-4">
                     <img src="/images/Home/doctores/Dra-Guadalupe-Alejandra-Uvina-Quintero.webp" width="174"
                         height="174" alt="Dra. Guadalupe Alejandra Uviña Quintero"
@@ -313,7 +309,7 @@ onMounted(() => {
                 <h3 class="mb-4 text-2xl font-semibold">Dra. Guadalupe Uviña</h3>
                 <p class="text-base">Ginecología</p>
             </li>
-            <li class="text-center border-2 border-gray-300 bg-gray-50 rounded-4xl w-80 h-80">
+            <li class="text-center border-2 border-plata-200 bg-plata-100 rounded-4xl w-80 h-80">
                 <figure class="flex items-center justify-center m-4">
                     <img src="/images/Home/doctores/Dra-Fatima-Irangani-Cedillo-Azuela.webp" width="174" height="174"
                         alt="Dra. Fátima Irangani Cedillo Azuela" class="object-cover rounded-full aspect-square"
