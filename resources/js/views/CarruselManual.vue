@@ -46,3 +46,11 @@
         </article>
     </section>
 </template>
+
+<script setup>
+import { ref } from 'vue'
+
+const diapisitivaActual = ref(0)
+
+
+</script>
