@@ -5,27 +5,19 @@ const currentSlide = ref(0)
 
 const slides = [
     {
-        image: '/images/Home/7-Abril-Dia-Mundial-de-la-Salud-288.webp',
+        image: '/images/Home/7-Abril-Dia-Mundial-de-la-Salud.jpeg',
         alt: 'Campaña del Día Mundial de la Salud'
     },
     {
-        image: '/images/Home/11-Abril-Dia-Mundial-del-Parkinson-288.webp',
+        image: '/images/Home/11-Abril-Dia-Mundial-del-Parkinson.jpeg',
         alt: 'Campaña del Día Mundial del Parkinson'
     },
     {
-        image: '/images/Home/7-Abril-Dia-Mundial-de-la-Salud-288.webp',
+        image: '/images/Home/13-Julio-Dia-Mundial-del-TDAH.jpeg',
         alt: 'Campaña del Día Mundial de la Salud'
     },
     {
-        image: '/images/Home/11-Abril-Dia-Mundial-del-Parkinson-288.webp',
-        alt: 'Campaña del Día Mundial del Parkinson'
-    },
-    {
-        image: '/images/Home/7-Abril-Dia-Mundial-de-la-Salud-288.webp',
-        alt: 'Campaña del Día Mundial de la Salud'
-    },
-    {
-        image: '/images/Home/11-Abril-Dia-Mundial-del-Parkinson-288.webp',
+        image: '/images/Home/13-Julio-Dia-Mundial-del-Sarcoma.jpeg',
         alt: 'Campaña del Día Mundial del Parkinson'
     }
 ]
@@ -309,9 +301,9 @@ onMounted(() => {
             </aside>
         </div>
         <article class="w-3/4 overflow-x-auto scrollbar-none">
-            <figure class="flex gap-8">
-                <picture v-for="(slide, index) in slides" :key="index" ref="slideElements" class=" w-130 shrink-0">
-                    <img :src="slide.image" :alt="slide.alt" width="183" height="325" class="rounded-lg md:min-w-72"
+            <figure class="flex gap-16">
+                <picture v-for="(slide, index) in slides" :key="index" ref="slideElements" class="w-130 shrink-0">
+                    <img :src="slide.image" :alt="slide.alt" class="w-full rounded-lg"
                         loading="lazy">
                 </picture>
             </figure>
