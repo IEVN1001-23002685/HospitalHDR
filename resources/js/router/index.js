@@ -6,7 +6,6 @@ import DirectorioMedico from '../views/DirectorioMedico.vue'
 import Medicos from '../views/Medicos.vue'
 import Farmacia from '../views/Farmacia.vue'
 import Nosotros from '../views/Nosotros.vue'
-import CarruselManual from '../views/CarruselManual.vue'
 
 export default createRouter({
     history: createWebHistory(),
@@ -40,11 +39,6 @@ export default createRouter({
             path: '/farmacia',
             name: 'farmacia',
             component: Farmacia
-        },
-        {
-            path: '/prueba',
-            name: 'carrusel',
-            component: CarruselManual
         }
     ],
     scrollBehavior(to, from) {

@@ -1,5 +1,58 @@
 <script setup>
-import { onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
+
+const currentSlide = ref(0)
+
+const slides = [
+    {
+        image: '/images/Home/7-Abril-Dia-Mundial-de-la-Salud-288.webp',
+        alt: 'Campaña del Día Mundial de la Salud'
+    },
+    {
+        image: '/images/Home/11-Abril-Dia-Mundial-del-Parkinson-288.webp',
+        alt: 'Campaña del Día Mundial del Parkinson'
+    },
+    {
+        image: '/images/Home/7-Abril-Dia-Mundial-de-la-Salud-288.webp',
+        alt: 'Campaña del Día Mundial de la Salud'
+    },
+    {
+        image: '/images/Home/11-Abril-Dia-Mundial-del-Parkinson-288.webp',
+        alt: 'Campaña del Día Mundial del Parkinson'
+    },
+    {
+        image: '/images/Home/7-Abril-Dia-Mundial-de-la-Salud-288.webp',
+        alt: 'Campaña del Día Mundial de la Salud'
+    },
+    {
+        image: '/images/Home/11-Abril-Dia-Mundial-del-Parkinson-288.webp',
+        alt: 'Campaña del Día Mundial del Parkinson'
+    }
+]
+
+const slideElements = ref([])
+
+const nextSlide = () => {
+    currentSlide.value =
+        (currentSlide.value + 1) % slides.length
+
+    slideElements.value[currentSlide.value].scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+        inline: 'start'
+    })
+}
+
+const prevSlide = () => {
+    currentSlide.value =
+        (currentSlide.value - 1 + slides.length) % slides.length
+
+    slideElements.value[currentSlide.value].scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+        inline: 'start'
+    })
+}
 
 onMounted(() => {
     const counters = document.querySelectorAll('[data-target-value]')
@@ -219,29 +272,50 @@ onMounted(() => {
             </figure>
         </div>
     </section>
-    <section class="py-6">
-        <header class="text-center">
-            <p class="my-4 text-sm font-medium tracking-wide text-plata-700">Actualidad médica</p>
-            <h2 class="pt-4 pb-8 text-3xl font-medium text-center text-azul-700 md:text-5xl">
-                Campañas de salud del hospital
-            </h2>
-        </header>
-        <div class="grid grid-cols-2 gap-1 md:flex md:justify-center md:gap-8">
-            <picture>
-                <source srcset="/images/Home/7-Abril-Dia-Mundial-de-la-Salud-183.webp 183w,
-                                /images/Home/7-Abril-Dia-Mundial-de-la-Salud-288.webp 288w"
-                    sizes="(max-width: 768px) 183px, 288px">
-                <img src="/images/Home/7-Abril-Dia-Mundial-de-la-Salud-183.webp" width="183" height="325"
-                    alt="Campaña del Día Mundial de la Salud" class="rounded-lg md:min-w-72" loading="lazy">
-            </picture>
-            <picture>
-                <source srcset="/images/Home/11-Abril-Dia-Mundial-del-Parkinson-183.webp 183w,
-                                /images/Home/11-Abril-Dia-Mundial-del-Parkinson-288.webp 288w"
-                    sizes="(max-width: 768px) 183px, 288px">
-                <img src="/images/Home/11-Abril-Dia-Mundial-del-Parkinson-183.webp" width="183" height="325"
-                    alt="Campaña del Día Mundial del Parkinson" class="rounded-lg md:min-w-72" loading="lazy">
-            </picture>
+    <section class="flex items-center justify-center w-full py-6 gap-50 md:h-screen">
+        <div class="flex flex-col items-start justify-between w-1/4 h-135">
+            <header class="md:w-105">
+                <span class="py-2 text-lg font-medium text-plata-700">Actualidad médica</span>
+                <h2 class="py-2 text-5xl font-semibold text-azul-700">Campañas de salud del hospital</h2>
+            </header>
+            <aside class="flex flex-col gap-6">
+                <div class="flex items-center justify-center gap-4">
+                    <span class="pl-6 text-sm">
+                        {{ String(currentSlide + 1).padStart(2, '0') }}
+                    </span>
+                    <hr class="w-10 border-2 border-gray-400">
+                    <span class="pr-6 text-sm">
+                        {{ String(slides.length).padStart(2, '0') }}
+                    </span>
+                </div>
+                <div class="flex items-center justify-center gap-4">
+                    <button @click="prevSlide"
+                        class="flex items-center justify-center transition-colors duration-200 border-0 rounded-full h-14 w-14 bg-azul-800 text-azul-400 hover:bg-azul-950">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                            viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8" />
+                        </svg>
+                    </button>
+                    <button @click="nextSlide"
+                        class="flex items-center justify-center transition-colors duration-200 border-0 rounded-full h-14 w-14 bg-azul-800 text-azul-400 hover:bg-azul-950">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                            viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8" />
+                        </svg>
+                    </button>
+                </div>
+            </aside>
         </div>
+        <article class="w-3/4 overflow-x-auto scrollbar-none">
+            <figure class="flex gap-8">
+                <picture v-for="(slide, index) in slides" :key="index" ref="slideElements" class=" w-130 shrink-0">
+                    <img :src="slide.image" :alt="slide.alt" width="183" height="325" class="rounded-lg md:min-w-72"
+                        loading="lazy">
+                </picture>
+            </figure>
+        </article>
     </section>
     <section class="flex flex-col items-center justify-center w-full py-6">
         <header class="flex flex-col items-center">

@@ -44,7 +44,7 @@ $goneUrls = [
     'especialidades-2/gastroenterologa-y-ciruga-de-mnima-invasin-7',
     'nuestros-servicios-3/clnica-dental-58',
     'especialidades-2/oncologa-clnica-19',
-    'especialidades-2',
+    'especialidades-2'
 ];
 
 Route::get('/{any?}', function ($any = null) use ($goneUrls) {
