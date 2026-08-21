@@ -1,77 +1,133 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, nextTick } from 'vue'
 
 const currentSlide = ref(0)
 
 const slides = [
     {
-        image: '/images/Home/7-Abril-Dia-Mundial-de-la-Salud.jpeg',
+        image: '/images/Home/7-Abril-Dia-Mundial-de-la-Salud.webp',
         alt: 'Campaña del Día Mundial de la Salud'
     },
     {
-        image: '/images/Home/11-Abril-Dia-Mundial-del-Parkinson.jpeg',
+        image: '/images/Home/11-Abril-Dia-Mundial-del-Parkinson.webp',
         alt: 'Campaña del Día Mundial del Parkinson'
     },
     {
-        image: '/images/Home/13-Julio-Dia-Mundial-del-TDAH.jpeg',
-        alt: 'Campaña del Día Mundial de la Salud'
+        image: '/images/Home/13-Julio-Dia-Mundial-del-TDAH.webp',
+        alt: 'Campaña del Día Mundial del TDAH'
     },
     {
-        image: '/images/Home/13-Julio-Dia-Mundial-del-Sarcoma.jpeg',
-        alt: 'Campaña del Día Mundial del Parkinson'
+        image: '/images/Home/13-Julio-Dia-Mundial-del-Sarcoma.webp',
+        alt: 'Campaña del Día Mundial del Sarcoma'
+    },
+    {
+        image: '/images/Home/4-Septiembre-Día-Mundial-de-la-Salud-Sexual.webp',
+        alt: 'Campaña del Día Mundial de la Salud Sexual'
+    },
+    {
+        image: '/images/Home/8-Septiembre-Día-Mundial-de-la-Fibrosis-Quística.webp',
+        alt: 'Campaña del Día Mundial de la Fibrosis Quística'
+    },
+    {
+        image: '/images/Home/10-Septiembre-Día-Mundial-Prevención-del-Suicidio.webp',
+        alt: 'Campaña del Día Mundial para la Prevención del Suicidio'
+    },
+    {
+        image: '/images/Home/15-Septiembre-Día-Mundial-del-Linfoma.webp',
+        alt: 'Campaña del Día Mundial del Linfoma'
+    },
+    {
+        image: '/images/Home/17-Septiembre-Día-Mundial-de-la-Seguridad-del-Paciente.webp',
+        alt: 'Campaña del Día Mundial de la Seguridad del Paciente'
+    },
+    {
+        image: '/images/Home/21-Septiembre-Día-Mundial-del-Alzheimer.webp',
+        alt: 'Campaña del Día Mundial del Alzheimer'
+    },
+    {
+        image: '/images/Home/29-Septiembre-Día-Mundial-del-Corazón.webp',
+        alt: 'Campaña del Día Mundial del Corazón'
     }
 ]
 
 const slideElements = ref([])
 
-const nextSlide = () => {
-    currentSlide.value =
-        (currentSlide.value + 1) % slides.length
+const setSlideElement = (element, index) => {
+    if (element) {
+        slideElements.value[index] = element
+    }
+}
 
-    slideElements.value[currentSlide.value].scrollIntoView({
+const goToSlide = (index) => {
+    currentSlide.value = index
+
+    const element = slideElements.value[index]
+
+    if (!element) return
+
+    element.scrollIntoView({
         behavior: 'smooth',
         block: 'nearest',
         inline: 'start'
     })
+}
+
+const nextSlide = () => {
+    const nextIndex =
+        (currentSlide.value + 1) % slides.length
+
+    goToSlide(nextIndex)
 }
 
 const prevSlide = () => {
-    currentSlide.value =
+    const previousIndex =
         (currentSlide.value - 1 + slides.length) % slides.length
 
-    slideElements.value[currentSlide.value].scrollIntoView({
-        behavior: 'smooth',
-        block: 'nearest',
-        inline: 'start'
-    })
+    goToSlide(previousIndex)
 }
 
-onMounted(() => {
-    const counters = document.querySelectorAll('[data-target-value]')
+onMounted(async () => {
+    await nextTick()
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return
+    const counters = document.querySelectorAll(
+        '[data-target-value]'
+    )
 
-            const element = entry.target
-            const target = Number(element.dataset.targetValue)
-            let current = 0
-            const increment = Math.ceil(target / 30)
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return
 
-            const timer = setInterval(() => {
-                current += increment
-                if (current >= target) {
-                    current = target
-                    clearInterval(timer)
-                }
-                element.textContent = current + '+'
-            }, 16)
+                const element = entry.target
+                const target = Number(
+                    element.dataset.targetValue
+                )
 
-            observer.unobserve(element)
-        })
-    }, { threshold: 0.1 })
+                let current = 0
+                const increment = Math.ceil(target / 30)
 
-    counters.forEach(counter => observer.observe(counter))
+                const timer = setInterval(() => {
+                    current += increment
+
+                    if (current >= target) {
+                        current = target
+                        clearInterval(timer)
+                    }
+
+                    element.textContent = current + '+'
+                }, 16)
+
+                observer.unobserve(element)
+            })
+        },
+        {
+            threshold: 0.1
+        }
+    )
+
+    counters.forEach((counter) => {
+        observer.observe(counter)
+    })
 })
 </script>
 
@@ -264,13 +320,17 @@ onMounted(() => {
             </figure>
         </div>
     </section>
-    <section class="flex items-center justify-center w-full py-6 gap-50 md:h-screen">
-        <div class="flex flex-col items-start justify-between w-1/4 h-135">
-            <header class="md:w-105">
-                <span class="py-2 text-lg font-medium text-plata-700">Actualidad médica</span>
-                <h2 class="py-2 text-5xl font-semibold text-azul-700">Campañas de salud del hospital</h2>
+    <section class="flex flex-col items-center justify-center w-full gap-8 py-6 md:flex-row md:gap-12 md:h-screen">
+        <div class="flex flex-col items-start justify-between w-full md:w-1/4 md:h-135">
+            <header class="w-full md:w-105">
+                <span class="py-2 text-lg font-medium text-plata-700">
+                    Actualidad médica
+                </span>
+                <h2 class="py-2 text-4xl font-semibold text-azul-700 md:text-5xl">
+                    Campañas de salud del hospital
+                </h2>
             </header>
-            <aside class="flex flex-col gap-6">
+            <aside class="flex flex-col gap-6 mt-8 md:mt-0">
                 <div class="flex items-center justify-center gap-4">
                     <span class="pl-6 text-sm">
                         {{ String(currentSlide + 1).padStart(2, '0') }}
@@ -282,7 +342,8 @@ onMounted(() => {
                 </div>
                 <div class="flex items-center justify-center gap-4">
                     <button @click="prevSlide"
-                        class="flex items-center justify-center transition-colors duration-200 border-0 rounded-full h-14 w-14 bg-azul-800 text-azul-400 hover:bg-azul-950">
+                        class="flex items-center justify-center transition-colors duration-200 border-0 rounded-full h-14 w-14 bg-azul-800 text-azul-400 hover:bg-azul-950"
+                        aria-label="Campaña anterior">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
                             viewBox="0 0 16 16">
                             <path fill-rule="evenodd"
@@ -290,7 +351,8 @@ onMounted(() => {
                         </svg>
                     </button>
                     <button @click="nextSlide"
-                        class="flex items-center justify-center transition-colors duration-200 border-0 rounded-full h-14 w-14 bg-azul-800 text-azul-400 hover:bg-azul-950">
+                        class="flex items-center justify-center transition-colors duration-200 border-0 rounded-full h-14 w-14 bg-azul-800 text-azul-400 hover:bg-azul-950"
+                        aria-label="Siguiente campaña">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
                             viewBox="0 0 16 16">
                             <path fill-rule="evenodd"
@@ -300,14 +362,15 @@ onMounted(() => {
                 </div>
             </aside>
         </div>
-        <article class="w-3/4 overflow-x-auto scrollbar-none">
-            <figure class="flex gap-16">
-                <picture v-for="(slide, index) in slides" :key="index" ref="slideElements" class="w-130 shrink-0">
-                    <img :src="slide.image" :alt="slide.alt" class="w-full rounded-lg"
-                        loading="lazy">
+        <figure class="w-full overflow-x-auto scrollbar-none md:w-3/4">
+            <div class="flex items-center gap-6 md:gap-16">
+                <picture v-for="(slide, index) in slides" :key="index"
+                    :ref="(element) => setSlideElement(element, index)" class="w-[80vw] shrink-0 md:w-130">
+                    <img :src="slide.image" :alt="slide.alt" class="w-full rounded-lg md:md:max-h-195 max-h-120"
+                        width="335" height="480" loading="lazy">
                 </picture>
-            </figure>
-        </article>
+            </div>
+        </figure>
     </section>
     <section class="flex flex-col items-center justify-center w-full py-6">
         <header class="flex flex-col items-center">
