@@ -41,7 +41,7 @@ La disponibilidad de médicos, especialidades, estudios, paquetes, promociones, 
 * [Quiénes somos](https://hospitalhdr.com/quienes-somos): Historia, misión, visión, valores y trayectoria del Hospital Dr. Raúl Hernández.
 * [Servicios](https://www.hospitalhdr.com/servicios): Servicios médicos, estudios, paquetes preventivos y promociones disponibles.
 * [Directorio médico](https://hospitalhdr.com/directorio-medico): Directorio de médicos y profesionales de la salud, con especialidad y número de consultorio.
-* [Farmacia Lucía](https://www.hospitalhdr.com/farmacia-luca-5): Información sobre la farmacia vinculada al hospital.
+* [Farmacia Lucía](https://hospitalhdr.com/farmacia): Información sobre la farmacia vinculada al hospital.
 
 El hospital se encuentra en 5 de Febrero 724, colonia Zona Centro, León, Guanajuato, C.P. 37000.
 
@@ -79,7 +79,7 @@ Un precio publicado no debe interpretarse como costo definitivo de atención. An
 
 ## Farmacia
 
-* [Farmacia Lucía](https://www.hospitalhdr.com/farmacia-luca-5): Página de la farmacia relacionada con el Hospital Dr. Raúl Hernández.
+* [Farmacia Lucía](https://hospitalhdr.com/farmacia): Página de la farmacia relacionada con el Hospital Dr. Raúl Hernández.
 
 La disponibilidad, presentación, precio y venta de medicamentos debe confirmarse directamente con la farmacia. Los medicamentos sujetos a prescripción requieren la receta correspondiente.
 
