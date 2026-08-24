@@ -142,13 +142,8 @@ const seleccionarServicio = (servicio) => {
                 <img :src="servicioActivo.imagen" :alt="servicioActivo.nombre" class="object-cover w-full h-full"
                     width="335" height="335" fetchpriority="high" decoding="async" loading="eager">
                 <header
-<<<<<<< HEAD
-                    class="absolute top-0 w-full p-2 md:shadow-md md:p-8 md:max-w-sm backdrop-blur-md rounded-2xl md:top-8 md:left-8 md:bg-plata-100">
-                    <h2 class="mb-4 font-semibold text-black md:text-3xl">
-=======
                     class="absolute w-full p-2 m-2 space-y-2 md:shadow-md md:p-8 md:max-w-sm bg-white/70 md:backdrop-blur-md rounded-2xl md:top-8 md:left-8 top-2 max-w-68">
                     <h2 class="font-semibold text-black md:text-3xl">
->>>>>>> desarrollo
                         {{ servicioActivo.nombre }}
                     </h2>
                     <p class="text-xs gray-600 text- md:block">
