@@ -8,14 +8,14 @@
                 Dr. Raúl Hernández
             </h1>
         </header>
-        <article class="grid items-center gap-20 mx-auto md:w-5/6 lg:grid-cols-2">
+        <article class="grid items-center gap-8 mx-auto md:gap-20 md:w-5/6 lg:grid-cols-2">
             <figure>
                 <img src="/images/Nosotros/portada.jpg" alt="Equipo médico del hospital"
                     class="object-cover rounded-3xl">
             </figure>
             <div class="space-y-12">
-                <div class="p-10 border shadow-md backdrop-blur-sm rounded-3xl bg-azul-200 border-azul-300">
-                    <h2 class="mb-4 text-3xl font-semibold text-azul-950">
+                <div class="p-8 border shadow-md backdrop-blur-sm rounded-3xl bg-azul-200 border-azul-300">
+                    <h2 class="mb-4 text-3xl font-semibold text-azul-900">
                         Trayectoria del Hospital Dr. Raúl Hernández
                     </h2>
                     <p class="leading-relaxed text-azul-900">
@@ -26,8 +26,8 @@
                         comunidad.
                     </p>
                 </div>
-                <div class="p-10 border shadow-md backdrop-blur-sm rounded-3xl bg-azul-200 border-azul-300">
-                    <h2 class="mb-4 text-3xl font-semibold text-azul-950">
+                <div class="p-8 border shadow-md backdrop-blur-sm rounded-3xl bg-azul-200 border-azul-300">
+                    <h2 class="mb-4 text-3xl font-semibold text-azul-900">
                         Nuestra misión en el Hospital Dr. Raúl Hernández
                     </h2>
                     <p class="leading-relaxed text-azul-900">
@@ -35,8 +35,8 @@
                         alcance de todos.
                     </p>
                 </div>
-                <div class="p-10 border shadow-md backdrop-blur-sm rounded-3xl bg-azul-200 border-azul-300">
-                    <h2 class="mb-4 text-3xl font-semibold text-azul-950">
+                <div class="p-8 border shadow-md backdrop-blur-sm rounded-3xl bg-azul-200 border-azul-300">
+                    <h2 class="mb-4 text-3xl font-semibold text-azul-900">
                         Nuestra visión en el Hospital Dr. Raúl Hernández
                     </h2>
                     <p class="leading-relaxed text-azul-900">
@@ -47,7 +47,7 @@
             </div>
         </article>
     </section>
-    <section class="px-4 py-4 my-16 bg-plata-100 md:p-12 rounded-3xl">
+    <section class="px-4 py-4 my-16 bg-azul-100 md:p-12 rounded-3xl">
         <header class="text-center">
             <span class="text-xs font-medium tracking-wide text-plata-700 md:text-sm">Valores</span>
             <h2 class="my-4 text-3xl font-medium text-center text-azul-700 md:text-5xl">
@@ -55,27 +55,27 @@
             </h2>
         </header>
         <article class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            <div class="p-8 transition border shadow-md rounded-3xl hover:shadow-xl bg-azul-300 border-azul-400">
+            <div class="p-8 transition border shadow-md rounded-3xl hover:shadow-xl bg-azul-200 border-azul-300">
                 <h3 class="mb-2 text-xl font-semibold text-azul-950">Honestidad</h3>
                 <p class="text-azul-900">Actuamos con transparencia y ética profesional.</p>
             </div>
-            <div class="p-8 transition border shadow-md rounded-3xl hover:shadow-xl bg-azul-300 border-azul-400">
+            <div class="p-8 transition border shadow-md rounded-3xl hover:shadow-xl bg-azul-200 border-azul-300">
                 <h3 class="mb-2 text-xl font-semibold text-azul-950">Disciplina</h3>
                 <p class="text-azul-900">Trabajamos con orden, constancia y compromiso.</p>
             </div>
-            <div class="p-8 transition border shadow-md rounded-3xl hover:shadow-xl bg-azul-300 border-azul-400">
+            <div class="p-8 transition border shadow-md rounded-3xl hover:shadow-xl bg-azul-200 border-azul-300">
                 <h3 class="mb-2 text-xl font-semibold text-azul-950">Proactividad</h3>
                 <p class="text-azul-900">Nos anticipamos a las necesidades del paciente.</p>
             </div>
-            <div class="p-8 transition border shadow-md rounded-3xl hover:shadow-xl bg-azul-300 border-azul-400">
+            <div class="p-8 transition border shadow-md rounded-3xl hover:shadow-xl bg-azul-200 border-azul-300">
                 <h3 class="mb-2 text-xl font-semibold text-azul-950">Perseverancia</h3>
                 <p class="text-azul-900">Buscamos soluciones hasta lograr resultados.</p>
             </div>
-            <div class="p-8 transition border shadow-md rounded-3xl hover:shadow-xl bg-azul-300 border-azul-400">
+            <div class="p-8 transition border shadow-md rounded-3xl hover:shadow-xl bg-azul-200 border-azul-300">
                 <h3 class="mb-2 text-xl font-semibold text-azul-950">Adaptabilidad</h3>
                 <p class="text-azul-900">Evolucionamos junto a la tecnología médica.</p>
             </div>
-            <div class="p-8 transition border shadow-md rounded-3xl hover:shadow-xl bg-azul-300 border-azul-400">
+            <div class="p-8 transition border shadow-md rounded-3xl hover:shadow-xl bg-azul-200 border-azul-300">
                 <h3 class="mb-2 text-xl font-semibold text-azul-950">Responsabilidad</h3>
                 <p class="text-azul-900">Asumimos cada caso con compromiso total.</p>
             </div>
