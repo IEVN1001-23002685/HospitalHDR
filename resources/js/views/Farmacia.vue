@@ -4,11 +4,11 @@
             <span class="text-xs font-medium tracking-wide md:text-sm text-plata-600">
                 Lucía del Hospital Dr. Raúl Hernández
             </span>
-            <h1 class="py-4 text-2xl font-medium text-center md:text-6xl text-azul-600">
+            <h1 class="py-2 text-3xl font-medium text-center md:text-6xl text-azul-600">
                 Farmacia Lucía
             </h1>
         </header>
-        <article class="md:py-24 md:row-start-2 place-content-center place-items-center">
+        <article class="my-2 space-y-4 md:py-24 md:row-start-2 place-content-center place-items-center">
             <p class="text-base md:text-lg text-plata-900">
                 La <strong>Farmacia Lucía del Hospital Dr. Raúl Hernández</strong> forma parte de los servicios que
                 integran la atención médica del hospital, con el propósito de facilitar a pacientes y familiares el
@@ -16,7 +16,6 @@
                 encuentra respaldada por la normativa sanitaria vigente, ofreciendo un servicio alineado con los
                 estándares establecidos para establecimientos farmacéuticos en el estado de Guanajuato.
             </p>
-            <br>
             <p class="text-base md:text-lg text-plata-900">
                 De acuerdo con el <strong>Padrón Oficial de Farmacias de la Secretaría de Salud de Guanajuato,
                 </strong> la Farmacia Lucía cuenta con licencia sanitaria vigente y está autorizada
@@ -25,7 +24,6 @@
                 toxoides, sueros de origen animal, antitoxinas y hemoderivados. Estas autorizaciones reflejan el
                 cumplimiento de los requisitos sanitarios aplicables para la operación de una farmacia hospitalaria.
             </p>
-            <br>
             <p class="text-base md:text-lg text-plata-900">
                 Como parte del Hospital Dr. Raúl Hernández, la farmacia contribuye a brindar continuidad en la
                 atención médica, permitiendo que los pacientes puedan obtener los medicamentos prescritos dentro del
