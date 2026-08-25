@@ -376,76 +376,76 @@ onMounted(async () => {
             </h2>
         </header>
         <ul class="flex flex-col w-full grid-cols-4 grid-rows-2 gap-5 md:grid place-items-center">
-            <li class="text-center border-2 border-plata-200 bg-plata-100 rounded-4xl w-80 h-80">
-                <figure class="flex items-center justify-center m-4">
+            <li class="w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl md:w-80 md:h-80">
+                <figure class="flex items-center justify-center my-4">
                     <img src="/images/Home/doctores/Dr-Santiago-Ignacio-Godinez-Hernandez.webp" width="174" height="174"
                         alt="Dr. Santiago Ignacio Godínez Hernández" class="object-cover rounded-full aspect-square"
                         loading="lazy">
                 </figure>
-                <h3 class="mb-4 text-2xl font-semibold">Dr. Santiago I. Godínez</h3>
-                <p class="text-base">Especialidad en genética médica</p>
+                <h3 class="my-2 text-2xl font-semibold">Dr. Santiago I. Godínez</h3>
+                <p class="my-2 text-base">Especialidad en genética médica</p>
             </li>
-            <li class="text-center border-2 border-plata-200 bg-plata-100 rounded-4xl w-80 h-80">
+            <li class="w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl md:w-80 md:h-80">
                 <figure class="flex items-center justify-center m-4">
                     <img src="/images/Home/doctores/Dr-Alberto-Antonio-Gonzalez-Bravo.webp" width="174" height="174"
                         alt="Dr. Alberto Antonio González Bravo" class="object-cover rounded-full aspect-square"
                         loading="lazy">
                 </figure>
-                <h3 class="mb-4 text-2xl font-semibold">Dr. Alberto González</h3>
-                <p class="text-base">Especialista en urología</p>
+                <h3 class="my-2 text-2xl font-semibold">Dr. Alberto González</h3>
+                <p class="my-2 text-base">Especialista en urología</p>
             </li>
-            <li class="text-center border-2 border-plata-200 bg-plata-100 rounded-4xl w-80 h-80">
+            <li class="w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl md:w-80 md:h-80">
                 <figure class="flex items-center justify-center m-4">
                     <img src="/images/Home/doctores/Dr-Aldo-Ivan-Galvan-Linares.webp" width="174" height="174"
                         alt="Dr. Aldo Iván Galván Linares" class="object-cover rounded-full aspect-square"
                         loading="lazy">
                 </figure>
-                <h3 class="mb-4 text-2xl font-semibold">Dr. Aldo Galvan</h3>
-                <p class="text-base">Anatomopatóloga</p>
+                <h3 class="my-2 text-2xl font-semibold">Dr. Aldo Galvan</h3>
+                <p class="my-2 text-base">Anatomopatóloga</p>
             </li>
-            <li class="text-center border-2 border-plata-200 bg-plata-100 rounded-4xl w-80 h-80">
+            <li class="w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl md:w-80 md:h-80">
                 <figure class="flex items-center justify-center m-4">
                     <img src="/images/Home/doctores/Dr-Augusto-Ramirez-Solis.webp" width="174" height="174"
                         alt="Dr. Augusto Ramírez Solís" class="object-cover rounded-full aspect-square" loading="lazy">
                 </figure>
-                <h3 class="mb-4 text-2xl font-semibold">Dr. Augusto Ramírez</h3>
-                <p class="text-base">Especialidad en genética médica</p>
+                <h3 class="my-2 text-2xl font-semibold">Dr. Augusto Ramírez</h3>
+                <p class="my-2 text-base">Especialidad en genética médica</p>
             </li>
-            <li class="text-center border-2 border-plata-200 bg-plata-100 rounded-4xl w-80 h-80">
+            <li class="w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl md:w-80 md:h-80">
                 <figure class="flex items-center justify-center m-4">
                     <img src="/images/Home/doctores/Dr-Benjamin-Sanchez-Trocino.webp" width="174" height="174"
                         alt="Dr. Benjamín Sánchez Trocino" class="object-cover rounded-full aspect-square"
                         loading="lazy">
                 </figure>
-                <h3 class="mb-4 text-2xl font-semibold">Dr. Benjamín Sánchez</h3>
-                <p class="text-base">Maxilofacial</p>
+                <h3 class="my-2 text-2xl font-semibold">Dr. Benjamín Sánchez</h3>
+                <p class="my-2 text-base">Maxilofacial</p>
             </li>
-            <li class="text-center border-2 border-plata-200 bg-plata-100 rounded-4xl w-80 h-80">
+            <li class="w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl md:w-80 md:h-80">
                 <figure class="flex items-center justify-center m-4">
                     <img src="/images/Home/doctores/Dra-Carolina-Dominguez-Meza.webp" width="174" height="174"
                         alt="Dra. Carolina Domínguez Meza" class="object-cover rounded-full aspect-square"
                         loading="lazy">
                 </figure>
-                <h3 class="mb-4 text-2xl font-semibold">Dra. Carolina Domínguez</h3>
-                <p class="text-base">Otorrinolaringología</p>
+                <h3 class="my-2 text-2xl font-semibold">Dra. Carolina Domínguez</h3>
+                <p class="my-2 text-base">Otorrinolaringología</p>
             </li>
-            <li class="text-center border-2 border-plata-200 bg-plata-100 rounded-4xl w-80 h-80">
+            <li class="w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl md:w-80 md:h-80">
                 <figure class="flex items-center justify-center m-4">
                     <img src="/images/Home/doctores/Dra-Guadalupe-Alejandra-Uvina-Quintero.webp" width="174"
                         height="174" alt="Dra. Guadalupe Alejandra Uviña Quintero"
                         class="object-cover rounded-full aspect-square" loading="lazy">
                 </figure>
-                <h3 class="mb-4 text-2xl font-semibold">Dra. Guadalupe Uviña</h3>
-                <p class="text-base">Ginecología</p>
+                <h3 class="my-2 text-2xl font-semibold">Dra. Guadalupe Uviña</h3>
+                <p class="my-2 text-base">Ginecología</p>
             </li>
-            <li class="text-center border-2 border-plata-200 bg-plata-100 rounded-4xl w-80 h-80">
+            <li class="w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl md:w-80 md:h-80">
                 <figure class="flex items-center justify-center m-4">
                     <img src="/images/Home/doctores/Dra-Fatima-Irangani-Cedillo-Azuela.webp" width="174" height="174"
                         alt="Dra. Fátima Irangani Cedillo Azuela" class="object-cover rounded-full aspect-square"
                         loading="lazy">
                 </figure>
-                <h3 class="mb-4 text-2xl font-semibold">Dra. Fátima Cedillo</h3>
-                <p class="text-base">Oftalmología</p>
+                <h3 class="my-2 text-2xl font-semibold">Dra. Fátima Cedillo</h3>
+                <p class="my-2 text-base">Oftalmología</p>
             </li>
         </ul>
     </section>
