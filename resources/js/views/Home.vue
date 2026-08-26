@@ -375,57 +375,34 @@ onMounted(async () => {
                 Médicos especialistas en nuestro hospital
             </h2>
         </header>
-<<<<<<< HEAD
         <ul class="grid w-full grid-cols-1 gap-2 md:gap-12 grid-rows-auto md:grid-cols-4 md:py-4">
             <li
                 class="grid w-full text-center border-2 border-plata-300 bg-plata-200 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
-=======
-        <ul class="flex flex-col w-full grid-cols-4 grid-rows-2 gap-5 md:grid place-items-center">
-            <li class="w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl md:w-80 md:h-80">
-                <figure class="flex items-center justify-center my-4">
->>>>>>> production
                     <img src="/images/Home/doctores/Dr-Santiago-Ignacio-Godinez-Hernandez.webp" width="174" height="174"
                         alt="Dr. Santiago Ignacio Godínez Hernández" class="object-cover rounded-full aspect-square"
                         loading="lazy">
                 </figure>
-<<<<<<< HEAD
                 <h3 class="py-1 text-2xl font-semibold text-plata-900">Dr. Santiago I. Godínez</h3>
                 <p class="py-1 text-base text-plata-600">Especialidad en genética médica</p>
             </li>
             <li
                 class="grid w-full text-center border-2 border-plata-300 bg-plata-200 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
-=======
-                <h3 class="my-2 text-2xl font-semibold">Dr. Santiago I. Godínez</h3>
-                <p class="my-2 text-base">Especialidad en genética médica</p>
-            </li>
-            <li class="w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl md:w-80 md:h-80">
-                <figure class="flex items-center justify-center m-4">
->>>>>>> production
                     <img src="/images/Home/doctores/Dr-Alberto-Antonio-Gonzalez-Bravo.webp" width="174" height="174"
                         alt="Dr. Alberto Antonio González Bravo" class="object-cover rounded-full aspect-square"
                         loading="lazy">
                 </figure>
-<<<<<<< HEAD
                 <h3 class="py-1 text-2xl font-semibold text-plata-900">Dr. Alberto González</h3>
                 <p class="py-1 text-base text-plata-600">Especialista en urología</p>
             </li>
             <li
                 class="grid w-full text-center border-2 border-plata-300 bg-plata-200 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
-=======
-                <h3 class="my-2 text-2xl font-semibold">Dr. Alberto González</h3>
-                <p class="my-2 text-base">Especialista en urología</p>
-            </li>
-            <li class="w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl md:w-80 md:h-80">
-                <figure class="flex items-center justify-center m-4">
->>>>>>> production
                     <img src="/images/Home/doctores/Dr-Aldo-Ivan-Galvan-Linares.webp" width="174" height="174"
                         alt="Dr. Aldo Iván Galván Linares" class="object-cover rounded-full aspect-square"
                         loading="lazy">
                 </figure>
-<<<<<<< HEAD
                 <h3 class="py-1 text-2xl font-semibold text-plata-900">Dr. Aldo Galvan</h3>
                 <p class="py-1 text-base text-plata-600">Anatomopatóloga</p>
             </li>
@@ -441,86 +418,42 @@ onMounted(async () => {
             <li
                 class="grid w-full text-center border-2 border-plata-300 bg-plata-200 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
-=======
-                <h3 class="my-2 text-2xl font-semibold">Dr. Aldo Galvan</h3>
-                <p class="my-2 text-base">Anatomopatóloga</p>
-            </li>
-            <li class="w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl md:w-80 md:h-80">
-                <figure class="flex items-center justify-center m-4">
-                    <img src="/images/Home/doctores/Dr-Augusto-Ramirez-Solis.webp" width="174" height="174"
-                        alt="Dr. Augusto Ramírez Solís" class="object-cover rounded-full aspect-square" loading="lazy">
-                </figure>
-                <h3 class="my-2 text-2xl font-semibold">Dr. Augusto Ramírez</h3>
-                <p class="my-2 text-base">Especialidad en genética médica</p>
-            </li>
-            <li class="w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl md:w-80 md:h-80">
-                <figure class="flex items-center justify-center m-4">
->>>>>>> production
                     <img src="/images/Home/doctores/Dr-Benjamin-Sanchez-Trocino.webp" width="174" height="174"
                         alt="Dr. Benjamín Sánchez Trocino" class="object-cover rounded-full aspect-square"
                         loading="lazy">
                 </figure>
-<<<<<<< HEAD
                 <h3 class="py-1 text-2xl font-semibold text-plata-900">Dr. Benjamín Sánchez</h3>
                 <p class="py-1 text-base text-plata-600">Maxilofacial</p>
             </li>
             <li
                 class="grid w-full text-center border-2 border-plata-300 bg-plata-200 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
-=======
-                <h3 class="my-2 text-2xl font-semibold">Dr. Benjamín Sánchez</h3>
-                <p class="my-2 text-base">Maxilofacial</p>
-            </li>
-            <li class="w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl md:w-80 md:h-80">
-                <figure class="flex items-center justify-center m-4">
->>>>>>> production
                     <img src="/images/Home/doctores/Dra-Carolina-Dominguez-Meza.webp" width="174" height="174"
                         alt="Dra. Carolina Domínguez Meza" class="object-cover rounded-full aspect-square"
                         loading="lazy">
                 </figure>
-<<<<<<< HEAD
                 <h3 class="py-1 text-2xl font-semibold text-plata-900">Dra. Carolina Domínguez</h3>
                 <p class="py-1 text-base text-plata-600">Otorrinolaringología</p>
             </li>
             <li
                 class="grid w-full text-center border-2 border-plata-300 bg-plata-200 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
-=======
-                <h3 class="my-2 text-2xl font-semibold">Dra. Carolina Domínguez</h3>
-                <p class="my-2 text-base">Otorrinolaringología</p>
-            </li>
-            <li class="w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl md:w-80 md:h-80">
-                <figure class="flex items-center justify-center m-4">
->>>>>>> production
                     <img src="/images/Home/doctores/Dra-Guadalupe-Alejandra-Uvina-Quintero.webp" width="174"
                         height="174" alt="Dra. Guadalupe Alejandra Uviña Quintero"
                         class="object-cover rounded-full aspect-square" loading="lazy">
                 </figure>
-<<<<<<< HEAD
                 <h3 class="py-1 text-2xl font-semibold text-plata-900">Dra. Guadalupe Uviña</h3>
                 <p class="py-1 text-base text-plata-600">Ginecología</p>
             </li>
             <li
                 class="grid w-full text-center border-2 border-plata-300 bg-plata-200 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
-=======
-                <h3 class="my-2 text-2xl font-semibold">Dra. Guadalupe Uviña</h3>
-                <p class="my-2 text-base">Ginecología</p>
-            </li>
-            <li class="w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl md:w-80 md:h-80">
-                <figure class="flex items-center justify-center m-4">
->>>>>>> production
                     <img src="/images/Home/doctores/Dra-Fatima-Irangani-Cedillo-Azuela.webp" width="174" height="174"
                         alt="Dra. Fátima Irangani Cedillo Azuela" class="object-cover rounded-full aspect-square"
                         loading="lazy">
                 </figure>
-<<<<<<< HEAD
                 <h3 class="py-1 text-2xl font-semibold text-plata-900">Dra. Fátima Cedillo</h3>
                 <p class="py-1 text-base text-plata-600">Oftalmología</p>
-=======
-                <h3 class="my-2 text-2xl font-semibold">Dra. Fátima Cedillo</h3>
-                <p class="my-2 text-base">Oftalmología</p>
->>>>>>> production
             </li>
         </ul>
     </section>
