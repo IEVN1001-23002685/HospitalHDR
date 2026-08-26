@@ -1,6 +1,6 @@
     <template>
         <footer class="px-5 md:px-20">
-            <div class="flex flex-col md:flex-row">
+            <div class="flex flex-col md:flex-row md:items-center">
                 <picture class="md:w-1/4">
                     <img src="/icons/HospitalDrRaulHernadez_vertical.svg" width="366" height="366" class="w-full h-full"
                         fetchpriority="high" decoding="async" loading="eager" alt="Logo pie pagina">
