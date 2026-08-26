@@ -1,5 +1,5 @@
 <template>
-    <section class="grid grid-cols-1 py-3 md:grid-cols-2 md:py-0 place-content-center place-items-center">
+    <section class="grid grid-cols-1 py-3 md:grid-cols-2 md:py-6 place-content-center place-items-center">
         <header class="text-center md:col-span-2">
             <span class="text-xs font-medium tracking-wide md:text-sm text-plata-600">
                 Lucía del Hospital Dr. Raúl Hernández
@@ -8,7 +8,7 @@
                 Farmacia Lucía
             </h1>
         </header>
-        <article class="my-2 space-y-4 md:py-24 md:row-start-2 place-content-center place-items-center">
+        <article class="my-2 space-y-4 md:py-24 md:row-start-2 place-content-center place-items-center md:my-0">
             <p class="text-base md:text-lg text-plata-900">
                 La <strong>Farmacia Lucía del Hospital Dr. Raúl Hernández</strong> forma parte de los servicios que
                 integran la atención médica del hospital, con el propósito de facilitar a pacientes y familiares el

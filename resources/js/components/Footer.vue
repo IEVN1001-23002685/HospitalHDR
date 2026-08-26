@@ -5,40 +5,41 @@
                     <img src="/icons/HospitalDrRaulHernadez_vertical.svg" width="366" height="366" class="w-full h-full"
                         fetchpriority="high" decoding="async" loading="eager" alt="Logo pie pagina">
                 </picture>
-                <nav aria-label="Footer Navigation" class="flex flex-col items-center w-3/4 gap-8 py-4 md:flex-row md:py-0">
+                <nav aria-label="Footer Navigation"
+                    class="flex flex-col gap-8 py-4 md:items-center md:w-3/4 md:flex-row md:py-0 md:justify-around">
                     <div class="space-y-3">
-                        <h3 class="text-xl font-semibold">Servicios</h3>
+                        <h3 class="text-xl font-semibold text-azul-700">Servicios</h3>
                         <ul class="space-y-2">
-                            <li><a href="#" class="hover:underline">Paquetes</a></li>
-                            <li><a href="#" class="hover:underline">Especialidades </a></li>
-                            <li><a href="#" class="hover:underline">Paquetes quirurgicos</a></li>
+                            <li><a href="#" class="hover:underline text-plata-700">Paquetes</a></li>
+                            <li><a href="#" class="hover:underline text-plata-700">Especialidades </a></li>
+                            <li><a href="#" class="hover:underline text-plata-700">Paquetes quirurgicos</a></li>
                         </ul>
                     </div>
                     <div class="space-y-3">
-                        <h3 class="text-xl font-semibold">Nosotros</h3>
+                        <h3 class="text-xl font-semibold text-azul-700">Nosotros</h3>
                         <ul class="space-y-2">
-                            <li><a href="#" class="hover:underline">Misión</a></li>
-                            <li><a href="#" class="hover:underline">Visión</a></li>
-                            <li><a href="#" class="hover:underline">Valores</a></li>
+                            <li><a href="#" class="hover:underline text-plata-700">Misión</a></li>
+                            <li><a href="#" class="hover:underline text-plata-700">Visión</a></li>
+                            <li><a href="#" class="hover:underline text-plata-700">Valores</a></li>
                         </ul>
                     </div>
                     <div class="space-y-3">
-                        <h3 class="text-xl font-semibold">Contáctanos</h3>
+                        <h3 class="text-xl font-semibold text-azul-700">Contáctanos</h3>
                         <ul class="space-y-2">
                             <li>
-                                <span>
+                                <span class="hover:underline text-plata-700">
                                     5 de Febrero 724, Col. Zona Centro, León, Gto. C.P. 37000
                                 </span>
                             </li>
                             <li>
-                                <a href="tel:+524777141973">
+                                <a href="tel:+524777141973" class="hover:underline text-plata-700">
                                     477 714 19 73
                                 </a>
                             </li>
                         </ul>
                     </div>
                     <div class="space-y-3">
-                        <h3 class="text-xl font-semibold">Siguenos</h3>
+                        <h3 class="text-xl font-semibold text-azul-700">Siguenos</h3>
                         <ul class="flex gap-4 space-y-2">
                             <li>
                                 <a href="https://www.facebook.com/hospital.hdr.leon/">

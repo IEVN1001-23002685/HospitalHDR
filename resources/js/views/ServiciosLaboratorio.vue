@@ -146,7 +146,7 @@ const seleccionarServicio = (servicio) => {
                     <h2 class="font-semibold text-black md:text-3xl">
                         {{ servicioActivo.nombre }}
                     </h2>
-                    <p class="text-xs text-gray-600 md:block md:text-sm">
+                    <p class="text-xs text-gray-600 md:block md:text-base">
                         {{ servicioActivo.descripcion }}
                     </p>
                     <span class="text-lg font-bold text-black md:text-xl">
@@ -160,7 +160,7 @@ const seleccionarServicio = (servicio) => {
                     </h3>
                     <ul class="space-y-2">
                         <li v-for="(estudio, index) in servicioActivo.estudios" :key="index"
-                            class="text-sm text-gray-200 list-disc md:text-xl">
+                            class="text-sm text-gray-200 list-disc md:text-lg">
                             {{ estudio }}
                         </li>
                     </ul>

@@ -375,9 +375,9 @@ onMounted(async () => {
                 Médicos especialistas en nuestro hospital
             </h2>
         </header>
-        <ul class="grid w-full grid-cols-1 gap-2 md:gap-12 grid-rows-auto md:grid-cols-4 md:py-4">
+        <ul class="grid w-full grid-cols-1 gap-4 md:gap-12 grid-rows-auto md:grid-cols-4 md:py-4">
             <li
-                class="grid w-full text-center border-2 border-plata-300 bg-plata-200 rounded-4xl h-80 place-content-center">
+                class="grid w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
                     <img src="/images/Home/doctores/Dr-Santiago-Ignacio-Godinez-Hernandez.webp" width="174" height="174"
                         alt="Dr. Santiago Ignacio Godínez Hernández" class="object-cover rounded-full aspect-square"
@@ -387,7 +387,7 @@ onMounted(async () => {
                 <p class="py-1 text-base text-plata-600">Especialidad en genética médica</p>
             </li>
             <li
-                class="grid w-full text-center border-2 border-plata-300 bg-plata-200 rounded-4xl h-80 place-content-center">
+                class="grid w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
                     <img src="/images/Home/doctores/Dr-Alberto-Antonio-Gonzalez-Bravo.webp" width="174" height="174"
                         alt="Dr. Alberto Antonio González Bravo" class="object-cover rounded-full aspect-square"
@@ -397,7 +397,7 @@ onMounted(async () => {
                 <p class="py-1 text-base text-plata-600">Especialista en urología</p>
             </li>
             <li
-                class="grid w-full text-center border-2 border-plata-300 bg-plata-200 rounded-4xl h-80 place-content-center">
+                class="grid w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
                     <img src="/images/Home/doctores/Dr-Aldo-Ivan-Galvan-Linares.webp" width="174" height="174"
                         alt="Dr. Aldo Iván Galván Linares" class="object-cover rounded-full aspect-square"
@@ -407,7 +407,7 @@ onMounted(async () => {
                 <p class="py-1 text-base text-plata-600">Anatomopatóloga</p>
             </li>
             <li
-                class="grid w-full text-center border-2 border-plata-300 bg-plata-200 rounded-4xl h-80 place-content-center">
+                class="grid w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
                     <img src="/images/Home/doctores/Dr-Augusto-Ramirez-Solis.webp" width="174" height="174"
                         alt="Dr. Augusto Ramírez Solís" class="object-cover rounded-full aspect-square" loading="lazy">
@@ -416,7 +416,7 @@ onMounted(async () => {
                 <p class="py-1 text-base text-plata-600">Especialidad en genética médica</p>
             </li>
             <li
-                class="grid w-full text-center border-2 border-plata-300 bg-plata-200 rounded-4xl h-80 place-content-center">
+                class="grid w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
                     <img src="/images/Home/doctores/Dr-Benjamin-Sanchez-Trocino.webp" width="174" height="174"
                         alt="Dr. Benjamín Sánchez Trocino" class="object-cover rounded-full aspect-square"
@@ -426,7 +426,7 @@ onMounted(async () => {
                 <p class="py-1 text-base text-plata-600">Maxilofacial</p>
             </li>
             <li
-                class="grid w-full text-center border-2 border-plata-300 bg-plata-200 rounded-4xl h-80 place-content-center">
+                class="grid w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
                     <img src="/images/Home/doctores/Dra-Carolina-Dominguez-Meza.webp" width="174" height="174"
                         alt="Dra. Carolina Domínguez Meza" class="object-cover rounded-full aspect-square"
@@ -436,7 +436,7 @@ onMounted(async () => {
                 <p class="py-1 text-base text-plata-600">Otorrinolaringología</p>
             </li>
             <li
-                class="grid w-full text-center border-2 border-plata-300 bg-plata-200 rounded-4xl h-80 place-content-center">
+                class="grid w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
                     <img src="/images/Home/doctores/Dra-Guadalupe-Alejandra-Uvina-Quintero.webp" width="174"
                         height="174" alt="Dra. Guadalupe Alejandra Uviña Quintero"
@@ -446,7 +446,7 @@ onMounted(async () => {
                 <p class="py-1 text-base text-plata-600">Ginecología</p>
             </li>
             <li
-                class="grid w-full text-center border-2 border-plata-300 bg-plata-200 rounded-4xl h-80 place-content-center">
+                class="grid w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
                     <img src="/images/Home/doctores/Dra-Fatima-Irangani-Cedillo-Azuela.webp" width="174" height="174"
                         alt="Dra. Fátima Irangani Cedillo Azuela" class="object-cover rounded-full aspect-square"
