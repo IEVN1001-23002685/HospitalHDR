@@ -188,7 +188,7 @@ onMounted(async () => {
             </h2>
         </header>
         <ul class="flex flex-col justify-around w-full gap-4 py-4 md:flex-row">
-            <li class="px-8 py-12 text-left border-2 border-gray-300 md:w-1/3 bg-gray-50 rounded-4xl">
+            <li class="px-8 py-12 text-left border-2 md:w-1/3 rounded-4xl border-plata-200 bg-plata-100">
                 <figure class="flex items-center justify-center w-16 h-16 mb-16 bg-blue-100 rounded-full">
                     <img src="/icons/capsule.svg" alt="Icono de paquetes quirúrgicos" class="w-11 h-11">
                 </figure>
@@ -205,7 +205,7 @@ onMounted(async () => {
                         class="w-6 bg-gray-300 rounded-full">
                 </RouterLink>
             </li>
-            <li class="px-8 py-12 text-left border-2 border-gray-300 md:w-1/3 bg-gray-50 rounded-4xl">
+            <li class="px-8 py-12 text-left border-2 md:w-1/3 rounded-4xl border-plata-200 bg-plata-100">
                 <figure class="flex items-center justify-center w-16 h-16 mb-16 bg-gray-100 rounded-full">
                     <img src="/icons/hospital.svg" alt="Icono de servicios integrales" class="w-11 h-11">
                 </figure>
@@ -222,7 +222,7 @@ onMounted(async () => {
                         class="w-6 bg-gray-300 rounded-full">
                 </RouterLink>
             </li>
-            <li class="px-8 py-12 text-left border-2 border-gray-300 md:w-1/3 bg-gray-50 rounded-4xl">
+            <li class="px-8 py-12 text-left border-2 md:w-1/3 rounded-4xl border-plata-200 bg-plata-100">
                 <figure class="flex items-center justify-center w-16 h-16 mb-16 bg-red-100 rounded-full">
                     <img src="/icons/heart-pulse.svg" alt="Icono de paquetes quirúrgicos" class="w-11 h-11">
                 </figure>
