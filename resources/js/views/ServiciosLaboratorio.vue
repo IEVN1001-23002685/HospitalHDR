@@ -119,7 +119,7 @@ const seleccionarServicio = (servicio) => {
 </script>
 
 <template>
-    <section class="flex flex-col items-center py-3">
+    <section class="flex flex-col items-center justify-center md:h-11/12 md:py-12">
         <header class="flex flex-col items-center justify-center md:w-5xl w-80">
             <span class="text-xs font-medium tracking-wide md:text-sm text-plata-600">
                 Nuestros servicios
@@ -146,14 +146,15 @@ const seleccionarServicio = (servicio) => {
                     <h2 class="font-semibold text-black md:text-3xl">
                         {{ servicioActivo.nombre }}
                     </h2>
-                    <p class="text-xs gray-600 text- md:block">
+                    <p class="text-xs text-gray-600 md:block md:text-sm">
                         {{ servicioActivo.descripcion }}
                     </p>
                     <span class="text-lg font-bold text-black md:text-xl">
                         ${{ servicioActivo.precio }}
                     </span>
                 </header>
-                <footer class="absolute bottom-0 left-0 z-10 w-full p-2 md:p-12 bg-linear-to-t from-black to-transparent">
+                <footer
+                    class="absolute bottom-0 left-0 z-10 w-full p-2 md:p-12 bg-linear-to-t from-black to-transparent">
                     <h3 class="sr-only md:text-gray-200 md:not-sr-only md:text-2xl md:mb-4">
                         Estudios incluidos
                     </h3>

@@ -365,23 +365,23 @@ onMounted(async () => {
         <figure class="w-full overflow-x-auto scrollbar-none md:w-3/4">
             <div class="flex items-center gap-6 md:gap-16">
                 <picture v-for="(slide, index) in slides" :key="index"
-                    :ref="(element) => setSlideElement(element, index)" class="w-[80vw] shrink-0 md:w-130">
-                    <img :src="slide.image" :alt="slide.alt" class="w-full rounded-lg md:md:max-h-195 max-h-120"
-                        width="335" height="480" loading="lazy">
+                    :ref="(element) => setSlideElement(element, index)" class="shrink-0 md:w-106.75 w-4/5">
+                    <img :src="slide.image" :alt="slide.alt" class="w-full rounded-lg md:md:max-h-160 max-h-120"
+                        width="268" height="476" loading="lazy">
                 </picture>
             </div>
         </figure>
     </section>
-    <section class="flex flex-col items-center justify-center w-full py-6">
-        <header class="flex flex-col items-center">
-            <p class="my-4 text-sm font-medium tracking-wide text-plata-700">Nuestro equipo</p>
-            <h2 class="pt-4 pb-8 text-3xl font-medium text-center text-azul-700 md:text-5xl">
+    <section class="w-full py-6">
+        <header class="">
+            <p class="py-2 text-sm font-medium tracking-wide text-plata-700">Nuestro equipo</p>
+            <h2 class="py-2 text-3xl font-medium text-center text-azul-700 md:text-5xl">
                 Médicos especialistas en nuestro hospital
             </h2>
         </header>
-        <ul class="flex flex-col w-full grid-cols-4 grid-rows-2 gap-5 md:grid place-items-center">
-            <li class="text-center border-2 border-gray-300 bg-gray-50 rounded-4xl w-80 h-80">
-                <figure class="flex items-center justify-center m-4">
+        <ul class="w-full gap-5">
+            <li class="w-full text-center border-2 border-gray-300 bg-gray-50 rounded-4xl h-80">
+                <figure class="m-4">
                     <img src="/images/Home/doctores/Dr-Santiago-Ignacio-Godinez-Hernandez.webp" width="174" height="174"
                         alt="Dr. Santiago Ignacio Godínez Hernández" class="object-cover rounded-full aspect-square"
                         loading="lazy">

@@ -5,7 +5,7 @@
                     <img src="/icons/HospitalDrRaulHernadez_vertical.svg" width="366" height="366" class="w-full h-full"
                         fetchpriority="high" decoding="async" loading="eager" alt="Logo pie pagina">
                 </picture>
-                <nav aria-label="Footer Navigation" class="flex flex-col justify-around w-3/4 gap-8 py-4 md:flex-row">
+                <nav aria-label="Footer Navigation" class="flex flex-col items-center w-3/4 gap-8 py-4 md:flex-row md:py-0">
                     <div class="space-y-3">
                         <h3 class="text-xl font-semibold">Servicios</h3>
                         <ul class="space-y-2">
