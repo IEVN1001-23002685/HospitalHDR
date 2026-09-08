@@ -6,8 +6,10 @@
     RewriteEngine On
     RewriteBase /
 
-    RewriteCond %{HTTPS} !=on
-    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    # Forzar HTTPS y dominio sin www
+    RewriteCond %{HTTPS} !=on [OR]
+    RewriteCond %{HTTP_HOST} ^www\.hospitalhdr\.com$ [NC]
+    RewriteRule ^ https://hospitalhdr.com%{REQUEST_URI} [L,R=301]
 
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
