@@ -55,5 +55,6 @@ Route::get('/{any?}', function ($any = null) use ($goneUrls) {
         abort(410);
     }
 
-    return view('home.index');
+    abort(404);
+
 })->where('any', '.*');

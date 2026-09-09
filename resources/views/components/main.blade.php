@@ -55,7 +55,6 @@
     </script>
 </head>
 
-<body class="font-aeonik" id="app">
-</body>
+<body class="font-aeonik" id="app"></body>
 
 </html>
