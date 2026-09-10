@@ -47,6 +47,13 @@ $goneUrls = [
     '/especialidades-2'
 ];
 
+Route::view('/', 'home.index')->name('inicio');
+Route::view('/quienes-somos', 'home.index')->name('nosotros');
+Route::view('/servicios', 'home.index')->name('servicios');
+Route::view('/directorio-medico', 'home.index')->name('directorio');
+Route::view('/directorio-medico/{slug}', 'home.index')->name('medico');
+Route::view('/farmacia', 'home.index')->name('farmacia');
+
 Route::get('/{any?}', function ($any = null) use ($goneUrls) {
 
     $path = '/' . ltrim($any ?? '', '/');
