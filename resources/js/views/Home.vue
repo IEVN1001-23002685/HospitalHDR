@@ -5,10 +5,6 @@ const currentSlide = ref(0)
 
 const slides = [
     {
-        image: '/images/Home/acontecimientos/7-Abril-Dia-Mundial-de-la-Salud.webp',
-        alt: 'Campaña del Día Mundial de la Salud'
-    },
-    {
         image: '/images/Home/acontecimientos/11-Abril-Dia-Mundial-del-Parkinson.webp',
         alt: 'Campaña del Día Mundial del Parkinson'
     },
@@ -31,10 +27,6 @@ const slides = [
     {
         image: '/images/Home/acontecimientos/10-Septiembre-Día-Mundial-Prevención-del-Suicidio.webp',
         alt: 'Campaña del Día Mundial para la Prevención del Suicidio'
-    },
-    {
-        image: '/images/Home/acontecimientos/15-Septiembre-Día-Mundial-del-Linfoma.webp',
-        alt: 'Campaña del Día Mundial del Linfoma'
     },
     {
         image: '/images/Home/acontecimientos/17-Septiembre-Día-Mundial-de-la-Seguridad-del-Paciente.webp',
@@ -316,9 +308,9 @@ onMounted(async () => {
             </figure>
         </div>
     </section>
-    <section class="flex flex-col items-center justify-center w-full gap-8 py-6 md:flex-row md:gap-12 md:h-screen">
-        <div class="flex flex-col items-start justify-between w-full md:w-1/4 md:h-135">
-            <header class="w-full md:w-105">
+    <section class="flex flex-col items-center justify-center w-full gap-4 py-6 md:flex-row md:gap-12 md:h-screen">
+        <div class="flex flex-col items-start justify-between w-full md:w-1/5 md:h-[85%] md">
+            <header class="w-full ">
                 <span class="py-2 text-lg font-medium text-plata-700">
                     Actualidad médica
                 </span>
@@ -358,10 +350,10 @@ onMounted(async () => {
                 </div>
             </aside>
         </div>
-        <figure class="w-full overflow-x-auto scrollbar-none md:w-3/4">
-            <div class="flex items-center gap-6 md:gap-16">
+        <figure class="w-full overflow-x-auto scrollbar-none md:w-4/5">
+            <div class="flex items-center gap-6 md:gap-8">
                 <picture v-for="(slide, index) in slides" :key="index"
-                    :ref="(element) => setSlideElement(element, index)" class="shrink-0 md:w-106.75 w-4/5">
+                    :ref="(element) => setSlideElement(element, index)" class="w-4/5 shrink-0 md:w-150">
                     <img :src="slide.image" :alt="slide.alt" class="w-full rounded-lg md:md:max-h-160 max-h-120"
                         width="268" height="476" loading="lazy">
                 </picture>
