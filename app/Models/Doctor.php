@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Doctor extends Model
+{
+    protected $fillable = [
+        'nombre',
+        'apellido',
+        'slug',
+        'grado',
+        'grado_prefijo',
+        'alias',
+        'profesion',
+        'consultorio',
+        'cedula',
+        'horario',
+        'imagen',
+        'imagen_perfil',
+        'especialidad_id',
+    ];
+
+    public function especialidad(): BelongsTo
+    {
+        return $this->belongsTo(Especialidad::class, 'especialidad_id');
+    }
+}
