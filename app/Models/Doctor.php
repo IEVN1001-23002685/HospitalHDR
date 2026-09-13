@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Doctor extends Model
 {
+    protected $table = 'doctores';
+
     protected $fillable = [
         'nombre',
         'apellido',

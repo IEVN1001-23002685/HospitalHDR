@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Estudio extends Model
 {
+    protected $table = 'estudios';
+
     protected $fillable = ['nombre'];
 
     public function servicios(): BelongsToMany
