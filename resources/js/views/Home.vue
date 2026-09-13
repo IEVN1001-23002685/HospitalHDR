@@ -231,7 +231,7 @@ onBeforeUnmount(() => {
                     experiencia hospitalaria organizada y confiable.
                 </p>
                 <RouterLink to="/servicios"
-                    class="flex items-center justify-center gap-4 px-2 py-2 mt-16 text-base font-semibold cursor-pointer rounded-4xl">
+                    class="flex items-start gap-4 px-2 py-2 mt-16 text-base font-semibold cursor-pointer rounded-4xl">
                     Conoce más
                     <img src="/icons/arrow-right-short.svg" alt="" width="24" height="24"
                         class="w-6 bg-gray-300 rounded-full">
