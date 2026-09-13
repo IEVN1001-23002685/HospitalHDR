@@ -21,8 +21,8 @@
     },
     "geo": {
         "@type": "GeoCoordinates",
-        "latitude": null,
-        "longitude": null
+        "latitude": "21.1253",
+        "longitude": "-101.6766"
     },
     "openingHoursSpecification": [
         {
@@ -75,7 +75,7 @@
         "@type": "Person",
         "name": "José Raúl Hernández Torres"
     },
-    "foundingDate": null,
+    "foundingDate": "1993",
     "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": "3.8",

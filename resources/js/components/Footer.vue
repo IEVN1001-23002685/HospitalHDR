@@ -10,17 +10,17 @@
                     <div class="space-y-3">
                         <h3 class="text-xl font-semibold text-azul-700">Servicios</h3>
                         <ul class="space-y-2">
-                            <li><a href="#" class="hover:underline text-plata-700">Paquetes</a></li>
-                            <li><a href="#" class="hover:underline text-plata-700">Especialidades </a></li>
-                            <li><a href="#" class="hover:underline text-plata-700">Paquetes quirurgicos</a></li>
+                            <li><RouterLink to="/servicios" class="hover:underline text-plata-700">Paquetes</RouterLink></li>
+                            <li><RouterLink to="/directorio-medico" class="hover:underline text-plata-700">Especialidades</RouterLink></li>
+                            <li><RouterLink to="/servicios" class="hover:underline text-plata-700">Paquetes quirurgicos</RouterLink></li>
                         </ul>
                     </div>
                     <div class="space-y-3">
                         <h3 class="text-xl font-semibold text-azul-700">Nosotros</h3>
                         <ul class="space-y-2">
-                            <li><a href="#" class="hover:underline text-plata-700">Misión</a></li>
-                            <li><a href="#" class="hover:underline text-plata-700">Visión</a></li>
-                            <li><a href="#" class="hover:underline text-plata-700">Valores</a></li>
+                            <li><RouterLink to="/quienes-somos" class="hover:underline text-plata-700">Misión</RouterLink></li>
+                            <li><RouterLink to="/quienes-somos" class="hover:underline text-plata-700">Visión</RouterLink></li>
+                            <li><RouterLink to="/quienes-somos" class="hover:underline text-plata-700">Valores</RouterLink></li>
                         </ul>
                     </div>
                     <div class="space-y-3">
@@ -42,13 +42,13 @@
                         <h3 class="text-xl font-semibold text-azul-700">Siguenos</h3>
                         <ul class="flex gap-4 space-y-2">
                             <li>
-                                <a href="https://www.facebook.com/hospital.hdr.leon/">
+                                <a href="https://www.facebook.com/hospital.hdr.leon/" target="_blank" rel="noopener noreferrer">
                                     <img src="/icons/facebook.svg" alt="Facebook del Hospital Dr. Raul Hernandez"
                                         width="32" height="32">
                                 </a>
                             </li>
                             <li>
-                                <a href="https://www.instagram.com/hospitalhrraulhernandez/">
+                                <a href="https://www.instagram.com/hospitalhrraulhernandez/" target="_blank" rel="noopener noreferrer">
                                     <img src="/icons/instagram.svg" alt="Instagram del Hospital Dr. Raul Hernandez"
                                         width="32" height="32">
                                 </a>

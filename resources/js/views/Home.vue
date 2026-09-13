@@ -1,7 +1,8 @@
 <script setup>
-import { onMounted, ref, nextTick } from 'vue'
+import { onMounted, onBeforeUnmount, ref, nextTick } from 'vue'
 
 const currentSlide = ref(0)
+const activeTimers = []
 
 const slides = [
     {
@@ -109,6 +110,7 @@ onMounted(async () => {
                     element.textContent = current + '+'
                 }, 16)
 
+                activeTimers.push(timer)
                 observer.unobserve(element)
             })
         },
@@ -120,6 +122,10 @@ onMounted(async () => {
     counters.forEach((counter) => {
         observer.observe(counter)
     })
+})
+
+onBeforeUnmount(() => {
+    activeTimers.forEach(timer => clearInterval(timer))
 })
 </script>
 
@@ -224,12 +230,12 @@ onMounted(async () => {
                     procedimientos y acompañamiento médico antes, durante y después de la intervención, facilitando una
                     experiencia hospitalaria organizada y confiable.
                 </p>
-                <button
+                <RouterLink to="/servicios"
                     class="flex items-center justify-center gap-4 px-2 py-2 mt-16 text-base font-semibold cursor-pointer rounded-4xl">
                     Conoce más
                     <img src="/icons/arrow-right-short.svg" alt="" width="24" height="24"
                         class="w-6 bg-gray-300 rounded-full">
-                </button>
+                </RouterLink>
             </li>
         </ul>
     </section>
@@ -350,7 +356,7 @@ onMounted(async () => {
                 </div>
             </aside>
         </div>
-        <figure class="w-full overflow-x-auto scrollbar-none md:w-4/5">
+        <figure class="w-full overflow-x-auto scrollbar-none md:w-4/5" aria-live="polite">
             <div class="flex items-center gap-6 md:gap-8">
                 <picture v-for="(slide, index) in slides" :key="index"
                     :ref="(element) => setSlideElement(element, index)" class="w-4/5 shrink-0 md:w-150">

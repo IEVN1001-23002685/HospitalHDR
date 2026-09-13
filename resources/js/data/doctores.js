@@ -710,14 +710,14 @@ export const doctores = [
         nombre: "Asael",
         apellido: "Palafox Cázarez",
         alias: "Asael Palafox",
-        slug: "asael-palafoz-cazarez",
+        slug: "asael-palafox-cazarez",
         especialidad: "Oncología Clínica",
         especialidadCategoria: "Clínicas",
         consultorio: "114",
         cedula: "3536678",
         horario: "Lun – Vie: 9:00 – 15:00",
-        imagen: "/images/directorio/dr-asael-palafoz-cazarez.webp",
-        imagenPerfil: "/images/directorio/perfil/perfil-dr-asael-palafoz-cazarez.webp"
+        imagen: "/images/directorio/dr-asael-palafox-cazarez.webp",
+        imagenPerfil: "/images/directorio/perfil/perfil-dr-asael-palafox-cazarez.webp"
     },
     {
         id: 46,

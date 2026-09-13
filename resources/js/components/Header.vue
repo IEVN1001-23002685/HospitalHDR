@@ -20,7 +20,7 @@ function cerrarMenu() {
                 <img src="/icons/HospitalDrRaulHernadez_horizontal.svg" alt="Logo del Hospital Dr. Raul Hernandez"
                     width="350" height="75">
             </RouterLink>
-            <button @click="toggleMenu" aria-label="Abrir menú de navegación"
+            <button @click="toggleMenu" :aria-label="menuAbierto ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'" :aria-expanded="menuAbierto"
                 class="p-2 focus:outline-none text-primary md:hidden">
                 <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-list"
                     viewBox="0 0 16 16">

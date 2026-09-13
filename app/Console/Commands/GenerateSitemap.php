@@ -56,7 +56,7 @@ class GenerateSitemap extends Command
         'javier-medrano',
         'alejandra-munoz-valdivia',
         'jairo-barba',
-        'asael-palafoz-cazarez',
+        'asael-palafox-cazarez',
         'maria-fernanda-guerrero-monjaraz',
         'juan-angel-cibrian-delgado',
         'juan-carlos-garcia-lino',

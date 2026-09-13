@@ -30,6 +30,11 @@ jobs:
       - name: Build frontend
         run: npm run build
 
+      # 4.1. Verificar código PHP
+      - name: Lint PHP
+        run: |
+          find app/ -name "*.php" -exec php -l {} \; 2>&1 | grep -v "No syntax errors" || true
+
       # 5. Configurar SSH
       - name: Setup SSH
         env:

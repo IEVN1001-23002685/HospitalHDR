@@ -1,5 +1,3 @@
-```gitignore
-
 .env
 .env.*
 !.env.example
@@ -27,8 +25,6 @@
 /public/build/
 /public/hot
 
-/api/
-
 /.idea/
 /.vscode/
 /.fleet/
@@ -51,4 +47,3 @@ docker-compose.yml
 Dockerfile
 Homestead.json
 Homestead.yaml
-```

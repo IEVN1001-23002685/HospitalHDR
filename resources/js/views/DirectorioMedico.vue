@@ -29,39 +29,7 @@
             <select v-model="filtros.consultorio" aria-label="Seleciona el consultorio" name="consultorio"
                 class="md:min-w-50 transition-[background] duration-1000 ease-in-out open:bg-sexto text-tertiary md:text-base font-medium bg-plata-200 px-4 py-2 rounded-2xl text-center flex items-center justify-center text-sm">
                 <option value="">Consultorio</option>
-                <optgroup label="100 - 110">
-                    <option value="102">102</option>
-                    <option value="103">103</option>
-                    <option value="104">104</option>
-                    <option value="106">106</option>
-                    <option value="107">107</option>
-                    <option value="108">108</option>
-                    <option value="109">109</option>
-                    <option value="110">110</option>
-                </optgroup>
-                <optgroup label="111 - 120">
-                    <option value="111">111</option>
-                    <option value="112">112</option>
-                    <option value="113">113</option>
-                    <option value="114">114</option>
-                    <option value="118">118</option>
-                    <option value="120">120</option>
-                </optgroup>
-                <optgroup label="131 - 140">
-                    <option value="131">131</option>
-                    <option value="132">132</option>
-                    <option value="133">133</option>
-                    <option value="134">134</option>
-                    <option value="135">135</option>
-                    <option value="137">137</option>
-                    <option value="139">139</option>
-                    <option value="140">140</option>
-                </optgroup>
-                <optgroup label="141 - 145">
-                    <option value="141">141</option>
-                    <option value="142">142</option>
-                    <option value="143">143</option>
-                </optgroup>
+                <option v-for="c in consultorios" :key="c" :value="c">{{ c }}</option>
             </select>
             <input v-model="nombreBusqueda" type="search" placeholder="Ingresa el nombre" aria-label="Buscar por Nombre"
                 name="nombre"
@@ -110,6 +78,8 @@
 import { ref, computed, watch } from 'vue'
 import { doctores } from '../data/doctores.js'
 import { setSlugsFiltrados } from '../data/directorioState.js'
+
+const consultorios = [...new Set(doctores.map(d => d.consultorio))].sort()
 
 const hayFiltrosActivos = computed(() => {
     return (

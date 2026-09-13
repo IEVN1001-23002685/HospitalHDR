@@ -32,8 +32,8 @@
             </p>
         </article>
         <figure class="md:py-24 md:row-start-2 place-content-center place-items-center">
-            <img src="/images/farmacia/farmacia-lucia-del-hospital-raul-hernadez.webp" alt="" class="w-full rounded-2xl"
-                width="335" heigth="222" fetchpriority="high" decoding="async" loading="eager">
+            <img src="/images/farmacia/farmacia-lucia-del-hospital-raul-hernadez.webp" alt="Farmacia Lucía del Hospital Dr. Raúl Hernández" class="w-full rounded-2xl"
+                width="335" height="222" fetchpriority="high" decoding="async" loading="eager">
         </figure>
     </section>
     <section class="py-4 md:py-18">
@@ -47,37 +47,37 @@
                         Medicamentos disponibles en Farmacia Lucía del Hospital Dr. Raúl Hernández
                     </h2>
                 </header>
-                <img src="/images/farmacia/medicamentos/promocion-medicamentos.jpeg" alt="" width="335" heigth="222"
+                <img src="/images/farmacia/medicamentos/promocion-medicamentos.jpeg" alt="Promociones de medicamentos en Farmacia Lucía" width="335" height="222"
                     class="object-center w-full my-4 rounded-2xl">
             </figure>
             <figure
                 class="w-full bg-plata-100 md:col-start-2 md:row-start-1 md:justify-self-end md:place-items-end md:max-w-120 rounded-tl-2xl">
-                <img src="/images/farmacia/medicamentos/etral-etoricoxib-caja-90-mg.jpeg" alt="" width="168"
-                    heigth="117" class="object-center w-full p-2 rounded-2xl min-w-42 md:max-w-100">
+                <img src="/images/farmacia/medicamentos/etral-etoricoxib-caja-90-mg.jpeg" alt="Etral Etoricoxib 90mg" width="168"
+                    height="117" class="object-center w-full p-2 rounded-2xl min-w-42 md:max-w-100">
             </figure>
             <figure
                 class="w-full bg-plata-100 md:col-start-3 md:row-start-1 md:justify-self-start md:place-items-start md:max-w-120 rounded-tr-2xl">
-                <img src="/images/farmacia/medicamentos/etral-etoricoxib-caja-120-mg.jpeg" alt="" width="168"
-                    heigth="117" class="object-center w-full p-2 rounded-2xl min-w-42 md:max-w-100">
+                <img src="/images/farmacia/medicamentos/etral-etoricoxib-caja-120-mg.jpeg" alt="Etral Etoricoxib 120mg" width="168"
+                    height="117" class="object-center w-full p-2 rounded-2xl min-w-42 md:max-w-100">
             </figure>
             <figure
                 class="w-full bg-plata-100 md:col-start-2 md:row-start-2 md:justify-self-end md:place-items-end md:max-w-120">
-                <img src="/images/farmacia/medicamentos/dorsal-carisoprodol-meloxicam.jpeg" alt="" width="168"
-                    heigth="117" class="object-center w-full p-2 rounded-2xl min-w-42 md:max-w-100">
+                <img src="/images/farmacia/medicamentos/dorsal-carisoprodol-meloxicam.jpeg" alt="Dorsal Carisoprodol Meloxicam" width="168"
+                    height="117" class="object-center w-full p-2 rounded-2xl min-w-42 md:max-w-100">
             </figure>
             <figure
                 class="w-full bg-plata-100 md:col-start-3 md:row-start-2 md:justify-self-start md:place-items-start md:max-w-120">
-                <img src="/images/farmacia/medicamentos/keral-dexketoprofeno.jpeg" alt="" width="168" heigth="117"
+                <img src="/images/farmacia/medicamentos/keral-dexketoprofeno.jpeg" alt="Keral Dexketoprofeno" width="168" height="117"
                     class="object-center w-full p-2 rounded-2xl min-w-42 md:max-w-100">
             </figure>
             <figure
                 class="w-full bg-plata-100 md:col-start-2 md:row-start-3 md:justify-self-end md:place-items-end md:max-w-120 rounded-bl-2xl">
-                <img src="/images/farmacia/medicamentos/velian-dexketoprofeno.jpeg" alt="" width="168" heigth="117"
+                <img src="/images/farmacia/medicamentos/velian-dexketoprofeno.jpeg" alt="Velian Dexketoprofeno" width="168" height="117"
                     class="object-center w-full p-2 rounded-2xl min-w-42 md:max-w-100">
             </figure>
             <figure
                 class="w-full bg-plata-100 md:col-start-3 md:row-start-3 md:justify-self-start md:place-items-start md:max-w-120 rounded-br-2xl">
-                <img src="/images/farmacia/medicamentos/dalexiadol.jpeg" alt="" width="168" heigth="117"
+                <img src="/images/farmacia/medicamentos/dalexiadol.jpeg" alt="Dalexiadol" width="168" height="117"
                     class="object-center w-full p-2 rounded-2xl min-w-42 md:max-w-100">
             </figure>
         </article>

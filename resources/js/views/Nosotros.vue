@@ -90,7 +90,7 @@
         </header>
         <figure>
             <video controls playsinline preload="metadata" poster="/images/Nosotros/portadaVideo.jpeg"
-                class="w-full rounded-3xl">
+                class="w-full rounded-3xl" aria-label="Video institucional del Hospital Dr. Raúl Hernández">
                 <source src="/video/institucional_HR2.mp4" type="video/mp4">
             </video>
         </figure>

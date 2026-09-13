@@ -143,7 +143,11 @@ function volver() {
             </a>
         </article>
     </section>
-    <div v-else class="flex items-center justify-center py-20">
+    <div v-else class="flex flex-col items-center justify-center gap-4 py-20">
         <p class="text-xl text-gray-500">Médico no encontrado.</p>
+        <RouterLink to="/directorio-medico"
+            class="px-6 py-3 text-sm font-semibold text-white transition-colors bg-blue-600 rounded-lg hover:bg-blue-700">
+            Volver al directorio
+        </RouterLink>
     </div>
 </template>

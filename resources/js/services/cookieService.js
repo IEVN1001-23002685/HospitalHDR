@@ -94,7 +94,9 @@ export function getAllCookies() {
   for (let cookie of cookieArray) {
     cookie = cookie.trim();
     if (cookie) {
-      const [name, value] = cookie.split('=');
+      const eqIndex = cookie.indexOf('=');
+      const name = cookie.substring(0, eqIndex);
+      const value = cookie.substring(eqIndex + 1);
       try {
         cookies[decodeURIComponent(name)] = JSON.parse(decodeURIComponent(value));
       } catch (e) {

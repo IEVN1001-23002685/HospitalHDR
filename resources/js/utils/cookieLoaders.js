@@ -130,6 +130,30 @@ export function loadMixpanel(mixpanelToken) {
 }
 
 /**
+ * Carga Microsoft Clarity si el usuario lo permite
+ */
+export function loadClarity(clarityId) {
+  if (!isConsentGiven('analytics')) {
+    console.log('Clarity deshabilitado: sin consentimiento');
+    return;
+  }
+
+  if (!clarityId) {
+    console.warn('Clarity ID no configurado');
+    return;
+  }
+
+  if (document.getElementById('clarity-script')) {
+    return;
+  }
+
+  const script = document.createElement('script');
+  script.id = 'clarity-script';
+  script.text = `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${clarityId}")`;
+  document.head.appendChild(script);
+}
+
+/**
  * Carga reCAPTCHA si el usuario lo permite (considerado no-personalizado)
  */
 export function loadRecaptcha(recaptchaKey, options = {}) {
@@ -168,7 +192,6 @@ export function loadSentry(sentryDsn, environment = 'production') {
 
   const script = document.createElement('script');
   script.src = 'https://browser.sentry-cdn.com/7.0.0/bundle.min.js';
-  script.integrity = 'sha384-...'; // Reemplaza con el integrity correcto
   script.crossOrigin = 'anonymous';
   script.onload = () => {
     window.Sentry.init({
@@ -192,6 +215,7 @@ export function initializeThirdPartyScripts(config = {}) {
     mixpanelToken = null,
     recaptchaKey = null,
     sentryDsn = null,
+    clarityId = null,
   } = config;
 
   // Carga condicional de scripts
@@ -217,6 +241,10 @@ export function initializeThirdPartyScripts(config = {}) {
 
   if (sentryDsn) {
     loadSentry(sentryDsn);
+  }
+
+  if (clarityId) {
+    loadClarity(clarityId);
   }
 
   console.log('Scripts de terceros cargados según consentimiento');
