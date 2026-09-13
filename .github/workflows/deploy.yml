@@ -55,7 +55,19 @@ jobs:
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
             "echo 'SSH connection successful'"
 
-      # 7. Crear .env de producción en el runner
+      # 7. Validar secrets
+      - name: Validate required secrets
+        run: |
+          if [ -z "${{ secrets.APP_KEY }}" ]; then
+            echo "::error::APP_KEY secret is not set"
+            exit 1
+          fi
+          if [ -z "${{ secrets.DB_PASSWORD }}" ]; then
+            echo "::error::DB_PASSWORD secret is not set"
+            exit 1
+          fi
+
+      # 8. Crear .env de producción en el runner
       - name: Create production .env
         env:
           APP_KEY: ${{ secrets.APP_KEY }}
@@ -68,7 +80,7 @@ jobs:
           APP_ENV=production
           APP_KEY=${APP_KEY}
           APP_DEBUG=false
-          APP_URL=https://hospitalhdr.com 
+          APP_URL=https://hospitalhdr.com
 
           APP_LOCALE=es
           APP_FALLBACK_LOCALE=es
@@ -118,7 +130,7 @@ jobs:
           MAIL_USERNAME=null
           MAIL_PASSWORD=null
           MAIL_FROM_ADDRESS="hello@hospitalhdr.com"
-          MAIL_FROM_NAME="\${APP_NAME}"
+          MAIL_FROM_NAME="${APP_NAME}"
 
           AWS_ACCESS_KEY_ID=
           AWS_SECRET_ACCESS_KEY=
@@ -126,12 +138,12 @@ jobs:
           AWS_BUCKET=
           AWS_USE_PATH_STYLE_ENDPOINT=false
 
-          VITE_APP_NAME="\${APP_NAME}"
+          VITE_APP_NAME="${APP_NAME}"
           EOF
 
           chmod 600 .env.production
 
-      # 8. Desplegar Laravel
+      # 9. Desplegar Laravel
       - name: Deploy Laravel
         run: |
           rsync -az --delete \
@@ -142,6 +154,10 @@ jobs:
             --exclude='node_modules/' \
             --exclude='vendor/' \
             --exclude='storage/' \
+            --exclude='tests/' \
+            --exclude='README.md' \
+            --exclude='.editorconfig' \
+            --exclude='.gitattributes' \
             -e "ssh -4 \
               -i ~/.ssh/github_actions_hospitalhdr \
               -p ${{ secrets.HOSTINGER_PORT }} \
@@ -149,7 +165,7 @@ jobs:
             ./ \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR/"
 
-      # 9. Instalar .env de producción
+      # 10. Instalar .env de producción
       - name: Deploy production .env
         run: |
           rsync -az \
@@ -160,7 +176,7 @@ jobs:
             .env.production \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR/.env"
 
-      # 10. Instalar dependencias PHP
+      # 11. Instalar dependencias PHP
       - name: Install Laravel dependencies
         run: |
           ssh \
@@ -173,9 +189,9 @@ jobs:
              composer install \
                --no-dev \
                --prefer-dist \
-               --optimize-autoloader"
+               --optimize-autoloader || { echo '::error::Composer install failed'; exit 1; }"
 
-      # 11. Preparar storage
+      # 12. Preparar storage
       - name: Prepare Laravel storage
         run: |
           ssh \
@@ -193,7 +209,7 @@ jobs:
                storage/logs && \
              chmod -R 775 storage"
 
-      # 12. Optimizar Laravel
+      # 13. Optimizar Laravel
       - name: Optimize Laravel
         run: |
           ssh \
@@ -205,7 +221,7 @@ jobs:
             "cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR && \
              php artisan optimize"
 
-      # 13. Desplegar public/
+      # 14. Desplegar public/
       - name: Deploy public files
         run: |
           rsync -az --delete \
@@ -216,7 +232,18 @@ jobs:
             public/ \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/home/u932571146/domains/hospitalhdr.com/public_html/"
 
-      # 14. Eliminar .env temporal del runner
+      # 15. Health check post-despliegue
+      - name: Verify deployment
+        run: |
+          sleep 10
+          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://hospitalhdr.com)
+          if [ "$HTTP_STATUS" -ne 200 ]; then
+            echo "::error::Health check failed with HTTP $HTTP_STATUS"
+            exit 1
+          fi
+          echo "Health check passed (HTTP $HTTP_STATUS)"
+
+      # 16. Eliminar .env temporal del runner
       - name: Cleanup
         if: always()
         run: |
