@@ -6,39 +6,39 @@ const activeTimers = []
 
 const slides = [
     {
-        image: '/images/Home/acontecimientos/11-Abril-Dia-Mundial-del-Parkinson.webp',
+        image: '/images/Home/acontecimientos/11-abril-dia-mundial-del-parkinson.webp',
         alt: 'Campaña del Día Mundial del Parkinson'
     },
     {
-        image: '/images/Home/acontecimientos/13-Julio-Dia-Mundial-del-TDAH.webp',
-        alt: 'Campaña del Día Mundial del TDAH'
+        image: '/images/Home/acontecimientos/13-julio-dia-internacional-del-tdah.webp',
+        alt: 'Campaña del Día Internacional del TDAH'
     },
     {
-        image: '/images/Home/acontecimientos/13-Julio-Dia-Mundial-del-Sarcoma.webp',
-        alt: 'Campaña del Día Mundial del Sarcoma'
+        image: '/images/Home/acontecimientos/13-julio-dia-internacional-del-sarcoma.webp',
+        alt: 'Campaña del Día Internacional del Sarcoma'
     },
     {
-        image: '/images/Home/acontecimientos/4-Septiembre-Día-Mundial-de-la-Salud-Sexual.webp',
+        image: '/images/Home/acontecimientos/4-septiembre-dia-mundial-de-la-salud-sexual.webp',
         alt: 'Campaña del Día Mundial de la Salud Sexual'
     },
     {
-        image: '/images/Home/acontecimientos/8-Septiembre-Día-Mundial-de-la-Fibrosis-Quística.webp',
+        image: '/images/Home/acontecimientos/8-septiembre-dia-mundial-de-la-fibrosis-quistica.webp',
         alt: 'Campaña del Día Mundial de la Fibrosis Quística'
     },
     {
-        image: '/images/Home/acontecimientos/10-Septiembre-Día-Mundial-Prevención-del-Suicidio.webp',
+        image: '/images/Home/acontecimientos/10-septiembre-dia-mundial-prevencion-del-suicidio.webp',
         alt: 'Campaña del Día Mundial para la Prevención del Suicidio'
     },
     {
-        image: '/images/Home/acontecimientos/17-Septiembre-Día-Mundial-de-la-Seguridad-del-Paciente.webp',
+        image: '/images/Home/acontecimientos/17-septiembre-dia-mundial-de-la-seguridad-del-paciente.webp',
         alt: 'Campaña del Día Mundial de la Seguridad del Paciente'
     },
     {
-        image: '/images/Home/acontecimientos/21-Septiembre-Día-Mundial-del-Alzheimer.webp',
+        image: '/images/Home/acontecimientos/21-septiembre-dia-mundial-del-alzheimer.webp',
         alt: 'Campaña del Día Mundial del Alzheimer'
     },
     {
-        image: '/images/Home/acontecimientos/29-Septiembre-Día-Mundial-del-Corazón.webp',
+        image: '/images/Home/acontecimientos/29-septiembre-dia-mundial-del-corazon.webp',
         alt: 'Campaña del Día Mundial del Corazón'
     }
 ]
