@@ -317,7 +317,7 @@ onBeforeUnmount(() => {
     <section class="flex flex-col items-center justify-center w-full gap-4 py-6 md:flex-row md:gap-12 md:h-screen">
         <div class="flex flex-col items-start justify-between w-full md:w-1/5 md:h-[85%]">
             <header class="w-full ">
-                <span class="py-2 text-lg font-medium text-plata-700">
+                <span class="py-2 text-sm font-medium tracking-wide text-plata-700">
                     Actualidad médica
                 </span>
                 <h2 class="py-2 text-4xl font-semibold text-azul-700 md:text-5xl">
