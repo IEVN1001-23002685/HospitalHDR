@@ -243,8 +243,8 @@ onBeforeUnmount(() => {
         <div
             class="flex flex-col-reverse w-full overflow-hidden rounded-3xl bg-linear-to-t from-azul-400 to-gray-300 md:h-160 md:flex-row md:bg-linear-to-r">
             <picture class="md:w-1/2">
-                <img src="/images/Home/Fachada-Del-Hospital-Dr-Raul-Hernadez-760.webp"
-                    alt="Fachada del Hospital Dr. Raúl Hernández" width="380" height="285" loading="lazy"
+                <img src="/images/Home/Fachada-Del-Hospital-Dr-Raul-Hernadez-380.webp"
+                    alt="Fachada del Hospital Dr. Raúl Hernández" width="335" height="251" loading="lazy"
                     class="w-full h-auto md:rounded-3xl">
             </picture>
             <header class="flex flex-col justify-center p-6 md:p-10 md:pl-12 md:w-1/2 md:pr-40">
@@ -315,7 +315,7 @@ onBeforeUnmount(() => {
         </div>
     </section>
     <section class="flex flex-col items-center justify-center w-full gap-4 py-6 md:flex-row md:gap-12 md:h-screen">
-        <div class="flex flex-col items-start justify-between w-full md:w-1/5 md:h-[85%] md">
+        <div class="flex flex-col items-start justify-between w-full md:w-1/5 md:h-[85%]">
             <header class="w-full ">
                 <span class="py-2 text-lg font-medium text-plata-700">
                     Actualidad médica
@@ -356,12 +356,12 @@ onBeforeUnmount(() => {
                 </div>
             </aside>
         </div>
-        <figure class="w-full overflow-x-auto scrollbar-none md:w-4/5" aria-live="polite">
+        <figure class="flex items-start w-full overflow-x-auto scrollbar-none md:w-4/5" aria-live="polite">
             <div class="flex items-center gap-6 md:gap-8">
                 <picture v-for="(slide, index) in slides" :key="index"
                     :ref="(element) => setSlideElement(element, index)" class="w-4/5 shrink-0 md:w-150">
-                    <img :src="slide.image" :alt="slide.alt" class="w-full rounded-lg md:md:max-h-160 max-h-120"
-                        width="268" height="476" loading="lazy">
+                    <img :src="slide.image" :alt="slide.alt" class="w-full rounded-lg md:md:max-h-160 md:max-h-120"
+                        width="268" height="268" loading="lazy">
                 </picture>
             </div>
         </figure>
