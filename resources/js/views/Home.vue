@@ -243,6 +243,9 @@ onBeforeUnmount(() => {
         <div
             class="flex flex-col-reverse w-full overflow-hidden rounded-3xl bg-linear-to-t from-azul-400 to-gray-300 md:h-160 md:flex-row md:bg-linear-to-r">
             <picture class="md:w-1/2">
+                <source media="(min-width: 1280px)"
+                    srcset="/images/Home/Fachada-Del-Hospital-Dr-Raul-Hernadez-1400.webp">
+                <source media="(min-width: 768px)" srcset="/images/Home/Fachada-Del-Hospital-Dr-Raul-Hernadez-760.webp">
                 <img src="/images/Home/Fachada-Del-Hospital-Dr-Raul-Hernadez-380.webp"
                     alt="Fachada del Hospital Dr. Raúl Hernández" width="335" height="251" loading="lazy"
                     class="w-full h-auto md:rounded-3xl">
