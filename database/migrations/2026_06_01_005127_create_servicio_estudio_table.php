@@ -12,10 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('servicio_estudio', function (Blueprint $table) {
-            $table->integer('servicio_id');
-            $table->integer('estudio_id')->index('estudio_id');
+            $table->unsignedBigInteger('servicio_id');
+            $table->unsignedBigInteger('estudio_id');
 
             $table->primary(['servicio_id', 'estudio_id']);
+            $table->index('estudio_id');
         });
     }
 

@@ -214,7 +214,23 @@ jobs:
                storage/logs && \
              chmod -R 775 storage"
 
-      # 13. Optimizar Laravel
+      # 13. Limpiar caché Laravel
+      - name: Clear Laravel cache
+        run: |
+          ssh \
+            -4 \
+            -i ~/.ssh/github_actions_hospitalhdr \
+            -p "${{ secrets.HOSTINGER_PORT }}" \
+            -o StrictHostKeyChecking=no \
+            "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
+            "cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR && \
+             php artisan optimize:clear && \
+             php artisan migrate --force && \
+             php artisan config:cache && \
+             php artisan route:cache && \
+             php artisan view:cache"
+
+      # 14. Optimizar Laravel
       - name: Optimize Laravel
         run: |
           ssh \
@@ -226,7 +242,7 @@ jobs:
             "cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR && \
              php artisan optimize"
 
-      # 14. Desplegar public/
+      # 15. Desplegar public/
       - name: Deploy public files
         run: |
           rsync -az --delete \
@@ -237,7 +253,7 @@ jobs:
             public/ \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/home/u932571146/domains/hospitalhdr.com/public_html/"
 
-      # 15. Health check post-despliegue
+      # 16. Health check post-despliegue
       - name: Verify deployment
         run: |
           sleep 10
@@ -248,7 +264,7 @@ jobs:
           fi
           echo "Health check passed (HTTP $HTTP_STATUS)"
 
-      # 16. Eliminar .env temporal del runner
+      # 17. Eliminar .env temporal del runner
       - name: Cleanup
         if: always()
         run: |

@@ -6,39 +6,39 @@ const activeTimers = []
 
 const slides = [
     {
-        image: '/images/Home/acontecimientos/11-Abril-Dia-Mundial-del-Parkinson.webp',
+        image: '/images/Home/acontecimientos/11-abril-dia-mundial-del-parkinson.webp',
         alt: 'Campaña del Día Mundial del Parkinson'
     },
     {
-        image: '/images/Home/acontecimientos/13-Julio-Dia-Mundial-del-TDAH.webp',
-        alt: 'Campaña del Día Mundial del TDAH'
+        image: '/images/Home/acontecimientos/13-julio-dia-internacional-del-tdah.webp',
+        alt: 'Campaña del Día Internacional del TDAH'
     },
     {
-        image: '/images/Home/acontecimientos/13-Julio-Dia-Mundial-del-Sarcoma.webp',
-        alt: 'Campaña del Día Mundial del Sarcoma'
+        image: '/images/Home/acontecimientos/13-julio-dia-internacional-del-sarcoma.webp',
+        alt: 'Campaña del Día Internacional del Sarcoma'
     },
     {
-        image: '/images/Home/acontecimientos/4-Septiembre-Día-Mundial-de-la-Salud-Sexual.webp',
+        image: '/images/Home/acontecimientos/4-septiembre-dia-mundial-de-la-salud-sexual.webp',
         alt: 'Campaña del Día Mundial de la Salud Sexual'
     },
     {
-        image: '/images/Home/acontecimientos/8-Septiembre-Día-Mundial-de-la-Fibrosis-Quística.webp',
+        image: '/images/Home/acontecimientos/8-septiembre-dia-mundial-de-la-fibrosis-quistica.webp',
         alt: 'Campaña del Día Mundial de la Fibrosis Quística'
     },
     {
-        image: '/images/Home/acontecimientos/10-Septiembre-Día-Mundial-Prevención-del-Suicidio.webp',
+        image: '/images/Home/acontecimientos/10-septiembre-dia-mundial-prevencion-del-suicidio.webp',
         alt: 'Campaña del Día Mundial para la Prevención del Suicidio'
     },
     {
-        image: '/images/Home/acontecimientos/17-Septiembre-Día-Mundial-de-la-Seguridad-del-Paciente.webp',
+        image: '/images/Home/acontecimientos/17-septiembre-dia-mundial-de-la-seguridad-del-paciente.webp',
         alt: 'Campaña del Día Mundial de la Seguridad del Paciente'
     },
     {
-        image: '/images/Home/acontecimientos/21-Septiembre-Día-Mundial-del-Alzheimer.webp',
+        image: '/images/Home/acontecimientos/21-septiembre-dia-mundial-del-alzheimer.webp',
         alt: 'Campaña del Día Mundial del Alzheimer'
     },
     {
-        image: '/images/Home/acontecimientos/29-Septiembre-Día-Mundial-del-Corazón.webp',
+        image: '/images/Home/acontecimientos/29-septiembre-dia-mundial-del-corazon.webp',
         alt: 'Campaña del Día Mundial del Corazón'
     }
 ]
@@ -243,8 +243,11 @@ onBeforeUnmount(() => {
         <div
             class="flex flex-col-reverse w-full overflow-hidden rounded-3xl bg-linear-to-t from-azul-400 to-gray-300 md:h-160 md:flex-row md:bg-linear-to-r">
             <picture class="md:w-1/2">
-                <img src="/images/Home/Fachada-Del-Hospital-Dr-Raul-Hernadez-760.webp"
-                    alt="Fachada del Hospital Dr. Raúl Hernández" width="380" height="285" loading="lazy"
+                <source media="(min-width: 1280px)"
+                    srcset="/images/Home/Fachada-Del-Hospital-Dr-Raul-Hernadez-1400.webp">
+                <source media="(min-width: 768px)" srcset="/images/Home/Fachada-Del-Hospital-Dr-Raul-Hernadez-760.webp">
+                <img src="/images/Home/Fachada-Del-Hospital-Dr-Raul-Hernadez-380.webp"
+                    alt="Fachada del Hospital Dr. Raúl Hernández" width="335" height="251" loading="lazy"
                     class="w-full h-auto md:rounded-3xl">
             </picture>
             <header class="flex flex-col justify-center p-6 md:p-10 md:pl-12 md:w-1/2 md:pr-40">
@@ -315,9 +318,9 @@ onBeforeUnmount(() => {
         </div>
     </section>
     <section class="flex flex-col items-center justify-center w-full gap-4 py-6 md:flex-row md:gap-12 md:h-screen">
-        <div class="flex flex-col items-start justify-between w-full md:w-1/5 md:h-[85%] md">
+        <div class="flex flex-col items-start justify-between w-full md:w-1/5 md:h-[85%]">
             <header class="w-full ">
-                <span class="py-2 text-lg font-medium text-plata-700">
+                <span class="py-2 text-sm font-medium tracking-wide text-plata-700">
                     Actualidad médica
                 </span>
                 <h2 class="py-2 text-4xl font-semibold text-azul-700 md:text-5xl">
@@ -356,12 +359,12 @@ onBeforeUnmount(() => {
                 </div>
             </aside>
         </div>
-        <figure class="w-full overflow-x-auto scrollbar-none md:w-4/5" aria-live="polite">
+        <figure class="flex items-start w-full overflow-x-auto scrollbar-none md:w-4/5" aria-live="polite">
             <div class="flex items-center gap-6 md:gap-8">
                 <picture v-for="(slide, index) in slides" :key="index"
                     :ref="(element) => setSlideElement(element, index)" class="w-4/5 shrink-0 md:w-150">
-                    <img :src="slide.image" :alt="slide.alt" class="w-full rounded-lg md:md:max-h-160 max-h-120"
-                        width="268" height="476" loading="lazy">
+                    <img :src="slide.image" :alt="slide.alt" class="w-full rounded-lg md:max-h-160"
+                        width="268" height="268" loading="lazy">
                 </picture>
             </div>
         </figure>
