@@ -79,6 +79,8 @@ const prevSlide = () => {
     goToSlide(previousIndex)
 }
 
+const observer = ref(null)
+
 onMounted(async () => {
     await nextTick()
 
@@ -86,7 +88,7 @@ onMounted(async () => {
         '[data-target-value]'
     )
 
-    const observer = new IntersectionObserver(
+    observer.value = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
                 if (!entry.isIntersecting) return
@@ -108,10 +110,10 @@ onMounted(async () => {
                     }
 
                     element.textContent = current + '+'
-                }, 16)
+                }, 50)
 
                 activeTimers.push(timer)
-                observer.unobserve(element)
+                observer.value?.unobserve(element)
             })
         },
         {
@@ -120,12 +122,13 @@ onMounted(async () => {
     )
 
     counters.forEach((counter) => {
-        observer.observe(counter)
+        observer.value?.observe(counter)
     })
 })
 
 onBeforeUnmount(() => {
     activeTimers.forEach(timer => clearInterval(timer))
+    observer.value?.disconnect()
 })
 </script>
 
@@ -405,7 +408,7 @@ onBeforeUnmount(() => {
                         loading="lazy">
                 </figure>
                 <h3 class="py-1 text-2xl font-semibold text-plata-900">Dr. Aldo Galvan</h3>
-                <p class="py-1 text-base text-plata-600">Anatomopatóloga</p>
+                <p class="py-1 text-base text-plata-600">Anatomopatólogo</p>
             </li>
             <li
                 class="grid w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl h-80 place-content-center">

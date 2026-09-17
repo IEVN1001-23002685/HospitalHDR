@@ -71,8 +71,7 @@
       </ul>
       <footer class="pt-4 mt-4 text-xs text-gray-600 border-t border-gray-200">
         <p>
-          Consulta nuestra
-          <a href="/privacy-policy" class="font-medium text-blue-600 hover:text-blue-800">Política de Privacidad</a>
+          Utilizamos cookies para mejorar tu experiencia. Consulta nuestra política de privacidad
           para más información sobre cómo usamos tus datos.
         </p>
       </footer>
@@ -137,21 +136,3 @@ onMounted(() => {
   }
 });
 </script>
-
-<style scoped>
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-div:deep(.cookie-banner) {
-  animation: slideUp 0.3s ease-out;
-}
-</style>

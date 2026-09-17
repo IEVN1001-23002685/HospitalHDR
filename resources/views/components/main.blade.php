@@ -8,6 +8,8 @@
 
 @php
     $metaDescription = Str::limit($description, 160);
+    $organizationPath = resource_path('structured-data/hospital/organization.json');
+    $organizationJson = file_exists($organizationPath) ? file_get_contents($organizationPath) : null;
 @endphp
 
 <!DOCTYPE html>
@@ -37,6 +39,9 @@
     <link rel="shortcut icon" href="{{ asset('icons/favicon.ico') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('icons/apple-touch-icon.png') }}">
     <link rel="manifest" href="{{ asset('icons/site.webmanifest') }}">
+    @if ($organizationJson)
+        <script type="application/ld+json">{!! $organizationJson !!}</script>
+    @endif
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif

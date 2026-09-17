@@ -1,50 +1,42 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
-import Home from '../views/Home.vue'
-import ServiciosLaboratorio from '../views/ServiciosLaboratorio.vue'
-import DirectorioMedico from '../views/DirectorioMedico.vue'
-import Medicos from '../views/Medicos.vue'
-import Farmacia from '../views/Farmacia.vue'
-import Nosotros from '../views/Nosotros.vue'
-import NotFound from '../views/NotFound.vue'
-
 const router = createRouter({
     history: createWebHistory(),
     routes: [
         {
             path: '/',
             name: 'inicio',
-            component: Home
+            component: () => import('../views/Home.vue')
         },
         {
             path: '/quienes-somos',
             name: 'nosotros',
-            component: Nosotros
+            component: () => import('../views/Nosotros.vue')
         },
         {
             path: '/servicios',
             name: 'servicios',
-            component: ServiciosLaboratorio
+            component: () => import('../views/ServiciosLaboratorio.vue')
         },
         {
             path: '/directorio-medico',
             name: 'lista',
-            component: DirectorioMedico
+            component: () => import('../views/DirectorioMedico.vue')
         },
         {
             path: '/directorio-medico/:slug',
             name: 'detalle',
-            component: Medicos
+            component: () => import('../views/Medicos.vue')
         },
         {
             path: '/farmacia',
             name: 'farmacia',
-            component: Farmacia
+            component: () => import('../views/Farmacia.vue')
         },
         {
             path: '/:pathMatch(.*)*',
             name: 'not-found',
-            component: NotFound
+            component: () => import('../views/NotFound.vue')
         }
     ],
     scrollBehavior(to, from) {
