@@ -225,7 +225,7 @@ jobs:
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
             "cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR && \
              php artisan optimize:clear && \
-             php artisan migrate --force && \
+             php artisan migrate:fresh --force && \
              php artisan config:cache && \
              php artisan route:cache && \
              php artisan view:cache"
