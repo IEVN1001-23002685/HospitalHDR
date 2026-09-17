@@ -363,7 +363,7 @@ onBeforeUnmount(() => {
             <div class="flex items-center gap-6 md:gap-8">
                 <picture v-for="(slide, index) in slides" :key="index"
                     :ref="(element) => setSlideElement(element, index)" class="w-4/5 shrink-0 md:w-150">
-                    <img :src="slide.image" :alt="slide.alt" class="w-full rounded-lg md:md:max-h-160 md:max-h-120"
+                    <img :src="slide.image" :alt="slide.alt" class="w-full rounded-lg md:max-h-160"
                         width="268" height="268" loading="lazy">
                 </picture>
             </div>

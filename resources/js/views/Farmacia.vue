@@ -5,40 +5,24 @@ const currentSlide = ref(0)
 
 const slides = [
     {
-        image: '/images/Home/acontecimientos/11-abril-dia-mundial-del-parkinson.webp',
-        alt: 'Campaña del Día Mundial del Parkinson'
+        image: '/images/farmacia/medicamentos-septiembre/acciogen-5-ml.webp',
+        alt: 'Acciogen 5 ml'
     },
     {
-        image: '/images/Home/acontecimientos/13-julio-dia-internacional-del-tdah.webp',
-        alt: 'Campaña del Día Internacional del TDAH'
+        image: '/images/farmacia/medicamentos-septiembre/chrisale-5-mg.webp',
+        alt: 'Chrisale 5 mg'
     },
     {
-        image: '/images/Home/acontecimientos/13-julio-dia-internacional-del-sarcoma.webp',
-        alt: 'Campaña del Día Internacional del Sarcoma'
+        image: '/images/farmacia/medicamentos-septiembre/colsimb-250-mg.webp',
+        alt: 'Colsimb 250 mg'
     },
     {
-        image: '/images/Home/acontecimientos/4-septiembre-dia-mundial-de-la-salud-sexual.webp',
-        alt: 'Campaña del Día Mundial de la Salud Sexual'
+        image: '/images/farmacia/medicamentos-septiembre/ps-fosfosoda-5-ml.webp',
+        alt: 'Ps Fosfosoda 5 ml'
     },
     {
-        image: '/images/Home/acontecimientos/8-septiembre-dia-mundial-de-la-fibrosis-quistica.webp',
-        alt: 'Campaña del Día Mundial de la Fibrosis Quística'
-    },
-    {
-        image: '/images/Home/acontecimientos/10-septiembre-dia-mundial-prevencion-del-suicidio.webp',
-        alt: 'Campaña del Día Mundial para la Prevención del Suicidio'
-    },
-    {
-        image: '/images/Home/acontecimientos/17-septiembre-dia-mundial-de-la-seguridad-del-paciente.webp',
-        alt: 'Campaña del Día Mundial de la Seguridad del Paciente'
-    },
-    {
-        image: '/images/Home/acontecimientos/21-septiembre-dia-mundial-del-alzheimer.webp',
-        alt: 'Campaña del Día Mundial del Alzheimer'
-    },
-    {
-        image: '/images/Home/acontecimientos/29-septiembre-dia-mundial-del-corazon.webp',
-        alt: 'Campaña del Día Mundial del Corazón'
+        image: '/images/farmacia/medicamentos-septiembre/unival-5-ml.webp',
+        alt: 'Unival 5 ml'
     }
 ]
 
@@ -118,13 +102,13 @@ const prevSlide = () => {
         </figure>
     </section>
     <section class="flex flex-col items-center justify-center w-full gap-4 py-6 md:flex-row md:gap-12 md:h-screen">
-        <div class="flex flex-col items-start justify-between w-full md:w-1/5 md:h-[85%]">
-            <header class="w-full ">
+        <div class="flex flex-col items-start justify-center w-full md:w-1/5 md:h-5/6 md:gap-8">
+            <header class="w-full">
                 <span class="py-2 text-sm font-medium tracking-wide text-plata-700">
                     Medicamentos y promociones de la Farmacia Lucía
                 </span>
                 <h2 class="py-2 text-4xl font-semibold text-azul-700 md:text-5xl">
-                    Medicamentos disponibles en Farmacia Lucía del Hospital Dr. Raúl Hernández
+                    Medicamentos disponibles en Farmacia Lucía
                 </h2>
             </header>
             <aside class="flex flex-col gap-6 mt-8 md:mt-0">
@@ -162,8 +146,8 @@ const prevSlide = () => {
         <figure class="flex items-start w-full overflow-x-auto scrollbar-none md:w-4/5" aria-live="polite">
             <div class="flex items-center gap-6 md:gap-8">
                 <picture v-for="(slide, index) in slides" :key="index"
-                    :ref="(element) => setSlideElement(element, index)" class="w-4/5 shrink-0 md:w-150">
-                    <img :src="slide.image" :alt="slide.alt" class="w-full rounded-lg md:md:max-h-160 md:max-h-120"
+                    :ref="(element) => setSlideElement(element, index)" class="w-4/5 shrink-0 md:w-100">
+                    <img :src="slide.image" :alt="slide.alt" class="w-full rounded-lg"
                         width="268" height="268" loading="lazy">
                 </picture>
             </div>
