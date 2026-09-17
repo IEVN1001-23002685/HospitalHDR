@@ -45,7 +45,7 @@ const servicios = [
         id: 4,
         nombre: "Paquete Prequirúrgico",
         precio: 387,
-        imagen: "/images/servicios/prequirurjico.webp",
+        imagen: "/images/servicios/prequirurgico.webp",
         estudios: [
             "Biometría Hemática",
             "Química Sanguínea 3",

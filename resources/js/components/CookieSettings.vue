@@ -100,7 +100,13 @@
       <h4 class="font-semibold text-gray-900">Más información</h4>
       <ul class="mt-3 space-y-2 text-sm text-gray-700">
         <li>
-          💾 Tu datos de consentimiento pueden ser exportados para auditoría
+          <RouterLink to="/politica-privacidad" class="text-blue-600 hover:text-blue-800">📋 Política de Privacidad</RouterLink>
+        </li>
+        <li>
+          <RouterLink to="/terminos-condiciones" class="text-blue-600 hover:text-blue-800">📄 Términos y Condiciones</RouterLink>
+        </li>
+        <li>
+          💾 Tus datos de consentimiento pueden ser exportados para auditoría
           <button @click="handleExport" class="ml-2 font-medium text-blue-600 hover:text-blue-800">
             Exportar
           </button>

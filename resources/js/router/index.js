@@ -34,6 +34,16 @@ const router = createRouter({
             component: () => import('../views/Farmacia.vue')
         },
         {
+            path: '/politica-privacidad',
+            name: 'privacidad',
+            component: () => import('../views/PoliticaPrivacidad.vue')
+        },
+        {
+            path: '/terminos-condiciones',
+            name: 'terminos',
+            component: () => import('../views/TerminosCondiciones.vue')
+        },
+        {
             path: '/:pathMatch(.*)*',
             name: 'not-found',
             component: () => import('../views/NotFound.vue')

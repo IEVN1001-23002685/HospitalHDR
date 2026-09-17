@@ -182,14 +182,14 @@ export const doctores = [
         nombre: "Jaime Iván",
         apellido: "Bustamante García",
         alias: "Jaime Bustamante",
-        slug: "jaime-ivan-bustamente-garcia",
+        slug: "jaime-ivan-bustamante-garcia",
         especialidad: "Otorrinolaringología",
         especialidadCategoria: "Clínicas",
         consultorio: "139",
         cedula: "2233445",
         horario: "Lun – Vie: 9:00 – 14:00",
-        imagen: "/images/directorio/dr-jaime-ivan-bustamente-garcia.webp",
-        imagenPerfil: "/images/directorio/perfil/perfil-dr-jaime-ivan-bustamente-garcia.webp"
+        imagen: "/images/directorio/dr-jaime-ivan-bustamante-garcia.webp",
+        imagenPerfil: "/images/directorio/perfil/perfil-dr-jaime-ivan-bustamante-garcia.webp"
     },
     {
         id: 13,

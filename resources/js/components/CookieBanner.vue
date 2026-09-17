@@ -71,7 +71,8 @@
       </ul>
       <footer class="pt-4 mt-4 text-xs text-gray-600 border-t border-gray-200">
         <p>
-          Utilizamos cookies para mejorar tu experiencia. Consulta nuestra política de privacidad
+          Utilizamos cookies para mejorar tu experiencia.
+          <RouterLink to="/politica-privacidad" class="font-medium text-blue-600 hover:text-blue-800">Consulta nuestra política de privacidad</RouterLink>
           para más información sobre cómo usamos tus datos.
         </p>
       </footer>

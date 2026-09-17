@@ -39,7 +39,7 @@ class ServicioSeeder extends Seeder
                 'id' => 4,
                 'nombre' => 'Paquete Prequirúrgico',
                 'precio' => 387,
-                'imagen' => '/images/servicios/prequirurjico.webp',
+                'imagen' => '/images/servicios/prequirurgico.webp',
                 'descripcion' => 'Estudios esenciales de coagulación, sangre y orina para valoración previa segura a procedimientos quirúrgicos.',
                 'estudios' => ['Biometría Hemática', 'Química Sanguínea 3', 'Grupo y RH', 'TP', 'TPT', 'Examen General de Orina'],
             ],
