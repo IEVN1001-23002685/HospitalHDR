@@ -1,287 +1,285 @@
 # Hospital Dr. Raúl Hernández — Sitio Web
 
-Sitio web institucional del Hospital Dr. Raúl Hernández, ubicado en León, Guanajuato, México.
+> Sitio web institucional del Hospital Dr. Raúl Hernández, ubicado en León, Guanajuato, México. Construido con Laravel 12 + Vue 3 + Tailwind CSS 4.
 
-El proyecto está construido con Laravel 12 como backend y Vue 3 como frontend SPA, utilizando Vue Router para el enrutamiento del cliente y Vite para la compilación de assets. El proyecto también contiene un microservicio independiente desarrollado con Node.js y Express para el directorio médico y operaciones relacionadas.
+[![GitHub issues](https://img.shields.io/github/issues/saul-greyna/HospitalHDR?style=flat-square)](https://github.com/saul-greyna/HospitalHDR/issues)
+[![GitHub stars](https://img.shields.io/github/stars/saul-greyna/HospitalHDR?style=flat-square)](https://github.com/saul-greyna/HospitalHDR/stargazers)
+[![GitHub license](https://img.shields.io/github/license/saul-greyna/HospitalHDR?style=flat-square)](https://github.com/saul-greyna/HospitalHDR/blob/main/LICENSE)
+[![Laravel](https://img.shields.io/badge/Laravel-12.x-ff2d20?logo=laravel)](https://laravel.com/)
+[![Vue.js](https://img.shields.io/badge/Vue-3.5-4fc08d?logo=vue.js)](https://vuejs.org/)
+[![PHP](https://img.shields.io/badge/PHP-8.3-777bb4?logo=php)](https://www.php.net/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-06b6d4?logo=tailwindcss)](https://tailwindcss.com/)
 
-Sitio en producción:
+**Producción:** [https://hospitalhdr.com](https://hospitalhdr.com)
 
-https://hospitalhdr.com
+---
+
+## Tabla de contenidos
+
+- [Acerca del proyecto](#acerca-del-proyecto)
+- [Características](#características)
+- [Arquitectura](#arquitectura)
+- [Tecnologías](#tecnologías)
+- [Estructura del proyecto](#estructura-del-proyecto)
+- [Requisitos previos](#requisitos-previos)
+- [Instalación](#instalación)
+- [Uso](#uso)
+- [Rutas](#rutas)
+- [Base de datos](#base-de-datos)
+- [API REST](#api-rest)
+- [Sitemap](#sitemap)
+- [Variables de entorno](#variables-de-entorno)
+- [Deployment](#deployment)
+- [Seguridad](#seguridad)
+- [Contribución](#contribución)
+- [Licencia](#licencia)
+
+---
+
+## Acerca del proyecto
+
+El sitio web institucional del **Hospital Dr. Raúl Hernández** sirve como presencia digital del hospital privado ubicado en 5 de Febrero 724, Zona Centro, León, Guanajuato. Opera desde 1993.
+
+### Funcionalidades principales
+
+- **Página principal** — Estadísticas, doctores destacados, campañas de salud, ubicación con Google Maps
+- **Quiénes somos** — Historia, misión, visión, valores institucionales
+- **Servicios y laboratorio** — 8 paquetes de servicios médicos con precios y estudios incluidos
+- **Directorio médico** — Directorio filtrable y buscable de 50+ doctores
+- **Páginas individuales** — Perfil completo de cada médico con foto, especialidad, horario y cédula
+- **Farmacia** — Información de Farmacia Lucía y catálogo de medicamentos
+- **Gestión de cookies** — Banner de consentimiento con opciones de personalización
+- **SEO avanzado** — Schema.org Hospital, OpenGraph, sitemap XML generado por Artisan
+
+---
 
 ## Arquitectura
 
-El proyecto está compuesto por dos aplicaciones principales.
+El proyecto sigue el patrón **SPA (Single Page Application)**:
 
-### Aplicación principal
+```
+Navegador → Hostinger → public_html/ → index.php
+    → laravel_HospitalDR/ → Blade view → Vue 3 SPA → Vue Router
+```
 
-La aplicación ubicada en la raíz del repositorio utiliza:
+Laravel sirve una única vista Blade que carga la aplicación Vue. Vue Router maneja toda la navegación del cliente en modo `createWebHistory`.
 
-* Laravel 12
-* PHP 8.2+
-* Vue 3
-* Vue Router
-* Vite
-* Tailwind CSS 4
-* MySQL
-
-Laravel funciona como backend y punto de entrada HTTP, mientras Vue Router administra la navegación de la SPA.
-
-El flujo general es:
+### Flujo de datos
 
 ```text
-Navegador
-    │
-    ▼
-Hostinger
-    │
-    ▼
-public_html/
-    │
-    ├── .htaccess
-    └── index.php
-            │
-            ▼
-laravel_HospitalDR/
-    │
-    ├── bootstrap/
-    ├── vendor/
-    ├── resources/
-    └── routes/
-            │
-            ▼
-resources/views/home/index.blade.php
-            │
-            ▼
-Vue 3
-            │
-            ▼
-Vue Router
+Laravel (backend)
+    ├── Blade templates (entry point)
+    ├── Vue 3 SPA (frontend)
+    ├── Vue Router (navegación)
+    ├── Tailwind CSS (estilos)
+    └── MySQL (base de datos)
+
+API REST (microservicio independiente)
+    ├── Node.js + Express
+    ├── JWT (autenticación)
+    └── MySQL
 ```
 
-Laravel utiliza una ruta comodín que entrega la vista principal de la SPA:
+---
 
-```php
-Route::get('/{any?}', function () {
-    return view('home.index');
-})->where('any', '.*');
-```
-
-El enrutamiento posterior se realiza mediante Vue Router en modo `createWebHistory`.
-
-### API REST
-
-El directorio `api/` contiene un microservicio independiente desarrollado con Node.js y Express.
-
-Su arquitectura utiliza:
-
-```text
-Controller
-    ↓
-Service
-    ↓
-Repository
-    ↓
-MySQL
-```
-
-La API utiliza JWT para autenticación y HATEOAS para determinadas respuestas.
-
-La API se ejecuta y despliega de forma independiente de la aplicación Laravel.
-
-## Stack tecnológico
+## Tecnologías
 
 ### Backend
 
-* PHP ^8.2
-* Laravel Framework ^12.0
-* Composer
-* MySQL
-* Laravel Vite Plugin ^2.0
+| Tecnología | Versión | Propósito |
+|------------|---------|-----------|
+| PHP | ^8.3 | Lenguaje del servidor |
+| Laravel | ^13.0 | Framework backend |
+| MySQL | 8 | Base de datos |
 
 ### Frontend
 
-* Vue ^3.5.29
-* Vue Router ^5.1.0
-* Vite ^7.0.7
-* Tailwind CSS ^4.3.0
-* `@tailwindcss/vite`
-* Axios
+| Tecnología | Versión | Propósito |
+|------------|---------|-----------|
+| Vue.js | ^3.5.29 | UI framework (SPA) |
+| Vue Router | ^5.1.0 | Navegación del cliente |
+| Vite | ^7.0.7 | Build tool |
+| Tailwind CSS | ^4.3.0 | Framework CSS |
+| Axios | ^1.11.0 | HTTP client |
 
-Vite utiliza como entradas:
+### API REST (microservicio)
 
-```text
-resources/css/app.css
-resources/js/app.js
-```
-
-El build de producción se genera en:
-
-```text
-public/build/
-```
-
-El manifiesto de Vite se genera como:
-
-```text
-public/build/manifest.json
-```
-
-El uso de un manifest permite que Laravel/Vite resuelva los assets compilados de producción. Esta integración corresponde al funcionamiento estándar del plugin de Laravel para Vite.
-
-### API
-
-* Node.js
-* Express
-* MySQL2
-* JSON Web Tokens
-* bcryptjs
-* CORS
-* dotenv
-* Nodemon
+| Tecnología | Propósito |
+|------------|-----------|
+| Node.js + Express | Framework web |
+| MySQL2 | Driver de base de datos |
+| JSON Web Tokens | Autenticación |
+| bcryptjs | Hashing de contraseñas |
 
 ### Infraestructura
 
-El proyecto también contiene configuración para desarrollo mediante:
+| Tecnología | Propósito |
+|------------|-----------|
+| Docker + Docker Compose | Desarrollo containerizado |
+| GitHub Actions | CI/CD automatizado |
+| Hostinger | Hosting de producción |
 
-* Docker
-* Docker Compose
-* PHP-FPM
-* Node.js
-* MySQL
-* phpMyAdmin
+---
 
-## Estructura principal
+## Estructura del proyecto
 
-```text
+```
 HospitalHDR/
-│
-├── api/
-│   └── src/
-│       ├── controllers/
-│       ├── services/
-│       ├── repositories/
-│       ├── routes/
-│       ├── middleware/
-│       ├── database/
-│       └── utils/
-│
+├── .github/workflows/
+│   └── deploy.yml                    # CI/CD producción
 ├── app/
-│   ├── Console/
-│   ├── Http/
+│   ├── Console/Commands/
+│   │   └── GenerateSitemap.php       # Comando Artisan personalizado
+│   ├── Http/Middleware/
+│   │   └── ValidateCookieConsent.php # Middleware cookies
 │   ├── Models/
-│   └── Providers/
-│
-├── bootstrap/
-│
-├── config/
-│
+│   │   ├── Doctor.php
+│   │   ├── Especialidad.php
+│   │   ├── CategoriaEspecialidad.php
+│   │   ├── Servicio.php
+│   │   └── Estudio.php
 ├── database/
-│   ├── migrations/
-│   ├── factories/
+│   ├── migrations/                   # 20 migraciones
 │   └── seeders/
-│
+│       ├── DoctorSeeder.php
+│       ├── EspecialidadSeeder.php
+│       └── ServicioSeeder.php
 ├── public/
-│   ├── build/
-│   ├── icons/
-│   ├── images/
-│   ├── video/
-│   ├── index.php
-│   └── .htaccess
-│
+│   ├── icons/                        # Favicons, SVGs
+│   ├── images/                       # Imágenes del sitio
+│   ├── video/                        # Video institucional
+│   ├── sitemap.xml                   # Sitemap generado
+│   ├── robots.txt
+│   └── llms.txt                      # Contexto para LLMs
 ├── resources/
-│   ├── css/
-│   ├── fonts/
+│   ├── css/app.css                   # Tailwind + fuente Aeonik
+│   ├── fonts/Aeonik/                 # Fuente personalizada (7 pesos)
 │   ├── js/
+│   │   ├── App.vue                   # Componente raíz
+│   │   ├── layouts/Main.vue          # Layout (Header + RouterView + Footer)
+│   │   ├── router/index.js           # 7 rutas con lazy loading
+│   │   ├── views/
+│   │   │   ├── Home.vue              # Página principal
+│   │   │   ├── Nosotros.vue          # Quiénes somos
+│   │   │   ├── ServiciosLaboratorio.vue
+│   │   │   ├── DirectorioMedico.vue  # Directorio con filtros
+│   │   │   ├── Medicos.vue           # Perfil individual doctor
+│   │   │   ├── Farmacia.vue
+│   │   │   └── NotFound.vue          # 404
+│   │   ├── components/
+│   │   │   ├── Header.vue            # Navegación responsive
+│   │   │   ├── Footer.vue
+│   │   │   ├── CookieBanner.vue
+│   │   │   └── CookieSettings.vue
+│   │   ├── composables/
+│   │   │   └── useCookies.js
+│   │   └── data/
+│   │       ├── doctores.js           # Datos de 50+ doctores (786 líneas)
+│   │       └── directorioState.js
+│   ├── structured-data/hospital/
+│   │   └── organization.json         # Schema.org Hospital
 │   └── views/
-│
-├── routes/
-│
-├── storage/
-│
-├── tests/
-│
+│       └── components/main.blade.php # Shell HTML con meta tags
+├── routes/web.php                    # Rutas Laravel + 410 Gone
+├── Dockerfile                        # PHP 8.3-fpm + Node 24
+├── docker-compose.yml                # 3 servicios: app, mysql, phpmyadmin
 ├── artisan
 ├── composer.json
-├── composer.lock
-├── package.json
-├── package-lock.json
-├── vite.config.js
-├── Dockerfile
-└── docker-compose.yml
+└── vite.config.js
 ```
 
-## Frontend y rutas
+---
 
-Las principales rutas de la aplicación son:
+## Requisitos previos
 
-| Ruta                       | Descripción                    |
-| -------------------------- | ------------------------------ |
-| `/`                        | Página principal               |
-| `/quienes-somos`           | Información institucional      |
-| `/servicios`               | Servicios y estudios           |
-| `/directorio-medico`       | Directorio médico              |
-| `/directorio-medico/:slug` | Página individual de un médico |
+- PHP ≥ 8.3
+- Composer 2
+- Node.js ≥ 18
+- npm
+- MySQL 8
+- Docker (opcional)
 
-Vue Router utiliza HTML5 History mediante `createWebHistory`.
+---
 
-Debido a esto, el servidor debe redirigir las solicitudes que no correspondan a archivos físicos hacia `index.php`.
+## Instalación
 
-El archivo:
+### Desarrollo local
 
-```text
-public/.htaccess
+```bash
+# Clonar
+git clone https://github.com/saul-greyna/HospitalHDR.git
+cd HospitalHDR
+
+# Instalar dependencias
+composer install
+npm install
+
+# Configurar entorno
+cp .env.example .env
+php artisan key:generate
+
+# Configurar MySQL en .env, luego:
+php artisan migrate
+
+# Ejecutar todo (servidor + queue + Vite)
+composer run dev
 ```
 
-contiene las reglas necesarias para este comportamiento.
+### Docker
 
-## Directorio médico
-
-El directorio médico constituye una de las funcionalidades principales del sitio.
-
-Los datos utilizados por el frontend se encuentran principalmente en:
-
-```text
-resources/js/data/doctores.js
+```bash
+docker compose up
+# App: http://localhost:8000
+# phpMyAdmin: http://localhost:8080
+# Vite: http://localhost:5173
 ```
 
-El estado relacionado con navegación y filtros se gestiona mediante:
+---
 
-```text
-resources/js/data/directorioState.js
-```
+## Uso
 
-Las vistas principales son:
+| Comando | Descripción |
+|---------|-------------|
+| `composer run dev` | Servidor + queue + Vite en paralelo |
+| `php artisan serve` | Solo Laravel en `localhost:8000` |
+| `npm run dev` | Solo Vite en `localhost:5173` |
+| `npm run build` | Build de producción (→ `public/build/`) |
+| `composer run test` | Ejecutar pruebas Pest |
+| `php artisan sitemap:generate --url=https://hospitalhdr.com` | Generar sitemap |
 
-```text
-DirectorioMedico.vue
-ListaMedicos.vue
-Medicos.vue
-```
+---
 
-Las páginas individuales utilizan URLs del tipo:
+## Rutas
 
-```text
-/directorio-medico/nombre-del-medico
-```
+| Ruta | Vista | Descripción |
+|------|-------|-------------|
+| `/` | Home.vue | Página principal |
+| `/quienes-somos` | Nosotros.vue | Información institucional |
+| `/servicios` | ServiciosLaboratorio.vue | Servicios y paquetes médicos |
+| `/directorio-medico` | DirectorioMedico.vue | Directorio filtrable de doctores |
+| `/directorio-medico/:slug` | Medicos.vue | Perfil individual de doctor |
+| `/farmacia` | Farmacia.vue | Farmacia Lucía |
+
+---
+
+## Base de datos
+
+MySQL con entidades principales:
+
+| Tabla | Descripción |
+|-------|-------------|
+| `doctores` | Información de médicos |
+| `especialidades` | Especialidades médicas |
+| `categorias_especialidad` | Categorías (Clínicas, Quirúrgicas, etc.) |
+| `estudios` | Estudios de laboratorio |
+| `servicios` | Paquetes de servicios |
+| `servicio_estudio` | Relación muchos a muchos servicio-estudio |
+
+---
 
 ## API REST
 
-La API se encuentra en:
-
-```text
-api/
-```
-
-Los endpoints principales se encuentran bajo:
-
-```text
-/api/auth
-/api/doctores
-```
-
-La API utiliza autenticación JWT en las rutas protegidas.
-
-Para ejecutar la API durante desarrollo:
+Microservicio independiente en el directorio `api/`:
 
 ```bash
 cd api
@@ -289,598 +287,100 @@ npm install
 npm run dev
 ```
 
-La API requiere su propio archivo:
+Endpoints principales:
 
-```text
-api/.env
-```
+| Endpoint | Descripción |
+|----------|-------------|
+| `/api/auth` | Autenticación JWT |
+| `/api/doctores` | CRUD de doctores |
 
-Este archivo es independiente del `.env` de Laravel.
+Requiere su propio archivo `api/.env` (independiente de Laravel).
 
-No se deben subir credenciales reales, secretos JWT ni credenciales de base de datos al repositorio.
-
-## Base de datos
-
-La aplicación utiliza MySQL.
-
-Laravel utiliza las migraciones ubicadas en:
-
-```text
-database/migrations/
-```
-
-Entre las entidades principales se encuentran:
-
-* doctores
-* especialidades
-* categorías de especialidad
-* estudios
-* servicios
-* relación servicio-estudio
-* usuarios
-* sesiones
-* cache
-* jobs
-
-La estructura de la base de datos se administra mediante las migraciones de Laravel.
+---
 
 ## Sitemap
-
-El proyecto contiene un comando Artisan para generar el sitemap:
-
-```bash
-php artisan sitemap:generate
-```
-
-También puede especificarse explícitamente la URL:
 
 ```bash
 php artisan sitemap:generate --url=https://hospitalhdr.com
 ```
 
-El comando genera:
+Genera `public/sitemap.xml` con rutas estáticas y todos los slugs de doctores.
 
-```text
-public/sitemap.xml
-```
-
-El sitemap contiene las rutas estáticas de la aplicación y las rutas correspondientes al directorio médico.
-
-## Desarrollo local
-
-### Requisitos
-
-Se requiere:
-
-* PHP 8.2 o superior
-* Composer 2
-* Node.js
-* npm
-* MySQL
-
-Docker es opcional.
-
-### Instalación
-
-Clonar el repositorio:
-
-```bash
-git clone https://github.com/saul-greyna/HospitalHDR.git
-cd HospitalHDR
-```
-
-Instalar dependencias PHP:
-
-```bash
-composer install
-```
-
-Instalar dependencias Node:
-
-```bash
-npm install
-```
-
-Crear el archivo de entorno local:
-
-```text
-.env
-```
-
-El `.env` local debe contener la configuración correspondiente al entorno de desarrollo.
-
-No debe utilizarse el `.env` de producción para desarrollo.
-
-Generar la clave de Laravel para una instalación nueva:
-
-```bash
-php artisan key:generate
-```
-
-Configurar las credenciales de MySQL en el `.env` local.
-
-Ejecutar las migraciones cuando corresponda:
-
-```bash
-php artisan migrate
-```
-
-### Ejecutar el proyecto
-
-Para iniciar Laravel:
-
-```bash
-php artisan serve
-```
-
-Para iniciar Vite:
-
-```bash
-npm run dev
-```
-
-También puede utilizarse el script de desarrollo definido por Composer:
-
-```bash
-composer run dev
-```
-
-## Build de producción
-
-El frontend se compila mediante:
-
-```bash
-npm run build
-```
-
-El resultado se genera en:
-
-```text
-public/build/
-```
-
-El build no debe generarse manualmente en el servidor de producción.
-
-El servidor recibe los archivos generados mediante el pipeline de GitHub Actions.
+---
 
 ## Variables de entorno
 
-El proyecto utiliza diferentes configuraciones dependiendo del entorno.
-
-### Desarrollo
-
-El entorno local utiliza:
-
-```text
-.env
-```
-
-Este archivo contiene las variables necesarias para ejecutar Laravel localmente.
-
-### Producción
-
-El `.env` de producción **no se encuentra en el repositorio**.
-
-GitHub Actions construye el `.env` durante el deployment utilizando GitHub Actions Secrets.
-
-Los valores sensibles de producción se almacenan como Secrets:
-
-```text
-APP_KEY
-DB_DATABASE
-DB_USERNAME
-DB_PASSWORD
-```
-
-Los valores de infraestructura de GitHub Actions también se almacenan como Secrets:
-
-```text
-HOSTINGER_HOST
-HOSTINGER_PORT
-HOSTINGER_USER
-HOSTINGER_SSH_KEY
-```
-
-Los valores no sensibles y propios de la configuración de producción se establecen durante el deployment, por ejemplo:
-
-```text
-APP_ENV=production
-APP_DEBUG=false
-APP_URL=https://hospitalhdr.com
-APP_LOCALE=es
-APP_FALLBACK_LOCALE=es
-APP_FAKER_LOCALE=es_MX
-APP_TIMEZONE=America/Mexico_City
-```
-
-No se debe subir ningún `.env` con credenciales reales al repositorio.
-
-## Deployment a producción
-
-El deployment se ejecuta mediante GitHub Actions.
-
-El workflow se encuentra en:
-
-```text
-.github/workflows/
-```
-
-El deployment se activa cuando existe un `push` sobre:
-
-```text
-production
-```
-
-El flujo actual es:
-
-```text
-GitHub
-   │
-   ▼
-push a production
-   │
-   ▼
-GitHub Actions
-   │
-   ├── Checkout
-   │
-   ├── Node.js
-   │
-   ├── npm ci
-   │
-   ├── npm run build
-   │
-   ├── SSH
-   │
-   ├── Deploy Laravel
-   │
-   ├── Generar .env de producción
-   │
-   ├── composer install
-   │
-   ├── Preparar storage
-   │
-   ├── Deploy public/
-   │
-   └── php artisan optimize
-   │
-   ▼
-Hostinger
-```
-
-### Estructura de producción
-
-En Hostinger la aplicación utiliza dos directorios:
-
-```text
-/home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR/
-```
-
-y:
-
-```text
-/home/u932571146/domains/hospitalhdr.com/public_html/
-```
-
-`public_html` funciona como document root del dominio.
-
-La aplicación Laravel se encuentra fuera del document root:
-
-```text
-laravel_HospitalDR/
-```
-
-El archivo:
-
-```text
-public/index.php
-```
-
-se despliega como:
-
-```text
-public_html/index.php
-```
-
-El archivo:
-
-```text
-public/.htaccess
-```
-
-se despliega como:
-
-```text
-public_html/.htaccess
-```
-
-El `index.php` utilizado en ambos entornos de producción es compatible con ambas ubicaciones y determina dinámicamente la raíz de Laravel.
-
-### Reconstrucción limpia
-
-El deployment está diseñado para poder reconstruir la instalación sin depender de archivos anteriores del servidor.
-
-`rsync --delete` permite que los archivos del servidor sean sincronizados con el contenido existente en el repositorio.
-
-Los siguientes elementos se generan durante el deployment:
-
-```text
-vendor/
-storage/
-.env
-public/build/
-```
-
-Los archivos públicos, incluyendo:
-
-```text
-public/index.php
-public/.htaccess
-```
-
-son parte del repositorio y se despliegan hacia `public_html`.
-
-El `.env` es una excepción: no se almacena en Git y se reconstruye durante el deployment a partir de GitHub Secrets.
-
-Esto permite reconstruir la aplicación utilizando:
-
-```text
-Repositorio Git
-+
-GitHub Secrets
-+
-Dependencias disponibles en Hostinger
-```
-
-sin depender de un `.env`, `vendor`, `build` o `index.php` previamente existentes en el servidor.
-
-## GitHub Actions Secrets
-
-Para que el deployment funcione deben existir los siguientes Secrets:
-
-```text
-HOSTINGER_HOST
-HOSTINGER_PORT
-HOSTINGER_USER
-HOSTINGER_SSH_KEY
-
-APP_KEY
-DB_DATABASE
-DB_USERNAME
-DB_PASSWORD
-```
-
-Los Secrets no deben imprimirse en los logs de GitHub Actions ni incorporarse directamente al código fuente.
-
-## Flujo de trabajo Git en Visual Studio Code
-
-El desarrollo normal se realiza en una rama de trabajo y los cambios se integran en:
-
-```text
-production
-```
-
-Para realizar un cambio desde la interfaz gráfica de Visual Studio Code:
-
-### 1. Abrir el proyecto
-
-Abrir la carpeta del repositorio en Visual Studio Code.
-
-### 2. Modificar los archivos
-
-Realizar el cambio requerido.
-
-Por ejemplo:
-
-```text
-README.md
-```
-
-### 3. Revisar los cambios
-
-Abrir:
-
-```text
-Source Control
-```
-
-en la barra lateral de Visual Studio Code.
-
-También puede utilizarse:
-
-```text
-Ctrl + Shift + G
-```
-
-Visual Studio Code mostrará los archivos modificados.
-
-Seleccionar un archivo para revisar el diff antes de confirmar los cambios.
-
-### 4. Preparar el cambio
-
-En Source Control, revisar la sección:
-
-```text
-Changes
-```
-
-y utilizar el botón `+` para hacer stage del archivo.
-
-Para este cambio:
-
-```text
-README.md
-```
-
-debe quedar en:
-
-```text
-Staged Changes
-```
-
-### 5. Crear el commit
-
-Escribir un mensaje descriptivo, por ejemplo:
-
-```text
-docs: actualizar documentación de deployment
-```
-
-y seleccionar:
-
-```text
-Commit
-```
-
-### 6. Cambiar a la rama production
-
-Antes de hacer push, verificar la rama activa en la barra inferior de Visual Studio Code.
-
-Debe aparecer:
-
-```text
-production
-```
-
-Si el cambio se realizó directamente sobre `production`, el commit quedará asociado a esa rama.
-
-### 7. Hacer Push
-
-Desde Source Control seleccionar:
-
-```text
-Sync Changes
-```
-
-o:
-
-```text
-Push
-```
-
-según la versión de Visual Studio Code.
-
-El objetivo es que el commit llegue a:
-
-```text
-origin/production
-```
-
-No es necesario utilizar la terminal.
-
-### 8. GitHub Actions
-
-Cuando GitHub reciba el `push` sobre `production`, GitHub Actions iniciará automáticamente el workflow de producción.
-
-El proceso puede revisarse desde:
-
-```text
-GitHub
-→ Repository
-→ Actions
-→ Deploy production
-```
-
-El workflow debe completar todas las etapas correctamente.
-
-La última verificación del deployment comprueba que:
-
-```text
-https://hospitalhdr.com/
-```
-
-responda correctamente.
-
-## Flujo recomendado
-
-El ciclo normal de desarrollo es:
-
-```text
-Desarrollo local
-      │
-      ▼
-Modificar código
-      │
-      ▼
-Revisar cambios en VS Code
-      │
-      ▼
-Stage
-      │
-      ▼
-Commit
-      │
-      ▼
-Push a production
-      │
-      ▼
-GitHub Actions
-      │
-      ▼
-Build
-      │
-      ▼
-Deployment por SSH
-      │
-      ▼
-Hostinger
-      │
-      ▼
-Verificación HTTP
-```
+### Desarrollo (`.env`)
+
+| Variable | Descripción |
+|----------|-------------|
+| `APP_KEY` | Clave de Laravel |
+| `DB_HOST` | Host de MySQL |
+| `DB_DATABASE` | Nombre de la base de datos |
+| `DB_USERNAME` | Usuario de MySQL |
+| `DB_PASSWORD` | Contraseña de MySQL |
+
+### Producción (GitHub Actions Secrets)
+
+| Secreto | Descripción |
+|---------|-------------|
+| `HOSTINGER_HOST` | Host de Hostinger |
+| `HOSTINGER_PORT` | Puerto SSH |
+| `HOSTINGER_USER` | Usuario SSH |
+| `HOSTINGER_SSH_KEY` | Clave SSH privada |
+| `APP_KEY` | Clave de Laravel |
+| `DB_DATABASE` | Base de datos |
+| `DB_USERNAME` | Usuario MySQL |
+| `DB_PASSWORD` | Contraseña MySQL |
+
+---
+
+## Deployment
+
+El deployment se ejecuta via **GitHub Actions** al hacer push a la rama `production`:
+
+1. Checkout del código
+2. Build de frontend (`npm ci && npm run build`)
+3. Lint PHP
+4. SSH a Hostinger + rsync de archivos
+5. Generar `.env` de producción desde Secrets
+6. `composer install --no-dev`
+7. Preparar directorios de storage
+8. Limpiar y reconstruir caches de Laravel
+9. Ejecutar migraciones
+10. Health check HTTP en `https://hospitalhdr.com`
+
+---
 
 ## Seguridad
 
 Nunca subir al repositorio:
 
-```text
-.env
-api/.env
-.env.production
-claves privadas SSH
-contraseñas
-APP_KEY
-secretos JWT
-credenciales de MySQL
-tokens
-```
+- `.env` con credenciales reales
+- Claves privadas SSH
+- APP_KEY
+- Secretos JWT
+- Credenciales de MySQL
+- Tokens de acceso
 
-La configuración sensible de producción debe permanecer en GitHub Actions Secrets.
+---
 
-El archivo `.gitignore` debe mantenerse configurado para impedir que estos archivos entren accidentalmente al repositorio.
+## Contribución
 
-## Convenciones
+Las contribuciones son bienvenidas. Para cambios grandes, por favor abre un issue primero.
 
-Los cambios deben realizarse preferentemente en el entorno de desarrollo.
+1. Haz fork del repositorio
+2. Crea una rama para tu feature (`git checkout -b feature/nueva-funcionalidad`)
+3. Haz commit de tus cambios (`git commit -m 'Agregar nueva funcionalidad'`)
+4. Push a la rama (`git push origin feature/nueva-funcionalidad`)
+5. Abre un Pull Request
 
-Antes de desplegar:
+---
 
-```text
-1. Revisar el cambio.
-2. Ejecutar el build cuando corresponda.
-3. Revisar el diff.
-4. Crear el commit.
-5. Hacer push a production.
-6. Revisar GitHub Actions.
-7. Verificar la aplicación en producción.
-```
+## Licencia
 
-## Estado del deployment
+Distribuido bajo la licencia MIT. Consulta `LICENSE` para más información.
 
-El deployment actual utiliza:
+---
 
-```text
-GitHub Actions
-        ↓
-SSH
-        ↓
-Hostinger
-        ↓
-Laravel
-        ↓
-Vue/Vite
-```
-
-El objetivo del pipeline es que producción sea reproducible y que los archivos generados o de infraestructura no dependan de modificaciones manuales realizadas previamente en el servidor.
-
-La configuración sensible permanece fuera del repositorio y es inyectada durante el deployment.
+**Desarrollado por [Saul Greyna](https://github.com/saul-greyna)**
