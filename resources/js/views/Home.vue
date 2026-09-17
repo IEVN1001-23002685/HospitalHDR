@@ -6,39 +6,39 @@ const activeTimers = []
 
 const slides = [
     {
-        image: '/images/Home/acontecimientos/11-abril-dia-mundial-del-parkinson.webp',
+        image: '/images/home/acontecimientos/11-abril-dia-mundial-del-parkinson.webp',
         alt: 'Campaña del Día Mundial del Parkinson'
     },
     {
-        image: '/images/Home/acontecimientos/13-julio-dia-internacional-del-tdah.webp',
+        image: '/images/home/acontecimientos/13-julio-dia-internacional-del-tdah.webp',
         alt: 'Campaña del Día Internacional del TDAH'
     },
     {
-        image: '/images/Home/acontecimientos/13-julio-dia-internacional-del-sarcoma.webp',
+        image: '/images/home/acontecimientos/13-julio-dia-internacional-del-sarcoma.webp',
         alt: 'Campaña del Día Internacional del Sarcoma'
     },
     {
-        image: '/images/Home/acontecimientos/4-septiembre-dia-mundial-de-la-salud-sexual.webp',
+        image: '/images/home/acontecimientos/4-septiembre-dia-mundial-de-la-salud-sexual.webp',
         alt: 'Campaña del Día Mundial de la Salud Sexual'
     },
     {
-        image: '/images/Home/acontecimientos/8-septiembre-dia-mundial-de-la-fibrosis-quistica.webp',
+        image: '/images/home/acontecimientos/8-septiembre-dia-mundial-de-la-fibrosis-quistica.webp',
         alt: 'Campaña del Día Mundial de la Fibrosis Quística'
     },
     {
-        image: '/images/Home/acontecimientos/10-septiembre-dia-mundial-prevencion-del-suicidio.webp',
+        image: '/images/home/acontecimientos/10-septiembre-dia-mundial-prevencion-del-suicidio.webp',
         alt: 'Campaña del Día Mundial para la Prevención del Suicidio'
     },
     {
-        image: '/images/Home/acontecimientos/17-septiembre-dia-mundial-de-la-seguridad-del-paciente.webp',
+        image: '/images/home/acontecimientos/17-septiembre-dia-mundial-de-la-seguridad-del-paciente.webp',
         alt: 'Campaña del Día Mundial de la Seguridad del Paciente'
     },
     {
-        image: '/images/Home/acontecimientos/21-septiembre-dia-mundial-del-alzheimer.webp',
+        image: '/images/home/acontecimientos/21-septiembre-dia-mundial-del-alzheimer.webp',
         alt: 'Campaña del Día Mundial del Alzheimer'
     },
     {
-        image: '/images/Home/acontecimientos/29-septiembre-dia-mundial-del-corazon.webp',
+        image: '/images/home/acontecimientos/29-septiembre-dia-mundial-del-corazon.webp',
         alt: 'Campaña del Día Mundial del Corazón'
     }
 ]
@@ -140,12 +140,12 @@ onBeforeUnmount(() => {
             </h1>
         </header>
         <picture class="col-span-2 row-start-2 place-content-center place-items-center">
-            <source sizes="(min-width: 1400px) 1280px, 93.7vw" srcset="/images/Home/Oms-Cada-Paciente-Es-Unico-382.webp 382w,
-                        /images/Home/Oms-Cada-Paciente-Es-Unico-984.webp 984w,
-                        /images/Home/Oms-Cada-Paciente-Es-Unico-1280.webp 1280w,
-                        /images/Home/Oms-Cada-Paciente-Es-Unico-1710.webp 1710w,
-                        /images/Home/Oms-Cada-Paciente-Es-Unico-2048.webp 2048w" type="image/webp">
-            <img src="/images/Home/Oms-Cada-Paciente-Es-Unico-382.webp" alt="Profesional medico con receta"
+            <source sizes="(min-width: 1400px) 1280px, 93.7vw" srcset="/images/home/oms-cada-paciente-es-unico-382.webp 382w,
+                        /images/home/oms-cada-paciente-es-unico-984.webp 984w,
+                        /images/home/oms-cada-paciente-es-unico-1280.webp 1280w,
+                        /images/home/oms-cada-paciente-es-unico-1710.webp 1710w,
+                        /images/home/oms-cada-paciente-es-unico-2048.webp 2048w" type="image/webp">
+            <img src="/images/home/oms-cada-paciente-es-unico-382.webp" alt="Profesional medico con receta"
                 class="w-full h-auto max-w-7xl rounded-2xl" fetchpriority="high" loading="eager" width="335"
                 height="124">
         </picture>
@@ -244,9 +244,9 @@ onBeforeUnmount(() => {
             class="flex flex-col-reverse w-full overflow-hidden rounded-3xl bg-linear-to-t from-azul-400 to-gray-300 md:h-160 md:flex-row md:bg-linear-to-r">
             <picture class="md:w-1/2">
                 <source media="(min-width: 1280px)"
-                    srcset="/images/Home/Fachada-Del-Hospital-Dr-Raul-Hernadez-1400.webp">
-                <source media="(min-width: 768px)" srcset="/images/Home/Fachada-Del-Hospital-Dr-Raul-Hernadez-760.webp">
-                <img src="/images/Home/Fachada-Del-Hospital-Dr-Raul-Hernadez-380.webp"
+                    srcset="/images/home/fachada-del-hospital-dr-raul-hernandez-1400.webp">
+                <source media="(min-width: 768px)" srcset="/images/home/fachada-del-hospital-dr-raul-hernandez-760.webp">
+                <img src="/images/home/fachada-del-hospital-dr-raul-hernandez-380.webp"
                     alt="Fachada del Hospital Dr. Raúl Hernández" width="335" height="251" loading="lazy"
                     class="w-full h-auto md:rounded-3xl">
             </picture>
@@ -311,7 +311,7 @@ onBeforeUnmount(() => {
                 </div>
             </article>
             <figure class="md:w-1/2">
-                <img src="/images/Home/MarcaGTO.svg"
+                <img src="/images/home/marcagto.svg"
                     alt="Logo del Distintivo Marca Guanajuato del Hospital Dr. Raúl Hernández" class="w-full"
                     loading="lazy" width="366" height="253">
             </figure>
@@ -380,7 +380,7 @@ onBeforeUnmount(() => {
             <li
                 class="grid w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
-                    <img src="/images/Home/doctores/Dr-Santiago-Ignacio-Godinez-Hernandez.webp" width="174" height="174"
+                    <img src="/images/home/doctores/dr-santiago-ignacio-godinez-hernandez.webp" width="174" height="174"
                         alt="Dr. Santiago Ignacio Godínez Hernández" class="object-cover rounded-full aspect-square"
                         loading="lazy">
                 </figure>
@@ -390,7 +390,7 @@ onBeforeUnmount(() => {
             <li
                 class="grid w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
-                    <img src="/images/Home/doctores/Dr-Alberto-Antonio-Gonzalez-Bravo.webp" width="174" height="174"
+                    <img src="/images/home/doctores/dr-alberto-antonio-gonzalez-bravo.webp" width="174" height="174"
                         alt="Dr. Alberto Antonio González Bravo" class="object-cover rounded-full aspect-square"
                         loading="lazy">
                 </figure>
@@ -400,7 +400,7 @@ onBeforeUnmount(() => {
             <li
                 class="grid w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
-                    <img src="/images/Home/doctores/Dr-Aldo-Ivan-Galvan-Linares.webp" width="174" height="174"
+                    <img src="/images/home/doctores/dr-aldo-ivan-galvan-linares.webp" width="174" height="174"
                         alt="Dr. Aldo Iván Galván Linares" class="object-cover rounded-full aspect-square"
                         loading="lazy">
                 </figure>
@@ -410,7 +410,7 @@ onBeforeUnmount(() => {
             <li
                 class="grid w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
-                    <img src="/images/Home/doctores/Dr-Augusto-Ramirez-Solis.webp" width="174" height="174"
+                    <img src="/images/home/doctores/dr-augusto-ramirez-solis.webp" width="174" height="174"
                         alt="Dr. Augusto Ramírez Solís" class="object-cover rounded-full aspect-square" loading="lazy">
                 </figure>
                 <h3 class="py-1 text-2xl font-semibold text-plata-900">Dr. Augusto Ramírez</h3>
@@ -419,7 +419,7 @@ onBeforeUnmount(() => {
             <li
                 class="grid w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
-                    <img src="/images/Home/doctores/Dr-Benjamin-Sanchez-Trocino.webp" width="174" height="174"
+                    <img src="/images/home/doctores/dr-benjamin-sanchez-trocino.webp" width="174" height="174"
                         alt="Dr. Benjamín Sánchez Trocino" class="object-cover rounded-full aspect-square"
                         loading="lazy">
                 </figure>
@@ -429,7 +429,7 @@ onBeforeUnmount(() => {
             <li
                 class="grid w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
-                    <img src="/images/Home/doctores/Dra-Carolina-Dominguez-Meza.webp" width="174" height="174"
+                    <img src="/images/home/doctores/dra-carolina-dominguez-meza.webp" width="174" height="174"
                         alt="Dra. Carolina Domínguez Meza" class="object-cover rounded-full aspect-square"
                         loading="lazy">
                 </figure>
@@ -439,7 +439,7 @@ onBeforeUnmount(() => {
             <li
                 class="grid w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
-                    <img src="/images/Home/doctores/Dra-Guadalupe-Alejandra-Uvina-Quintero.webp" width="174"
+                    <img src="/images/home/doctores/dra-guadalupe-alejandra-uvina-quintero.webp" width="174"
                         height="174" alt="Dra. Guadalupe Alejandra Uviña Quintero"
                         class="object-cover rounded-full aspect-square" loading="lazy">
                 </figure>
@@ -449,7 +449,7 @@ onBeforeUnmount(() => {
             <li
                 class="grid w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl h-80 place-content-center">
                 <figure class="grid p-4 place-content-center">
-                    <img src="/images/Home/doctores/Dra-Fatima-Irangani-Cedillo-Azuela.webp" width="174" height="174"
+                    <img src="/images/home/doctores/dra-fatima-irangani-cedillo-azuela.webp" width="174" height="174"
                         alt="Dra. Fátima Irangani Cedillo Azuela" class="object-cover rounded-full aspect-square"
                         loading="lazy">
                 </figure>
