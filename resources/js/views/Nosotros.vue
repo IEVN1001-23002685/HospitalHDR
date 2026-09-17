@@ -10,7 +10,7 @@
         </header>
         <article class="grid items-center gap-8 mx-auto md:gap-20 md:w-5/6 lg:grid-cols-2">
             <figure>
-                <img src="/images/Nosotros/portada.jpg" alt="Equipo médico del hospital"
+                <img src="/images/nosotros/portada.jpg" alt="Equipo médico del hospital"
                     class="object-cover rounded-3xl">
             </figure>
             <div class="space-y-12">
@@ -89,7 +89,7 @@
             </h2>
         </header>
         <figure>
-            <video controls playsinline preload="metadata" poster="/images/Nosotros/portadaVideo.jpeg"
+            <video controls playsinline preload="metadata" poster="/images/nosotros/portadaVideo.jpeg"
                 class="w-full rounded-3xl" aria-label="Video institucional del Hospital Dr. Raúl Hernández">
                 <source src="/video/institucional_HR2.mp4" type="video/mp4">
             </video>

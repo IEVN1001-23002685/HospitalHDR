@@ -6,7 +6,7 @@ const servicios = [
         id: 1,
         nombre: "Paquete Salud",
         precio: 355,
-        imagen: "/images/Servicios/salud.webp",
+        imagen: "/images/servicios/salud.webp",
         estudios: [
             "Biometría Hemática",
             "Química Sanguínea 6",
@@ -18,7 +18,7 @@ const servicios = [
         id: 2,
         nombre: "Paquete Salud Integral",
         precio: 538,
-        imagen: "/images/Servicios/salud_integral.webp",
+        imagen: "/images/servicios/salud_integral.webp",
         estudios: [
             "Biometría Hemática",
             "Química Sanguínea 6",
@@ -31,7 +31,7 @@ const servicios = [
         id: 3,
         nombre: "Paquete Salud Integral Plus",
         precio: 733,
-        imagen: "/images/Servicios/salud_integral_plus.webp",
+        imagen: "/images/servicios/salud_integral_plus.webp",
         estudios: [
             "Biometría",
             "Química Sanguínea 4",
@@ -45,7 +45,7 @@ const servicios = [
         id: 4,
         nombre: "Paquete Prequirúrgico",
         precio: 387,
-        imagen: "/images/Servicios/prequirurjico.webp",
+        imagen: "/images/servicios/prequirurjico.webp",
         estudios: [
             "Biometría Hemática",
             "Química Sanguínea 3",
@@ -60,7 +60,7 @@ const servicios = [
         id: 5,
         nombre: "Prenatal",
         precio: 593,
-        imagen: "/images/Servicios/prenatal.webp",
+        imagen: "/images/servicios/prenatal.webp",
         estudios: [
             "Biometría Hemática",
             "Química Sanguínea 3",
@@ -74,7 +74,7 @@ const servicios = [
         id: 6,
         nombre: "Perfil Vías Urinarias",
         precio: 511,
-        imagen: "/images/Servicios/perfil_vias_urinarias.webp",
+        imagen: "/images/servicios/perfil_vias_urinarias.webp",
         estudios: [
             "Examen General de Orina",
             "Urocultivo"
@@ -85,7 +85,7 @@ const servicios = [
         id: 7,
         nombre: "Check Up General",
         precio: 799,
-        imagen: "/images/Servicios/check_up_general.webp",
+        imagen: "/images/servicios/check_up_general.webp",
         estudios: [
             "Biometría Hemática",
             "Química Sanguínea 30",
@@ -98,7 +98,7 @@ const servicios = [
         id: 8,
         nombre: "Control Diabetes",
         precio: 581,
-        imagen: "/images/Servicios/control_diabetes.webp",
+        imagen: "/images/servicios/control_diabetes.webp",
         estudios: [
             "Biometría Hemática",
             "Química Sanguínea 3",

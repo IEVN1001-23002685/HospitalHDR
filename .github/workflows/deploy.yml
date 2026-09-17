@@ -55,7 +55,7 @@ jobs:
             -4 \
             -i ~/.ssh/github_actions_hospitalhdr \
             -p "${{ secrets.HOSTINGER_PORT }}" \
-            -o StrictHostKeyChecking=no \
+            -o StrictHostKeyChecking=accept-new \
             -o ConnectTimeout=15 \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
             "echo 'SSH connection successful'"
@@ -63,14 +63,17 @@ jobs:
       # 7. Validar secrets
       - name: Validate required secrets
         run: |
-          if [ -z "${{ secrets.APP_KEY }}" ]; then
+          if [ -z "$APP_KEY" ]; then
             echo "::error::APP_KEY secret is not set"
             exit 1
           fi
-          if [ -z "${{ secrets.DB_PASSWORD }}" ]; then
+          if [ -z "$DB_PASSWORD" ]; then
             echo "::error::DB_PASSWORD secret is not set"
             exit 1
           fi
+        env:
+          APP_KEY: ${{ secrets.APP_KEY }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
 
       # 8. Crear .env de producción en el runner
       - name: Create production .env
@@ -166,7 +169,7 @@ jobs:
             -e "ssh -4 \
               -i ~/.ssh/github_actions_hospitalhdr \
               -p ${{ secrets.HOSTINGER_PORT }} \
-              -o StrictHostKeyChecking=no" \
+              -o StrictHostKeyChecking=accept-new" \
             ./ \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR/"
 
@@ -177,7 +180,7 @@ jobs:
             -e "ssh -4 \
               -i ~/.ssh/github_actions_hospitalhdr \
               -p ${{ secrets.HOSTINGER_PORT }} \
-              -o StrictHostKeyChecking=no" \
+              -o StrictHostKeyChecking=accept-new" \
             .env.production \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR/.env"
 
@@ -188,7 +191,7 @@ jobs:
             -4 \
             -i ~/.ssh/github_actions_hospitalhdr \
             -p "${{ secrets.HOSTINGER_PORT }}" \
-            -o StrictHostKeyChecking=no \
+            -o StrictHostKeyChecking=accept-new \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
             "cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR && \
              composer install \
@@ -203,7 +206,7 @@ jobs:
             -4 \
             -i ~/.ssh/github_actions_hospitalhdr \
             -p "${{ secrets.HOSTINGER_PORT }}" \
-            -o StrictHostKeyChecking=no \
+            -o StrictHostKeyChecking=accept-new \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
             "cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR && \
              mkdir -p \
@@ -221,11 +224,11 @@ jobs:
             -4 \
             -i ~/.ssh/github_actions_hospitalhdr \
             -p "${{ secrets.HOSTINGER_PORT }}" \
-            -o StrictHostKeyChecking=no \
+            -o StrictHostKeyChecking=accept-new \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
             "cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR && \
              php artisan optimize:clear && \
-             php artisan migrate:fresh --force && \
+             php artisan migrate --force && \
              php artisan config:cache && \
              php artisan route:cache && \
              php artisan view:cache"
@@ -237,7 +240,7 @@ jobs:
             -4 \
             -i ~/.ssh/github_actions_hospitalhdr \
             -p "${{ secrets.HOSTINGER_PORT }}" \
-            -o StrictHostKeyChecking=no \
+            -o StrictHostKeyChecking=accept-new \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
             "cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR && \
              php artisan optimize"
@@ -249,7 +252,7 @@ jobs:
             -e "ssh -4 \
               -i ~/.ssh/github_actions_hospitalhdr \
               -p ${{ secrets.HOSTINGER_PORT }} \
-              -o StrictHostKeyChecking=no" \
+              -o StrictHostKeyChecking=accept-new" \
             public/ \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/home/u932571146/domains/hospitalhdr.com/public_html/"
 

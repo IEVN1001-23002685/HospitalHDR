@@ -100,19 +100,7 @@
       <h4 class="font-semibold text-gray-900">Más información</h4>
       <ul class="mt-3 space-y-2 text-sm text-gray-700">
         <li>
-          📋
-          <a href="/privacy-policy" class="text-blue-600 hover:text-blue-800">Política de Privacidad</a>
-        </li>
-        <li>
-          📄
-          <a href="/terms" class="text-blue-600 hover:text-blue-800">Términos de Uso</a>
-        </li>
-        <li>
-          ⚖️
-          <a href="/legal" class="text-blue-600 hover:text-blue-800">Información Legal</a>
-        </li>
-        <li>
-          💾 Tu datos de consentimiento pueden ser exportados para auditoría de GDPR
+          💾 Tu datos de consentimiento pueden ser exportados para auditoría
           <button @click="handleExport" class="ml-2 font-medium text-blue-600 hover:text-blue-800">
             Exportar
           </button>

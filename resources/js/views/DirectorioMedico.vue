@@ -10,14 +10,14 @@
         </header>
         <form class="grid grid-cols-2 grid-rows-3 gap-3 mx-2 my-4 rounded-lg md:mx-17 md:grid-cols-6 md:grid-rows-1"
             @submit.prevent="buscarPorNombre">
-            <select v-model="filtros.grado" aria-label="Seleciona la profesión" name="grado"
+            <select v-model="filtros.grado" aria-label="Selecciona la profesión" name="grado"
                 class="md:min-w-50 transition-[background] duration-1000 ease-in-out open:bg-sexto text-tertiary md:text-base font-medium bg-plata-200 px-4 py-2 rounded-2xl text-center flex items-center justify-center text-sm">
                 <option value="">Profesión</option>
                 <option value="Doctor">Doctor</option>
                 <option value="Doctora">Doctora</option>
                 <option value="Licenciatura">Licenciatura</option>
             </select>
-            <select v-model="filtros.especialidad" aria-label="Seleciona la especialidad" name="especialidad"
+            <select v-model="filtros.especialidad" aria-label="Selecciona la especialidad" name="especialidad"
                 class="md:min-w-50 transition-[background] duration-1000 ease-in-out open:bg-sexto text-tertiary md:text-base font-medium bg-plata-200 px-4 py-2 rounded-2xl text-center flex items-center justify-center text-sm">
                 <option value="">Especialidades</option>
                 <option value="Clínicas">Clínicas</option>
@@ -26,7 +26,7 @@
                 <option value="Rehabilitación">Rehabilitación</option>
                 <option value="Odontológicas">Odontológicas</option>
             </select>
-            <select v-model="filtros.consultorio" aria-label="Seleciona el consultorio" name="consultorio"
+            <select v-model="filtros.consultorio" aria-label="Selecciona el consultorio" name="consultorio"
                 class="md:min-w-50 transition-[background] duration-1000 ease-in-out open:bg-sexto text-tertiary md:text-base font-medium bg-plata-200 px-4 py-2 rounded-2xl text-center flex items-center justify-center text-sm">
                 <option value="">Consultorio</option>
                 <option v-for="c in consultorios" :key="c" :value="c">{{ c }}</option>
@@ -55,7 +55,7 @@
                     <figure class="place-items-center">
                         <img :src="doctor.imagen" :alt="`${doctor.gradoPrefijo} ${doctor.nombre} ${doctor.apellido}`"
                             class="transition cursor-pointer rounded-2xl hover:scale-105" width="288" height="370"
-                            fetchpriority="high" decoding="async" loading="eager">
+                            loading="lazy">
                     </figure>
                 </RouterLink>
                 <div class="max-w-72 md:w-full">

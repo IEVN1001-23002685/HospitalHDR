@@ -41,9 +41,3 @@ Thumbs.db
 
 /auth.json
 /storage/*.key
-
-
-docker-compose.yml
-Dockerfile
-Homestead.json
-Homestead.yaml

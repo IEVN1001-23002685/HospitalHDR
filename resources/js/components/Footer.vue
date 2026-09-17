@@ -62,13 +62,13 @@
                 <ul
                     class="grid w-full grid-cols-2 grid-rows-2 gap-5 text-center md:justify-between md:items-center md:flex place-items-center">
                     <li class="row-start-2">
-                        <a href="#" class="hover:underline">Privacidad</a>
+                        <span class="text-sm text-gray-500">Hospital Dr. Raúl Hernández S.A. de C.V.</span>
                     </li>
                     <li class="col-span-2">
                         <span>© 2023 - 2026 HOSPITAL DR RAUL HERNANDEZ S.A. de C.V.</span>
                     </li>
                     <li class="row-start-2">
-                        <a href="#" class="hover:underline">Términos y condiciones</a>
+                        <span class="text-sm text-gray-500">Todos los derechos reservados</span>
                     </li>
                 </ul>
             </div>
