@@ -62,11 +62,6 @@ Route::view('/terminos-condiciones', 'home.index')->name('terminos');
 
 Route::redirect('/directorio-medico/asael-palafoz-cazarez', '/directorio-medico/asael-palafox-cazarez', 301);
 
-<<<<<<< HEAD
-=======
-Route::get('/{any?}', function ($any = null) use ($goneUrls) {
-
->>>>>>> production
 Route::get('/{any?}', function ($any = null) use ($goneUrls, $slugRedirects) {
 
     $path = '/' . ltrim($any ?? '', '/');
