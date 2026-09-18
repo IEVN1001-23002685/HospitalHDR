@@ -60,7 +60,13 @@ Route::view('/farmacia', 'home.index')->name('farmacia');
 Route::view('/politica-privacidad', 'home.index')->name('privacidad');
 Route::view('/terminos-condiciones', 'home.index')->name('terminos');
 
+<<<<<<< Updated upstream
 Route::get('/{any?}', function ($any = null) use ($goneUrls, $slugRedirects) {
+=======
+Route::redirect('/directorio-medico/asael-palafoz-cazarez', '/directorio-medico/asael-palafox-cazarez', 301);
+
+Route::get('/{any?}', function ($any = null) use ($goneUrls) {
+>>>>>>> Stashed changes
 
     $path = '/' . ltrim($any ?? '', '/');
 
