@@ -10,7 +10,7 @@
         </header>
         <article class="grid items-center gap-8 mx-auto md:gap-20 md:w-5/6 lg:grid-cols-2">
             <figure>
-                <img src="/images/nosotros/portada.jpg" alt="Equipo médico del hospital"
+                <img src="/images/nosotros/portada.jpg" alt="Equipo médico del hospital" width="1320" height="1980"
                     class="object-cover rounded-3xl">
             </figure>
             <div class="space-y-12">

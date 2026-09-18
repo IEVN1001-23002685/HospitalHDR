@@ -191,7 +191,7 @@ onBeforeUnmount(() => {
         <ul class="flex flex-col justify-around w-full gap-4 py-4 md:flex-row">
             <li class="px-8 py-12 text-left border-2 md:w-1/3 rounded-4xl border-plata-200 bg-plata-100">
                 <figure class="flex items-center justify-center w-16 h-16 mb-16 bg-blue-100 rounded-full">
-                    <img src="/icons/capsule.svg" alt="Icono de paquetes quirúrgicos" class="w-11 h-11">
+                    <img src="/icons/capsule.svg" alt="Icono de paquetes quirúrgicos" width="44" height="44" class="w-11 h-11">
                 </figure>
                 <h3 class="pb-2 text-4xl font-semibold">Especialidades médicas</h3>
                 <p class="pt-2 pr-10 text-base md:pr-18">
@@ -208,7 +208,7 @@ onBeforeUnmount(() => {
             </li>
             <li class="px-8 py-12 text-left border-2 md:w-1/3 rounded-4xl border-plata-200 bg-plata-100">
                 <figure class="flex items-center justify-center w-16 h-16 mb-16 bg-gray-100 rounded-full">
-                    <img src="/icons/hospital.svg" alt="Icono de servicios integrales" class="w-11 h-11">
+                    <img src="/icons/hospital.svg" alt="Icono de servicios integrales" width="44" height="44" class="w-11 h-11">
                 </figure>
                 <h3 class="pb-2 text-4xl font-semibold">Servicios Medicos</h3>
                 <p class="pt-2 pr-10 text-base md:pr-18">
@@ -225,7 +225,7 @@ onBeforeUnmount(() => {
             </li>
             <li class="px-8 py-12 text-left border-2 md:w-1/3 rounded-4xl border-plata-200 bg-plata-100">
                 <figure class="flex items-center justify-center w-16 h-16 mb-16 bg-red-100 rounded-full">
-                    <img src="/icons/heart-pulse.svg" alt="Icono de paquetes quirúrgicos" class="w-11 h-11">
+                    <img src="/icons/heart-pulse.svg" alt="Icono de paquetes quirúrgicos" width="44" height="44" class="w-11 h-11">
                 </figure>
                 <h3 class="pb-2 text-4xl font-semibold">Paquetes quirúrgicos</h3>
                 <p class="pt-2 pr-10 text-base md:pr-18">
