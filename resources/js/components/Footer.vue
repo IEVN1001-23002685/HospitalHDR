@@ -3,7 +3,7 @@
             <div class="flex flex-col md:flex-row md:items-center">
                 <picture class="md:w-1/4">
                     <img src="/icons/HospitalDrRaulHernadez_vertical.svg" width="366" height="366" class="w-full h-full"
-                        fetchpriority="high" decoding="async" loading="eager" alt="Logo pie pagina">
+                        decoding="async" loading="lazy" alt="Logo pie pagina">
                 </picture>
                 <nav aria-label="Footer Navigation"
                     class="flex flex-col gap-8 py-4 md:items-center md:w-3/4 md:flex-row md:py-0 md:justify-around">
@@ -62,13 +62,13 @@
                 <ul
                     class="grid w-full grid-cols-2 grid-rows-2 gap-5 text-center md:justify-between md:items-center md:flex place-items-center">
                     <li class="row-start-2">
-                        <span class="text-sm text-gray-500">Hospital Dr. Raúl Hernández S.A. de C.V.</span>
+                        <RouterLink to="/politica-privacidad" class="hover:underline text-sm">Privacidad</RouterLink>
                     </li>
                     <li class="col-span-2">
                         <span>© 2023 - 2026 HOSPITAL DR RAUL HERNANDEZ S.A. de C.V.</span>
                     </li>
                     <li class="row-start-2">
-                        <span class="text-sm text-gray-500">Todos los derechos reservados</span>
+                        <RouterLink to="/terminos-condiciones" class="hover:underline text-sm">Términos y condiciones</RouterLink>
                     </li>
                 </ul>
             </div>

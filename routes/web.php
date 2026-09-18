@@ -2,6 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 
+$slugRedirects = [
+    '/directorio-medico/jaime-ivan-bustamente-garcia' => '/directorio-medico/jaime-ivan-bustamante-garcia',
+];
+
 $goneUrls = [
     '/directorio-mdico-4',
     '/especialidades-2/otorrinaolaringologa-20',
@@ -53,12 +57,22 @@ Route::view('/servicios', 'home.index')->name('servicios');
 Route::view('/directorio-medico', 'home.index')->name('directorio');
 Route::view('/directorio-medico/{slug}', 'home.index')->name('medico');
 Route::view('/farmacia', 'home.index')->name('farmacia');
+Route::view('/politica-privacidad', 'home.index')->name('privacidad');
+Route::view('/terminos-condiciones', 'home.index')->name('terminos');
 
+<<<<<<< HEAD
 Route::redirect('/directorio-medico/asael-palafoz-cazarez', '/directorio-medico/asael-palafox-cazarez', 301);
 
 Route::get('/{any?}', function ($any = null) use ($goneUrls) {
+=======
+Route::get('/{any?}', function ($any = null) use ($goneUrls, $slugRedirects) {
+>>>>>>> desarrollo
 
     $path = '/' . ltrim($any ?? '', '/');
+
+    if (isset($slugRedirects[$path])) {
+        return redirect($slugRedirects[$path], 301);
+    }
 
     if (in_array($path, $goneUrls, true)) {
         abort(410);

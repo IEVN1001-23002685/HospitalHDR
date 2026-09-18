@@ -137,7 +137,7 @@ function volver() {
                     </p>
                 </li>
             </ul>
-            <a href="tel:4777141973"
+            <a href="tel:+524777141973"
                 class="grid w-full h-20 cursor-pointer hover:border-2 hover:border-cyan-500 rounded-3xl place-content-center md:bg-linear-to-t md:from-white md:via-cyan-300 md:to-cyan-400 bg-linear-to-r from-cyan-300 via-cyan-400 to-cyan-300">
                 <span class="text-lg font-medium text-center md:text-xl text-zinc-500">Agenda una cita</span>
             </a>

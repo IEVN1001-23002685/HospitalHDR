@@ -36,6 +36,8 @@ class GenerateSitemap extends Command
             ['loc' => $baseUrl . '/quienes-somos',     'priority' => '0.7', 'changefreq' => 'monthly'],
             ['loc' => $baseUrl . '/servicios',         'priority' => '0.8', 'changefreq' => 'monthly'],
             ['loc' => $baseUrl . '/directorio-medico', 'priority' => '0.9', 'changefreq' => 'weekly'],
+            ['loc' => $baseUrl . '/politica-privacidad', 'priority' => '0.3', 'changefreq' => 'yearly'],
+            ['loc' => $baseUrl . '/terminos-condiciones', 'priority' => '0.3', 'changefreq' => 'yearly'],
         ];
 
         $slugsDoctores = Doctor::whereNotNull('slug')->pluck('slug')->toArray();
