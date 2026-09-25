@@ -1,79 +1,64 @@
 <?php
 
+use App\Http\Controllers\DoctorPageController;
+use App\Http\Controllers\LegacyUrlController;
 use Illuminate\Support\Facades\Route;
 
-$slugRedirects = [
-    '/directorio-medico/jaime-ivan-bustamente-garcia' => '/directorio-medico/jaime-ivan-bustamante-garcia',
-];
+$slugRedirects = config('redirects.slug_redirects', []);
 
-$goneUrls = [
-    '/directorio-mdico-4',
-    '/especialidades-2/otorrinaolaringologa-20',
-    '/paquetes-quirurgicos-1',
-    '/especialidades-2/cardiociruga-y-cardiologa-5',
-    '/nuestros-servicios-3/radiologa-56',
-    '/especialidades-2/pediatra-21',
-    '/nuestros-servicios-3',
-    '/especialidades-2/oftalmologa-18',
-    '/especialidades-2/ginecologa-14',
-    '/especialidades-2/ciruga-plstica--esttica-y-recostructiva-6',
-    '/nuestros-servicios-3/fisioterapia-y-rehabilitacin-52',
-    '/especialidades-2/fisioterapia-2',
-    '/especialidades-2/neurociruga-15',
-    '/nuestros-servicios-3/paquete-salud-62',
-    '/especialidades-2/medicina-interna-10',
-    '/assets/documentos/Diplomado_en_Manejo_de_Heridas_Estomas_Pie_diabetico_y_quemados_24.pdf',
-    '/especialidades-2/nutricin-17',
-    '/especialidades-2/angiologa-4',
-    '/especialidades-2/ciruga-oncolgica-8',
-    '/especialidades-2/patologa-22',
-    '/especialidades-2/geriatra-11',
-    '/farmacia-luca-5',
-    '/nuestros-servicios-3/ptica-51',
-    '/especialidades-2/neuropediatra-16',
-    '/nuestros-servicios-3/chapata-cocina-59',
-    '/nuestros-servicios-3/urocem-61',
-    '/nuestros-servicios-3/anatomopatologa-60',
-    '/nuestros-servicios-3/clnica-vascular-del-bajo-54',
-    '/nuestros-servicios-3/paquete-salud-plenitud-para-l-68',
-    '/nuestros-servicios-3/hospitalizacin-57',
-    '/nuestros-servicios-3/laboratorio-and-anÁlisis-clnicos-hr-55',
-    '/especialidades-2/radiologa-23',
-    '/nuestros-servicios-3/paquete-salud-integral-plus-64',
-    '/nuestros-servicios-3/clnica-de-prevencin-de-fracturas-hr-53',
-    '/especialidades-2/urologa-24',
-    '/nuestros-servicios-3/paquete-salud-integral-63',
-    '/nuestros-servicios-3/paquete-pre-quirrgico-65',
-    '/nuestros-servicios-3/paquete-salud-plenitud-67',
-    '/especialidades-2/gastroenterologa-y-ciruga-de-mnima-invasin-7',
-    '/nuestros-servicios-3/clnica-dental-58',
-    '/especialidades-2/oncologa-clnica-19',
-    '/especialidades-2'
-];
+/*
+|--------------------------------------------------------------------------
+| Redirecciones 301 (slugs antiguos corregidos)
+|--------------------------------------------------------------------------
+| Deben declararse antes de la ruta {slug} para tener precedencia.
+*/
+foreach ($slugRedirects as $from => $to) {
+    Route::get($from, [LegacyUrlController::class, 'redirect'])
+        ->defaults('to', $to);
+}
 
-Route::view('/', 'home.index')->name('inicio');
-Route::view('/quienes-somos', 'home.index')->name('nosotros');
-Route::view('/servicios', 'home.index')->name('servicios');
-Route::view('/directorio-medico', 'home.index')->name('directorio');
-Route::view('/directorio-medico/{slug}', 'home.index')->name('medico');
-Route::view('/farmacia', 'home.index')->name('farmacia');
-Route::view('/politica-privacidad', 'home.index')->name('privacidad');
-Route::view('/terminos-condiciones', 'home.index')->name('terminos');
+Route::view('/', 'home.index', [
+    'title' => 'Hospital Dr. Raúl Hernández | Atención Médica 24h en León, Guanajuato',
+    'description' => 'Hospital privado 24 horas en León, Guanajuato. Especialidades médicas, emergencia, hospitalización y paquetes de maternidad. Atención profesional y tecnología médica.',
+])->name('inicio');
 
-Route::redirect('/directorio-medico/asael-palafoz-cazarez', '/directorio-medico/asael-palafox-cazarez', 301);
+Route::view('/quienes-somos', 'home.index', [
+    'title' => 'Quiénes Somos | Hospital Dr. Raúl Hernández',
+    'description' => 'Conoce la historia, misión y valores del Hospital Dr. Raúl Hernández, institución de salud comprometida con la comunidad de León, Guanajuato.',
+])->name('nosotros');
 
-Route::get('/{any?}', function ($any = null) use ($goneUrls, $slugRedirects) {
+Route::view('/servicios', 'home.index', [
+    'title' => 'Servicios Médicos | Hospital Dr. Raúl Hernández',
+    'description' => 'Explora nuestros servicios hospitalarios: paquetes de salud, cirugías, laboratorio, fisioterapia y más en León, Guanajuato.',
+])->name('servicios');
 
-    $path = '/' . ltrim($any ?? '', '/');
+Route::view('/directorio-medico', 'home.index', [
+    'title' => 'Directorio Médico | Hospital Dr. Raúl Hernández',
+    'description' => 'Encuentra al especialista que necesitas. Directorio completo de médicos del Hospital Dr. Raúl Hernández en León, Guanajuato.',
+])->name('directorio');
 
-    if (isset($slugRedirects[$path])) {
-        return redirect($slugRedirects[$path], 301);
-    }
+Route::get('/directorio-medico/{slug}', DoctorPageController::class)->name('medico');
 
-    if (in_array($path, $goneUrls, true)) {
-        abort(410);
-    }
+Route::view('/farmacia', 'home.index', [
+    'title' => 'Farmacia | Hospital Dr. Raúl Hernández',
+    'description' => 'Conoce nuestros medicamentos y productos disponibles en la farmacia del Hospital Dr. Raúl Hernández.',
+])->name('farmacia');
 
-    abort(404);
+Route::view('/politica-privacidad', 'home.index', [
+    'title' => 'Política de Privacidad | Hospital Dr. Raúl Hernández',
+    'description' => 'Conoce cómo el Hospital Dr. Raúl Hernández protege y trata tus datos personales.',
+])->name('privacidad');
 
-})->where('any', '.*');
+Route::view('/terminos-condiciones', 'home.index', [
+    'title' => 'Términos y Condiciones | Hospital Dr. Raúl Hernández',
+    'description' => 'Términos y condiciones de uso del sitio web del Hospital Dr. Raúl Hernández.',
+])->name('terminos');
+
+/*
+|--------------------------------------------------------------------------
+| Catch-all: URLs desaparecidas (410) y rutas desconocidas (404)
+|--------------------------------------------------------------------------
+| Usa un controlador (no closures) para poder ejecutar `route:cache`.
+*/
+Route::get('/{any?}', [LegacyUrlController::class, 'resolve'])
+    ->where('any', '.*');

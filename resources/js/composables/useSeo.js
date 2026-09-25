@@ -1,78 +1,71 @@
-import { watch } from 'vue'
+import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { META, SITE } from '../data/seoMeta.js'
 
-const META = {
-    inicio: {
-        title: 'Hospital Dr. Raúl Hernández | Atención Médica 24h en León, Guanajuato',
-        description: 'Hospital privado 24 horas en León, Guanajuato. Especialidades médicas, emergencia, hospitalización y paquetes de maternidad. Atención profesional y tecnología médica.',
-    },
-    nosotros: {
-        title: 'Quiénes Somos | Hospital Dr. Raúl Hernández',
-        description: 'Conoce la historia, misión y valores del Hospital Dr. Raúl Hernández, institución de salud comprometida con la comunidad de León, Guanajuato.',
-    },
-    servicios: {
-        title: 'Servicios Médicos | Hospital Dr. Raúl Hernández',
-        description: 'Explora nuestros servicios hospitalarios: paquetes de salud, cirugías, laboratorio, fisioterapia y más en León, Guanajuato.',
-    },
-    lista: {
-        title: 'Directorio Médico | Hospital Dr. Raúl Hernández',
-        description: 'Encuentra al especialista que necesitas. Directorio completo de médicos del Hospital Dr. Raúl Hernández en León, Guanajuato.',
-    },
-    farmacia: {
-        title: 'Farmacia | Hospital Dr. Raúl Hernández',
-        description: 'Conoce nuestros medicamentos y productos disponibles en la farmacia del Hospital Dr. Raúl Hernández.',
-    },
-    privacidad: {
-        title: 'Política de Privacidad | Hospital Dr. Raúl Hernández',
-        description: 'Conoce cómo el Hospital Dr. Raúl Hernández protege y trata tus datos personales.',
-    },
-    terminos: {
-        title: 'Términos y Condiciones | Hospital Dr. Raúl Hernández',
-        description: 'Términos y condiciones de uso del sitio web del Hospital Dr. Raúl Hernández.',
-    },
-    'not-found': {
-        title: 'Página No Encontrada | Hospital Dr. Raúl Hernández',
-        description: 'La página que buscas no existe o ha sido movida.',
-    },
+/**
+ * Overrides dinámicos (título/descripción/imagen de la página de detalle).
+ * Públicos para que las vistas puedan fijar el meta de su ruta.
+ */
+const overrides = ref({})
+
+export function setMetaOverrides(value) {
+    overrides.value = { ...value }
+}
+
+export function clearMetaOverrides() {
+    overrides.value = {}
+}
+
+function getOrigin() {
+    return typeof window !== 'undefined' ? window.location.origin : SITE.baseUrl
+}
+
+function setMetaContent(selector, attr, value) {
+    const el = document.querySelector(selector)
+    if (el) {
+        el.setAttribute(attr, value)
+    }
+}
+
+function toAbsolute(value) {
+    return new URL(value, getOrigin()).href
 }
 
 export function useSeo() {
     const route = useRoute()
 
-    function applyMeta(routeName) {
+    function applyMeta() {
+        if (typeof document === 'undefined') {
+            return
+        }
+
+        const routeName = route.name
         const meta = META[routeName] || META.inicio
+        const extra = overrides.value || {}
 
-        document.title = meta.title
+        const title = extra.title ?? meta.title
+        const description = extra.description ?? meta.description
+        const image = extra.image ?? meta.image ?? SITE.defaultImage
+        const url = toAbsolute(route.path)
+        const imageUrl = toAbsolute(image)
 
-        let desc = document.querySelector('meta[name="description"]')
-        if (desc) {
-            desc.setAttribute('content', meta.description)
+        if (title) {
+            document.title = title
+            setMetaContent('meta[property="og:title"]', 'content', title)
+            setMetaContent('meta[name="twitter:title"]', 'content', title)
         }
 
-        let ogTitle = document.querySelector('meta[property="og:title"]')
-        if (ogTitle) {
-            ogTitle.setAttribute('content', meta.title)
+        if (description) {
+            setMetaContent('meta[name="description"]', 'content', description)
+            setMetaContent('meta[property="og:description"]', 'content', description)
+            setMetaContent('meta[name="twitter:description"]', 'content', description)
         }
 
-        let ogDesc = document.querySelector('meta[property="og:description"]')
-        if (ogDesc) {
-            ogDesc.setAttribute('content', meta.description)
-        }
-
-        let twTitle = document.querySelector('meta[name="twitter:title"]')
-        if (twTitle) {
-            twTitle.setAttribute('content', meta.title)
-        }
-
-        let twDesc = document.querySelector('meta[name="twitter:description"]')
-        if (twDesc) {
-            twDesc.setAttribute('content', meta.description)
-        }
+        setMetaContent('meta[property="og:url"]', 'content', url)
+        setMetaContent('link[rel="canonical"]', 'href', url)
+        setMetaContent('meta[property="og:image"]', 'content', imageUrl)
+        setMetaContent('meta[name="twitter:image"]', 'content', imageUrl)
     }
 
-    watch(
-        () => route.name,
-        (name) => applyMeta(name),
-        { immediate: true }
-    )
+    watch([() => route.fullPath, overrides], applyMeta, { immediate: true })
 }

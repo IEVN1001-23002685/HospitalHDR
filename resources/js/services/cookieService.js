@@ -19,7 +19,7 @@ export function setCookie(name, value, options = {}) {
     days = 365,
     path = '/',
     domain = undefined,
-    secure = window.location.protocol === 'https:',
+    secure = typeof window !== 'undefined' && window.location.protocol === 'https:',
     sameSite = 'Lax',
   } = options;
 

@@ -26,9 +26,15 @@ jobs:
       - name: Install Node dependencies
         run: npm ci
 
-      # 4. Generar build Vue/Vite
+      # 4. Generar build Vue/Vite + prerender (SSG)
       - name: Build frontend
         run: npm run build
+
+      # 4.0. Verificar el prerender (SSG) generado
+      - name: Verify prerendered HTML
+        run: |
+          test -f public/prerendered/index.html || { echo '::error::El prerender no generó public/prerendered/index.html'; exit 1; }
+          grep -Fq '"@type":"Physician"' public/prerendered/directorio-medico/raul-hernandez-centeno/index.html || { echo '::error::Falta JSON-LD Physician en página de médico'; exit 1; }
 
       # 4.1. Verificar código PHP
       - name: Lint PHP
@@ -229,6 +235,7 @@ jobs:
             "cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR && \
              php artisan optimize:clear && \
              php artisan migrate --force && \
+             php artisan sitemap:generate --url=https://hospitalhdr.com && \
              php artisan config:cache && \
              php artisan route:cache && \
              php artisan view:cache"

@@ -11,7 +11,7 @@ const CONSENT_COOKIE_NAME = 'cookie_consent';
 const CONSENT_COOKIE_CONFIG = {
   days: 365,
   path: '/',
-  secure: window.location.protocol === 'https:',
+  secure: typeof window !== 'undefined' && window.location.protocol === 'https:',
   sameSite: 'Lax',
 };
 
