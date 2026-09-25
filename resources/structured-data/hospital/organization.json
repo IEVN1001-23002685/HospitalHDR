@@ -55,11 +55,11 @@
         "https://www.facebook.com/hospital.hdr.leon/"
     ],
     "medicalSpecialty": [
-        "Ginecology",
-        "Otolaryngology",
-        "Ophthalmology",
-        "Maxillofacial",
-        "Genetics"
+        "https://schema.org/Gynecologic",
+        "https://schema.org/Otolaryngologic",
+        "https://schema.org/Ophthalmology",
+        "https://schema.org/PlasticSurgery",
+        "https://schema.org/Genetic"
     ],
     "availableService": [
         {
