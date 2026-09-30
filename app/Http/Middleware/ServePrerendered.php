@@ -47,9 +47,30 @@ class ServePrerendered
         } elseif ($path === 'up') {
             return null;
         } else {
+            // La ruta no se normalizaba: '/..' llegaba a
+            // public_path('prerendered/../index.html') y cualquier '..' salia del
+            // directorio prerenderizado. Se descarta antes de tocar el disco.
+            if (str_contains($path, '..')) {
+                return null;
+            }
+
             $relative = $path . '/index.html';
         }
 
-        return public_path('prerendered/' . $relative);
+        $base = realpath(public_path('prerendered'));
+
+        if ($base === false) {
+            return null;
+        }
+
+        // realpath resuelve '..' y enlaces simbolicos; se exige que el resultado
+        // siga dentro de $base para cerrar la traversal con caracteres codificados.
+        $file = realpath($base . DIRECTORY_SEPARATOR . $relative);
+
+        if ($file === false || ! str_starts_with($file, $base . DIRECTORY_SEPARATOR)) {
+            return null;
+        }
+
+        return $file;
     }
 }

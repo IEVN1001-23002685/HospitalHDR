@@ -5,6 +5,16 @@ on:
     branches:
       - production
 
+# Dos pushes seguidos a production se pisaban: los rsync se intercalaban y
+# dejaban public_html a medias. Se serializan en vez de cancelarse, para no
+# dejar un despliegue a medias si uno falla.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -15,7 +25,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
-      # 2. Configurar Node.js
+      # 2. Configurar PHP y Node.js
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo, pdo_sqlite, sqlite3
+          coverage: none
+          tools: composer:v2
+
       - name: Setup Node
         uses: actions/setup-node@v5
         with:
@@ -25,6 +43,17 @@ jobs:
       # 3. Instalar dependencias Node
       - name: Install Node dependencies
         run: npm ci
+
+      # 3.1. Instalar dependencias PHP y auditar el lockfile
+      - name: Install PHP dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Audit PHP dependencies
+        run: |
+          if ! composer audit --no-interaction --locked; then
+            echo "::error::composer audit reporto vulnerabilidades conocidas"
+            exit 1
+          fi
 
       # 4. Generar build Vue/Vite + prerender (SSG)
       - name: Build frontend
@@ -37,9 +66,29 @@ jobs:
           grep -Fq '"@type":"Physician"' public/prerendered/directorio-medico/raul-hernandez-centeno/index.html || { echo '::error::Falta JSON-LD Physician en página de médico'; exit 1; }
 
       # 4.1. Verificar código PHP
+      # Antes: find ... | grep -v "No syntax errors" || true. El `|| true`
+      # anulaba el fallo y `php -l` escribe los errores por stdout, asi que un
+      # error de sintaxis pasaba el deploy. Ahora cada archivo se comprueba.
       - name: Lint PHP
         run: |
-          find app/ -name "*.php" -exec php -l {} \; 2>&1 | grep -v "No syntax errors" || true
+          set -uo pipefail
+          fallos=0
+          while IFS= read -r -d '' archivo; do
+            salida=$(php -l "$archivo" 2>&1) || {
+              echo "::error::${salida}"
+              fallos=1
+            }
+          done < <(find app/ bootstrap/ config/ routes/ database/ -name "*.php" -print0)
+
+          if [ "$fallos" -ne 0 ]; then
+            echo "::error::Hay errores de sintaxis PHP; despliegue abortado"
+            exit 1
+          fi
+          echo "Lint PHP: sin errores de sintaxis"
+
+      # 4.2. Tests (usan sqlite en memoria, no tocan la base de produccion)
+      - name: Run PHP tests
+        run: php artisan test --compact
 
       # 5. Configurar SSH
       - name: Setup SSH
@@ -81,6 +130,18 @@ jobs:
           APP_KEY: ${{ secrets.APP_KEY }}
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
 
+      # 7.1. Avisar si el correo sigue en 'log'
+      # MAIL_MAILER=log no envia nada: los correos de contacto se pierden en
+      # silencio. Se avisa en vez de abortar, porque el proyecto puede no tener
+      # SMTP configurado todavia.
+      - name: Warn if mail is not configured
+        run: |
+          if [ "${MAIL_MAILER:-log}" = "log" ]; then
+            echo "::warning::MAIL_MAILER=log: los correos NO se envian. Configura el secret MAIL_MAILER (smtp) y MAIL_HOST/MAIL_USERNAME/MAIL_PASSWORD para que el formulario de contacto funcione."
+          fi
+        env:
+          MAIL_MAILER: ${{ secrets.MAIL_MAILER }}
+
       # 8. Crear .env de producción en el runner
       - name: Create production .env
         env:
@@ -88,6 +149,12 @@ jobs:
           DB_DATABASE: ${{ secrets.DB_DATABASE }}
           DB_USERNAME: ${{ secrets.DB_USERNAME }}
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          MAIL_MAILER: ${{ secrets.MAIL_MAILER }}
+          MAIL_HOST: ${{ secrets.MAIL_HOST }}
+          MAIL_PORT: ${{ secrets.MAIL_PORT }}
+          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          MAIL_SCHEME: ${{ secrets.MAIL_SCHEME }}
         run: |
           cat > .env.production <<EOF
           APP_NAME=Hospital-DR
@@ -137,12 +204,12 @@ jobs:
           REDIS_PASSWORD=null
           REDIS_PORT=6379
 
-          MAIL_MAILER=log
-          MAIL_SCHEME=null
-          MAIL_HOST=127.0.0.1
-          MAIL_PORT=2525
-          MAIL_USERNAME=null
-          MAIL_PASSWORD=null
+          MAIL_MAILER=${MAIL_MAILER:-log}
+          MAIL_HOST=${MAIL_HOST:-127.0.0.1}
+          MAIL_PORT=${MAIL_PORT:-2525}
+          MAIL_USERNAME=${MAIL_USERNAME:-null}
+          MAIL_PASSWORD=${MAIL_PASSWORD:-null}
+          MAIL_SCHEME=${MAIL_SCHEME:-null}
           MAIL_FROM_ADDRESS="hello@hospitalhdr.com"
           MAIL_FROM_NAME="${APP_NAME}"
 
@@ -158,6 +225,8 @@ jobs:
           chmod 600 .env.production
 
       # 9. Desplegar Laravel
+      # Con --delete, cada --exclude tambien protege de ser borrado en el
+      # servidor. Faltan los archivos que solo sirven para desarrollo.
       - name: Deploy Laravel
         run: |
           rsync -az --delete \
@@ -172,6 +241,15 @@ jobs:
             --exclude='README.md' \
             --exclude='.editorconfig' \
             --exclude='.gitattributes' \
+            --exclude='.gitignore' \
+            --exclude='.dockerignore' \
+            --exclude='Dockerfile' \
+            --exclude='docker-compose.yml' \
+            --exclude='phpunit.xml' \
+            --exclude='vite.config.js' \
+            --exclude='vite.ssr.config.js' \
+            --exclude='package.json' \
+            --exclude='package-lock.json' \
             -e "ssh -4 \
               -i ~/.ssh/github_actions_hospitalhdr \
               -p ${{ secrets.HOSTINGER_PORT }} \
