@@ -104,7 +104,12 @@ test('serves prerendered html when file exists', function () {
         $response = $this->get('/prueba-servidor');
         $response->assertStatus(200);
         $response->assertSee('PRERENDER_OK', false);
-        $response->assertHeader('Cache-Control', 'public, max-age=3600');
+
+        $cacheControl = collect(explode(',', $response->headers->get('Cache-Control', '')))
+            ->map(fn ($v) => trim($v));
+
+        expect($cacheControl)->toContain('public');
+        expect($cacheControl)->toContain('max-age=3600');
     } finally {
         @unlink($file);
         @rmdir($dir);

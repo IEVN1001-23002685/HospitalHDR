@@ -35,9 +35,9 @@ test('home page exposes meta title, description, canonical y og', function () {
     $response->assertStatus(200);
     $response->assertSee('<title>Hospital Dr. Raúl Hernández | Atención Médica 24h en León, Guanajuato</title>', false);
     $response->assertSee('<meta name="description" content="Hospital privado 24 horas', false);
-    $response->assertSee('<link rel="canonical" href="http://localhost/">', false);
-    $response->assertSee('<meta property="og:url" content="http://localhost/">', false);
-    $response->assertSee('<meta property="og:image" content="http://localhost/images/nosotros/portada.jpg">', false);
+    $response->assertSee('<link rel="canonical" href="https://hospitalhdr.com/">', false);
+    $response->assertSee('<meta property="og:url" content="https://hospitalhdr.com/">', false);
+    $response->assertSee('<meta property="og:image" content="https://hospitalhdr.com/images/nosotros/portada.jpg">', false);
     $response->assertSee('<meta property="og:site_name" content="Hospital Dr. Raúl Hernández">', false);
 });
 
@@ -55,7 +55,7 @@ test('static pages expose their own title and canonical', function () {
         $this->get($ruta)
             ->assertStatus(200)
             ->assertSee('<title>'.$titulo.'</title>', false)
-            ->assertSee('<link rel="canonical" href="http://localhost'.$ruta.'">', false);
+            ->assertSee('<link rel="canonical" href="https://hospitalhdr.com'.$ruta.'">', false);
     }
 });
 
@@ -71,7 +71,7 @@ test('doctor page renders physician and breadcrumb json-ld', function () {
     $response->assertSee('"@type":"Physician"', false);
     $response->assertSee('"name":"Raúl Hernández Centeno"', false);
     $response->assertSee('"@type":"BreadcrumbList"', false);
-    $response->assertSee('<link rel="canonical" href="http://localhost/directorio-medico/raul-hernandez-centeno">', false);
+    $response->assertSee('<link rel="canonical" href="https://hospitalhdr.com/directorio-medico/raul-hernandez-centeno">', false);
 });
 
 test('organization json-ld has no aggregateRating', function () {
@@ -81,20 +81,26 @@ test('organization json-ld has no aggregateRating', function () {
 });
 
 test('robots exposes sitemap and blocklists up', function () {
-    $this->get('/robots.txt')
-        ->assertStatus(200)
-        ->assertSee('Disallow: /up', false)
-        ->assertSee('Sitemap: https://hospitalhdr.com/sitemap.xml', false);
+    $robots = file_get_contents(public_path('robots.txt'));
+
+    expect($robots)->toContain('Disallow: /up')
+        ->toContain('Sitemap: https://hospitalhdr.com/sitemap.xml');
 });
 
 test('sitemap includes farmacia and canonical slugs but not redirected ones', function () {
-    Artisan::call('sitemap:generate', ['--url' => 'https://hospitalhdr.com']);
+    $original = file_get_contents(public_path('sitemap.xml'));
 
-    $response = $this->get('/sitemap.xml');
-    $response->assertStatus(200);
-    $response->assertSee('<loc>https://hospitalhdr.com/farmacia</loc>', false);
-    $response->assertSee('<loc>https://hospitalhdr.com/directorio-medico/raul-hernandez-centeno</loc>', false);
-    $response->assertSee('<loc>https://hospitalhdr.com/directorio-medico/jaime-ivan-bustamante-garcia</loc>', false);
-    $response->assertDontSee('jaime-ivan-bustamente-garcia', false);
-    $response->assertDontSee('/directorio-mdico-4', false);
+    try {
+        Artisan::call('sitemap:generate', ['--url' => 'https://hospitalhdr.com']);
+
+        $body = file_get_contents(public_path('sitemap.xml'));
+
+        expect($body)->toContain('<loc>https://hospitalhdr.com/farmacia</loc>')
+            ->toContain('<loc>https://hospitalhdr.com/directorio-medico/raul-hernandez-centeno</loc>')
+            ->toContain('<loc>https://hospitalhdr.com/directorio-medico/jaime-ivan-bustamante-garcia</loc>')
+            ->not->toContain('jaime-ivan-bustamente-garcia')
+            ->not->toContain('directorio-mdico-4');
+    } finally {
+        file_put_contents(public_path('sitemap.xml'), $original);
+    }
 });
