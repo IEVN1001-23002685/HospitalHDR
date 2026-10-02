@@ -55,11 +55,11 @@
         "https://www.facebook.com/hospital.hdr.leon/"
     ],
     "medicalSpecialty": [
-        "Ginecology",
-        "Otolaryngology",
-        "Ophthalmology",
-        "Maxillofacial",
-        "Genetics"
+        "https://schema.org/Gynecologic",
+        "https://schema.org/Otolaryngologic",
+        "https://schema.org/Ophthalmology",
+        "https://schema.org/PlasticSurgery",
+        "https://schema.org/Genetic"
     ],
     "availableService": [
         {
@@ -75,10 +75,5 @@
         "@type": "Person",
         "name": "José Raúl Hernández Torres"
     },
-    "foundingDate": "1993",
-    "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "3.8",
-        "reviewCount": "121"
-    }
+    "foundingDate": "1993"
 }

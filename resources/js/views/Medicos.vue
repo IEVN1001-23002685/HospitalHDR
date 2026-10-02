@@ -1,14 +1,28 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { doctores } from '../data/doctores.js'
 import { directorioState } from '../data/directorioState.js'
+import { doctorMeta } from '../data/seoMeta.js'
+import { setMetaOverrides, clearMetaOverrides } from '../composables/useSeo.js'
 
 const route = useRoute()
 const router = useRouter()
 
 const doctorActual = computed(() =>
     doctores.find(d => d.slug === route.params.slug)
+)
+
+watch(
+    doctorActual,
+    (doctor) => {
+        if (doctor) {
+            setMetaOverrides(doctorMeta(doctor))
+        } else {
+            clearMetaOverrides()
+        }
+    },
+    { immediate: true }
 )
 
 const listaActiva = computed(() =>

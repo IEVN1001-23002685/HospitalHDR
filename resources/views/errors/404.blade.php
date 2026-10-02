@@ -1,0 +1,1 @@
+<x-main title="Página no encontrada | Hospital Dr. Raúl Hernández" />

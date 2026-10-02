@@ -32,21 +32,32 @@ class GenerateSitemap extends Command
         $hoy = now()->toAtomString();
 
         $rutasEstaticas = [
-            ['loc' => $baseUrl . '/',                  'priority' => '1.0', 'changefreq' => 'weekly'],
-            ['loc' => $baseUrl . '/quienes-somos',     'priority' => '0.7', 'changefreq' => 'monthly'],
-            ['loc' => $baseUrl . '/servicios',         'priority' => '0.8', 'changefreq' => 'monthly'],
-            ['loc' => $baseUrl . '/directorio-medico', 'priority' => '0.9', 'changefreq' => 'weekly'],
-            ['loc' => $baseUrl . '/politica-privacidad', 'priority' => '0.3', 'changefreq' => 'yearly'],
-            ['loc' => $baseUrl . '/terminos-condiciones', 'priority' => '0.3', 'changefreq' => 'yearly'],
+            ['loc' => $baseUrl . '/',                  'priority' => '1.0', 'changefreq' => 'weekly',  'lastmod' => $hoy],
+            ['loc' => $baseUrl . '/quienes-somos',     'priority' => '0.7', 'changefreq' => 'monthly', 'lastmod' => $hoy],
+            ['loc' => $baseUrl . '/servicios',         'priority' => '0.8', 'changefreq' => 'monthly', 'lastmod' => $hoy],
+            ['loc' => $baseUrl . '/directorio-medico', 'priority' => '0.9', 'changefreq' => 'weekly',  'lastmod' => $hoy],
+            ['loc' => $baseUrl . '/farmacia',          'priority' => '0.7', 'changefreq' => 'monthly', 'lastmod' => $hoy],
+            ['loc' => $baseUrl . '/politica-privacidad', 'priority' => '0.3', 'changefreq' => 'yearly',  'lastmod' => $hoy],
+            ['loc' => $baseUrl . '/terminos-condiciones', 'priority' => '0.3', 'changefreq' => 'yearly', 'lastmod' => $hoy],
         ];
 
-        $slugsDoctores = Doctor::whereNotNull('slug')->pluck('slug')->toArray();
+        // Slugs antiguos que resuelven en una redirección 301 (no deben indexarse).
+        // Las claves de config() son rutas completas (/directorio-medico/...).
+        // Los destinos canónicos sí se indexan con normalidad.
+        $redirectPaths = array_keys(config('redirects.slug_redirects', []));
 
-        $rutasDoctores = array_map(fn(string $slug) => [
-            'loc'        => $baseUrl . '/directorio-medico/' . $slug,
-            'priority'   => '0.6',
-            'changefreq' => 'monthly',
-        ], $slugsDoctores);
+        $doctores = Doctor::whereNotNull('slug')->get(['slug', 'updated_at']);
+
+        $rutasDoctores = $doctores
+            ->filter(fn (Doctor $doctor) => ! in_array('/directorio-medico/' . $doctor->slug, $redirectPaths, true))
+            ->map(fn (Doctor $doctor) => [
+                'loc'        => $baseUrl . '/directorio-medico/' . $doctor->slug,
+                'priority'   => '0.6',
+                'changefreq' => 'monthly',
+                'lastmod'    => optional($doctor->updated_at)->toAtomString() ?? $hoy,
+            ])
+            ->values()
+            ->all();
 
         $todasLasRutas = array_merge($rutasEstaticas, $rutasDoctores);
 
@@ -56,7 +67,7 @@ class GenerateSitemap extends Command
         foreach ($todasLasRutas as $ruta) {
             $xml .= '  <url>' . PHP_EOL;
             $xml .= '    <loc>' . htmlspecialchars($ruta['loc']) . '</loc>' . PHP_EOL;
-            $xml .= '    <lastmod>' . $hoy . '</lastmod>' . PHP_EOL;
+            $xml .= '    <lastmod>' . $ruta['lastmod'] . '</lastmod>' . PHP_EOL;
             $xml .= '    <changefreq>' . $ruta['changefreq'] . '</changefreq>' . PHP_EOL;
             $xml .= '    <priority>' . $ruta['priority'] . '</priority>' . PHP_EOL;
             $xml .= '  </url>' . PHP_EOL;

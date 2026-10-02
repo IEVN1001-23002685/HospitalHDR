@@ -24,6 +24,8 @@
 
 /public/build/
 /public/hot
+/public/prerendered/
+/bootstrap/ssr/
 
 /.idea/
 /.vscode/

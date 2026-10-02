@@ -24,6 +24,12 @@ const globalConsentState = reactive({
 function initializeConsent() {
   if (globalConsentState.isInitialized) return;
 
+  // SSR/SSG: no hay documento ni cookies; el banner se evalúa al hidratar en el cliente.
+  if (typeof document === 'undefined') {
+    globalConsentState.isInitialized = true;
+    return;
+  }
+
   const savedConsent = consentService.getConsentState();
 
   if (savedConsent) {
@@ -110,6 +116,13 @@ export function useCookies() {
   };
 
   /**
+   * Oculta el banner de consentimiento
+   */
+  const hideConsentBanner = () => {
+    globalConsentState.showBanner = false;
+  };
+
+  /**
    * Reinicia todas las preferencias
    */
   const resetConsent = async () => {
@@ -144,6 +157,7 @@ export function useCookies() {
     toggleCookieType,
     isConsentGiven,
     showConsentBanner,
+    hideConsentBanner,
     resetConsent,
     getConsentSummary,
     exportConsentData,

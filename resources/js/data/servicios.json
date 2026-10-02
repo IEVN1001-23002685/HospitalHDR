@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "nombre": "Paquete Salud",
+    "precio": 355,
+    "imagen": "/images/servicios/salud.webp",
+    "estudios": [
+      "Biometría Hemática",
+      "Química Sanguínea 6",
+      "Examen General de Orina"
+    ],
+    "descripcion": "Estudios básicos de sangre y orina para evaluación general preventiva y detección temprana de alteraciones."
+  },
+  {
+    "id": 2,
+    "nombre": "Paquete Salud Integral",
+    "precio": 538,
+    "imagen": "/images/servicios/salud_integral.webp",
+    "estudios": [
+      "Biometría Hemática",
+      "Química Sanguínea 6",
+      "Examen General de Orina",
+      "Coprológico"
+    ],
+    "descripcion": "Incluye análisis sanguíneos, orina y coprológico para valoración digestiva y estado general del paciente."
+  },
+  {
+    "id": 3,
+    "nombre": "Paquete Salud Integral Plus",
+    "precio": 733,
+    "imagen": "/images/servicios/salud_integral_plus.webp",
+    "estudios": [
+      "Biometría",
+      "Química Sanguínea 4",
+      "Perfil de Lípidos",
+      "Electrolitos Séricos 6",
+      "Examen General de Orina"
+    ],
+    "descripcion": "Perfil más completo con lípidos y electrolitos para evaluar metabolismo, función renal y cardiovascular."
+  },
+  {
+    "id": 4,
+    "nombre": "Paquete Prequirúrgico",
+    "precio": 387,
+    "imagen": "/images/servicios/prequirurgico.webp",
+    "estudios": [
+      "Biometría Hemática",
+      "Química Sanguínea 3",
+      "Grupo y RH",
+      "TP",
+      "TPT",
+      "Examen General de Orina"
+    ],
+    "descripcion": "Estudios esenciales de coagulación, sangre y orina para valoración previa segura a procedimientos quirúrgicos."
+  },
+  {
+    "id": 5,
+    "nombre": "Prenatal",
+    "precio": 593,
+    "imagen": "/images/servicios/prenatal.webp",
+    "estudios": [
+      "Biometría Hemática",
+      "Química Sanguínea 3",
+      "Grupo y RH",
+      "VDRL",
+      "Examen General de Orina"
+    ],
+    "descripcion": "Análisis básicos y VDRL para control materno, detección de infecciones y seguimiento del embarazo."
+  },
+  {
+    "id": 6,
+    "nombre": "Perfil Vías Urinarias",
+    "precio": 511,
+    "imagen": "/images/servicios/perfil_vias_urinarias.webp",
+    "estudios": [
+      "Examen General de Orina",
+      "Urocultivo"
+    ],
+    "descripcion": "Evaluación específica con examen general y urocultivo para detectar infecciones urinarias."
+  },
+  {
+    "id": 7,
+    "nombre": "Check Up General",
+    "precio": 799,
+    "imagen": "/images/servicios/check_up_general.webp",
+    "estudios": [
+      "Biometría Hemática",
+      "Química Sanguínea 30",
+      "Examen General de Orina",
+      "Coproparasitoscópico 1"
+    ],
+    "descripcion": "Perfil amplio con química sanguínea extensa y estudios básicos para revisión médica integral."
+  },
+  {
+    "id": 8,
+    "nombre": "Control Diabetes",
+    "precio": 581,
+    "imagen": "/images/servicios/control_diabetes.webp",
+    "estudios": [
+      "Biometría Hemática",
+      "Química Sanguínea 3",
+      "Examen General de Orina",
+      "Hemoglobina Glicosilada"
+    ],
+    "descripcion": "Estudios enfocados en glucosa y hemoglobina glicosilada para monitoreo y control metabólico."
+  }
+]
