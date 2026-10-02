@@ -4,8 +4,8 @@ import router from './router/index.js'
 import { cookiePlugin } from './composables/useCookies.js'
 
 const isPrerendered =
-    typeof window !== 'undefined' &&
-    window.__PRERENDERED__ === true
+    typeof document !== 'undefined' &&
+    document.documentElement.dataset.prerendered !== undefined
 
 const app = isPrerendered ? createSSRApp(App) : createApp(App)
 
