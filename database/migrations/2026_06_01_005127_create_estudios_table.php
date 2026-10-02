@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('estudios', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre', 150)->unique('nombre');
+            $table->string('nombre', 150)->unique('estudios_nombre_unique');
         });
     }
 

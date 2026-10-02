@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('especialidades', function (Blueprint $table) {
             $table->integer('id', true);
-            $table->string('nombre', 150)->unique('nombre');
+            $table->string('nombre', 150)->unique('especialidades_nombre_unique');
             $table->integer('categoria_id')->nullable()->index('categoria_id');
         });
     }
