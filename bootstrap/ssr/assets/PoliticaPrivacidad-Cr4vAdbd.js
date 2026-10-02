@@ -1,0 +1,38 @@
+import { resolveComponent, mergeProps, withCtx, createTextVNode, useSSRContext } from "vue";
+import { ssrRenderAttrs, ssrRenderComponent } from "vue/server-renderer";
+import { _ as _export_sfc } from "../prerender.mjs";
+import "node:fs";
+import "node:path";
+import "vue-router";
+import "@vue/server-renderer";
+const _sfc_main = {};
+function _sfc_ssrRender(_ctx, _push, _parent, _attrs) {
+  const _component_RouterLink = resolveComponent("RouterLink");
+  _push(`<section${ssrRenderAttrs(mergeProps({ class: "max-w-4xl mx-auto px-5 py-12 md:py-20" }, _attrs))}><header class="mb-10"><span class="text-xs font-medium tracking-wide text-plata-600 md:text-sm"> Aviso Legal </span><h1 class="pt-4 text-3xl font-medium text-azul-700 md:text-5xl"> Política de Privacidad </h1><p class="mt-4 text-sm text-gray-500">Última actualización: Septiembre 2026</p></header><article class="space-y-8 text-gray-700 leading-relaxed"><div><h2 class="text-2xl font-semibold text-azul-700 mb-3">1. Identificación del responsable</h2><p><strong>Hospital Dr. Raúl Hernández S.A. de C.V.</strong>, con domicilio en 5 de Febrero 724, Col. Zona Centro, León, Guanajuato, C.P. 37000, es responsable del tratamiento de los datos personales que nos proporciones. </p></div><div><h2 class="text-2xl font-semibold text-azul-700 mb-3">2. Datos personales que recabamos</h2><p>Podemos recabar los siguientes datos personales:</p><ul class="list-disc pl-6 mt-2 space-y-1"><li>Nombre completo</li><li>Número telefónico</li><li>Correo electrónico</li><li>Datos de salud (cuando aplique para atención médica)</li><li>Información de navegación (cookies y tecnologías similares)</li></ul></div><div><h2 class="text-2xl font-semibold text-azul-700 mb-3">3. Finalidad del tratamiento</h2><p>Tus datos personales serán utilizados para:</p><ul class="list-disc pl-6 mt-2 space-y-1"><li>Proveer servicios de salud y atención médica</li><li>Contactarte para citas médicas y seguimiento</li><li>Mejorar la experiencia de navegación en nuestro sitio web</li><li>Cumplir obligaciones legales y regulatorias</li></ul></div><div><h2 class="text-2xl font-semibold text-azul-700 mb-3">4. Cookies</h2><p> Utilizamos cookies para mejorar tu experiencia en nuestro sitio web. Puedes gestionar tus preferencias de cookies a través del banner de cookies que se muestra al visitar nuestro sitio. Las cookies esenciales son necesarias para el funcionamiento del sitio y no pueden ser desactivadas. </p></div><div><h2 class="text-2xl font-semibold text-azul-700 mb-3">5. Derechos ARCO</h2><p> Tienes derecho a acceder, rectificar, cancelar u oponerte al tratamiento de tus datos personales. Para ejercer estos derechos, puedes contactarnos a través de nuestros canales de comunicación oficiales. </p></div><div><h2 class="text-2xl font-semibold text-azul-700 mb-3">6. Seguridad de los datos</h2><p> Implementamos medidas de seguridad administrativas, técnicas y físicas para proteger tus datos personales contra daño, pérdida, alteración, destrucción o uso no autorizado. </p></div><div><h2 class="text-2xl font-semibold text-azul-700 mb-3">7. Contacto</h2><p> Para cualquier duda sobre esta política de privacidad, puedes contactarnos: </p><ul class="list-disc pl-6 mt-2 space-y-1"><li>Teléfono: <a href="tel:+524777141973" class="text-azul-600 hover:underline">477 714 19 73</a></li><li>Correo: <a href="mailto:contabilidad@hospitalhdr.com" class="text-azul-600 hover:underline">contabilidad@hospitalhdr.com</a></li><li>Dirección: 5 de Febrero 724, Col. Zona Centro, León, Gto. C.P. 37000</li></ul></div></article><div class="mt-12">`);
+  _push(ssrRenderComponent(_component_RouterLink, {
+    to: "/",
+    class: "text-azul-600 hover:underline font-medium"
+  }, {
+    default: withCtx((_, _push2, _parent2, _scopeId) => {
+      if (_push2) {
+        _push2(` ← Volver al inicio `);
+      } else {
+        return [
+          createTextVNode(" ← Volver al inicio ")
+        ];
+      }
+    }),
+    _: 1
+  }, _parent));
+  _push(`</div></section>`);
+}
+const _sfc_setup = _sfc_main.setup;
+_sfc_main.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("resources/js/views/PoliticaPrivacidad.vue");
+  return _sfc_setup ? _sfc_setup(props, ctx) : void 0;
+};
+const PoliticaPrivacidad = /* @__PURE__ */ _export_sfc(_sfc_main, [["ssrRender", _sfc_ssrRender]]);
+export {
+  PoliticaPrivacidad as default
+};

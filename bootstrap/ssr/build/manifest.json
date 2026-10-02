@@ -1,0 +1,130 @@
+{
+  "_directorioState-BHbpcBJX.js": {
+    "file": "assets/directorioState-BHbpcBJX.js",
+    "name": "directorioState",
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-BHwC00gS.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/fonts/Aeonik/AeonikTRIAL-Bold.woff2": {
+    "file": "assets/AeonikTRIAL-Bold-BO-KMKzQ.woff2",
+    "src": "resources/fonts/Aeonik/AeonikTRIAL-Bold.woff2"
+  },
+  "resources/fonts/Aeonik/AeonikTRIAL-Medium.woff2": {
+    "file": "assets/AeonikTRIAL-Medium-cF1sJWY7.woff2",
+    "src": "resources/fonts/Aeonik/AeonikTRIAL-Medium.woff2"
+  },
+  "resources/fonts/Aeonik/AeonikTRIAL-SemiBold.woff2": {
+    "file": "assets/AeonikTRIAL-SemiBold-DeYGBMMd.woff2",
+    "src": "resources/fonts/Aeonik/AeonikTRIAL-SemiBold.woff2"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-CEdRs7Q3.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/views/Home.vue",
+      "resources/js/views/Nosotros.vue",
+      "resources/js/views/ServiciosLaboratorio.vue",
+      "resources/js/views/DirectorioMedico.vue",
+      "resources/js/views/Medicos.vue",
+      "resources/js/views/Farmacia.vue",
+      "resources/js/views/PoliticaPrivacidad.vue",
+      "resources/js/views/TerminosCondiciones.vue",
+      "resources/js/views/NotFound.vue"
+    ]
+  },
+  "resources/js/views/DirectorioMedico.vue": {
+    "file": "assets/DirectorioMedico-BXoO72xE.js",
+    "name": "DirectorioMedico",
+    "src": "resources/js/views/DirectorioMedico.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_directorioState-BHbpcBJX.js"
+    ]
+  },
+  "resources/js/views/Farmacia.vue": {
+    "file": "assets/Farmacia-7lJGwn3i.js",
+    "name": "Farmacia",
+    "src": "resources/js/views/Farmacia.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/js/views/Home.vue": {
+    "file": "assets/Home-DzE23BZN.js",
+    "name": "Home",
+    "src": "resources/js/views/Home.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/js/views/Medicos.vue": {
+    "file": "assets/Medicos-Cetc_6X3.js",
+    "name": "Medicos",
+    "src": "resources/js/views/Medicos.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_directorioState-BHbpcBJX.js"
+    ]
+  },
+  "resources/js/views/Nosotros.vue": {
+    "file": "assets/Nosotros-DVTHuTfH.js",
+    "name": "Nosotros",
+    "src": "resources/js/views/Nosotros.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/js/views/NotFound.vue": {
+    "file": "assets/NotFound-DUnPSGds.js",
+    "name": "NotFound",
+    "src": "resources/js/views/NotFound.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/js/views/PoliticaPrivacidad.vue": {
+    "file": "assets/PoliticaPrivacidad-BlCTCPMm.js",
+    "name": "PoliticaPrivacidad",
+    "src": "resources/js/views/PoliticaPrivacidad.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/js/views/ServiciosLaboratorio.vue": {
+    "file": "assets/ServiciosLaboratorio-mEsnV8hP.js",
+    "name": "ServiciosLaboratorio",
+    "src": "resources/js/views/ServiciosLaboratorio.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/js/views/TerminosCondiciones.vue": {
+    "file": "assets/TerminosCondiciones-CAl397wJ.js",
+    "name": "TerminosCondiciones",
+    "src": "resources/js/views/TerminosCondiciones.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  }
+}
