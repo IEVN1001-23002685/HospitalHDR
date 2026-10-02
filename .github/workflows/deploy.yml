@@ -313,6 +313,7 @@ jobs:
             "cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR && \
              php artisan optimize:clear && \
              php artisan migrate --force && \
+             php artisan content:sync && \
              php artisan sitemap:generate --url=https://hospitalhdr.com && \
              php artisan config:cache && \
              php artisan route:cache && \
