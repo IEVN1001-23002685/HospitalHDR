@@ -117,7 +117,7 @@ function buildHtml({ path, title, description, image, jsonldScripts, appHtml }) 
     const { links, script } = assetTags()
 
     return `<!DOCTYPE html>
-<html lang="es" class="scrollbar-thumb-azul-600 scrollbar-track-white">
+<html lang="es" class="scrollbar-thumb-azul-600 scrollbar-track-white" data-prerendered>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -145,7 +145,6 @@ function buildHtml({ path, title, description, image, jsonldScripts, appHtml }) 
 ${jsonLd}
 ${links}
 ${script}
-    <script>window.__PRERENDERED__ = true;<\/script>
     <title>${title}</title>
 </head>
 <body class="font-aeonik" id="app">
