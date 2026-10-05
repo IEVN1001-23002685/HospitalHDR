@@ -348,7 +348,12 @@ El deployment se ejecuta via **GitHub Actions** al hacer push a la rama `product
 7. Preparar directorios de storage
 8. Limpiar y reconstruir caches de Laravel
 9. Ejecutar migraciones
-10. Health check HTTP en `https://hospitalhdr.com`
+
+No hay un health check HTTP contra `https://hospitalhdr.com` al final: Hostinger
+responde `429` de forma persistente a las IP de los runners de GitHub Actions, asi
+que esa consulta desde CI nunca es una señal fiable. La verificacion del despliegue
+se hace en el servidor, donde cada comando va encadenado con `&&` dentro del mismo
+SSH y `php artisan optimize` bootea la app completa contra el codigo recien subido.
 
 ---
 
