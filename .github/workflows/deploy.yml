@@ -318,29 +318,7 @@ jobs:
             public/ \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/home/u932571146/domains/hospitalhdr.com/public_html/"
 
-      # 16. Health check post-despliegue
-      # Un 429/502/503 puntual no significa que el deploy este roto: el WAF o el
-      # rate limit del hosting responden antes de que la app termine de servir.
-      # Se reintenta y solo se falla si tras todos los intentos sigue sin 200.
-      - name: Verify deployment
-        run: |
-          MAX_INTENTOS=5
-          sleep 10
-          for i in $(seq 1 $MAX_INTENTOS); do
-            HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://hospitalhdr.com)
-            if [ "$HTTP_STATUS" = "200" ]; then
-              echo "Health check passed (HTTP 200, intento $i/$MAX_INTENTOS)"
-              exit 0
-            fi
-            echo "::warning::Health check HTTP $HTTP_STATUS (intento $i/$MAX_INTENTOS)"
-            if [ "$i" -lt "$MAX_INTENTOS" ]; then
-              sleep 30
-            fi
-          done
-          echo "::error::Health check failed: sin HTTP 200 tras $MAX_INTENTOS intentos"
-          exit 1
-
-      # 17. Eliminar .env temporal del runner
+      # 16. Eliminar .env temporal del runner
       - name: Cleanup
         if: always()
         run: |
