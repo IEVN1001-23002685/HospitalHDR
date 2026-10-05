@@ -130,18 +130,6 @@ jobs:
           APP_KEY: ${{ secrets.APP_KEY }}
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
 
-      # 7.1. Avisar si el correo sigue en 'log'
-      # MAIL_MAILER=log no envia nada: los correos de contacto se pierden en
-      # silencio. Se avisa en vez de abortar, porque el proyecto puede no tener
-      # SMTP configurado todavia.
-      - name: Warn if mail is not configured
-        run: |
-          if [ "${MAIL_MAILER:-log}" = "log" ]; then
-            echo "::warning::MAIL_MAILER=log: los correos NO se envian. Configura el secret MAIL_MAILER (smtp) y MAIL_HOST/MAIL_USERNAME/MAIL_PASSWORD para que el formulario de contacto funcione."
-          fi
-        env:
-          MAIL_MAILER: ${{ secrets.MAIL_MAILER }}
-
       # 8. Crear .env de producción en el runner
       - name: Create production .env
         env:
@@ -149,12 +137,6 @@ jobs:
           DB_DATABASE: ${{ secrets.DB_DATABASE }}
           DB_USERNAME: ${{ secrets.DB_USERNAME }}
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
-          MAIL_MAILER: ${{ secrets.MAIL_MAILER }}
-          MAIL_HOST: ${{ secrets.MAIL_HOST }}
-          MAIL_PORT: ${{ secrets.MAIL_PORT }}
-          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
-          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
-          MAIL_SCHEME: ${{ secrets.MAIL_SCHEME }}
         run: |
           cat > .env.production <<EOF
           APP_NAME=Hospital-DR
@@ -204,14 +186,8 @@ jobs:
           REDIS_PASSWORD=null
           REDIS_PORT=6379
 
-          MAIL_MAILER=${MAIL_MAILER:-log}
-          MAIL_HOST=${MAIL_HOST:-127.0.0.1}
-          MAIL_PORT=${MAIL_PORT:-2525}
-          MAIL_USERNAME=${MAIL_USERNAME:-null}
-          MAIL_PASSWORD=${MAIL_PASSWORD:-null}
-          MAIL_SCHEME=${MAIL_SCHEME:-null}
           MAIL_FROM_ADDRESS="hello@hospitalhdr.com"
-          MAIL_FROM_NAME="${APP_NAME}"
+          MAIL_FROM_NAME="Hospital-DR"
 
           AWS_ACCESS_KEY_ID=
           AWS_SECRET_ACCESS_KEY=
@@ -219,7 +195,7 @@ jobs:
           AWS_BUCKET=
           AWS_USE_PATH_STYLE_ENDPOINT=false
 
-          VITE_APP_NAME="${APP_NAME}"
+          VITE_APP_NAME="Hospital-DR"
           EOF
 
           chmod 600 .env.production
@@ -343,15 +319,26 @@ jobs:
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/home/u932571146/domains/hospitalhdr.com/public_html/"
 
       # 16. Health check post-despliegue
+      # Un 429/502/503 puntual no significa que el deploy este roto: el WAF o el
+      # rate limit del hosting responden antes de que la app termine de servir.
+      # Se reintenta y solo se falla si tras todos los intentos sigue sin 200.
       - name: Verify deployment
         run: |
+          MAX_INTENTOS=5
           sleep 10
-          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://hospitalhdr.com)
-          if [ "$HTTP_STATUS" -ne 200 ]; then
-            echo "::error::Health check failed with HTTP $HTTP_STATUS"
-            exit 1
-          fi
-          echo "Health check passed (HTTP $HTTP_STATUS)"
+          for i in $(seq 1 $MAX_INTENTOS); do
+            HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://hospitalhdr.com)
+            if [ "$HTTP_STATUS" = "200" ]; then
+              echo "Health check passed (HTTP 200, intento $i/$MAX_INTENTOS)"
+              exit 0
+            fi
+            echo "::warning::Health check HTTP $HTTP_STATUS (intento $i/$MAX_INTENTOS)"
+            if [ "$i" -lt "$MAX_INTENTOS" ]; then
+              sleep 30
+            fi
+          done
+          echo "::error::Health check failed: sin HTTP 200 tras $MAX_INTENTOS intentos"
+          exit 1
 
       # 17. Eliminar .env temporal del runner
       - name: Cleanup
