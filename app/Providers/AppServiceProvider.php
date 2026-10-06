@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Support\JsonLd\PageSchema;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +21,18 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // El grafo JSON-LD de las páginas estáticas: si el controlador no pasó
+        // nodos propios (páginas de médico), se calcula desde la ruta actual.
+        View::composer('components.main', function ($view): void {
+            if (! empty($view->getData()['jsonld'])) {
+                return;
+            }
+
+            $nodes = PageSchema::forRequest();
+
+            if ($nodes !== []) {
+                $view->with('jsonld', $nodes);
+            }
+        });
     }
 }
