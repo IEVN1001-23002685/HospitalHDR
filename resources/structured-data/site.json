@@ -1,0 +1,11 @@
+{
+    "@type": "WebSite",
+    "@id": "https://hospitalhdr.com/#website",
+    "name": "Hospital Dr. Raúl Hernández",
+    "url": "https://hospitalhdr.com/",
+    "inLanguage": "es-MX",
+    "description": "Hospital privado 24 horas en León, Guanajuato. Especialidades médicas, emergencia, hospitalización y paquetes de maternidad. Atención profesional y tecnología médica.",
+    "publisher": {
+        "@id": "https://hospitalhdr.com/#hospital"
+    }
+}

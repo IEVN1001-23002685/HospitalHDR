@@ -1,0 +1,51 @@
+{
+    "Alergia e Inmunología Clínica": null,
+    "Anatomopatología": "Pathology",
+    "Cardiología": "Cardiovascular",
+    "Cardiología Clínica e Intervencionista": "Cardiovascular",
+    "Cardiólogo y Médico Internista": "Cardiovascular",
+    "Cirugía Cardiotorácica y Vascular Periférica": "Cardiovascular",
+    "Cirugía Cardiovascular y Torácica / Angiología": "Cardiovascular",
+    "Cirugía Gastroenterológica": "Gastroenterologic",
+    "Cirugía Maxilofacial": "Surgical",
+    "Cirugía Pediátrica": "Pediatric",
+    "Cirujano Oncológico": "Oncologic",
+    "Endoscopia Gastrointestinal": "Gastroenterologic",
+    "Fisioterapia": "Physiotherapy",
+    "Gastroenterología y Cirugía de Mínima Invasión": "Gastroenterologic",
+    "Genética Médica": "Genetic",
+    "Ginecología": "Gynecologic",
+    "Ginecología y Obstetricia": [
+        "Gynecologic",
+        "Obstetric"
+    ],
+    "Medicina General": "PrimaryCare",
+    "Medicina Interna y Geriatría": [
+        "PrimaryCare",
+        "Geriatric"
+    ],
+    "Nefrología": "Renal",
+    "Neurocirugía y Cirugía de Columna": "Neurologic",
+    "Neurología Pediátrica": [
+        "Neurologic",
+        "Pediatric"
+    ],
+    "Nutrición Clínica": "DietNutrition",
+    "Nutrición Gerontológica": "DietNutrition",
+    "Oftalmología": "Ophthalmology",
+    "Oncología Clínica": "Oncologic",
+    "Otorrinolaringología": "Otolaryngologic",
+    "Otorrinolaringología / Cirugía de Cabeza y Cuello": "Otolaryngologic",
+    "Pediatría": "Pediatric",
+    "Periodoncia": "Dentistry",
+    "Psiquiatría y Adicciones": "Psychiatric",
+    "Radiología": "Radiography",
+    "Radiología y Radiología Oncológica": [
+        "Radiography",
+        "Oncologic"
+    ],
+    "Traumatología / Cirugía de Cadera": "Musculoskeletal",
+    "Traumatología y Ortopedia": "Musculoskeletal",
+    "Urología": "Urologic",
+    "Urología de Mínima Invasión": "Urologic"
+}

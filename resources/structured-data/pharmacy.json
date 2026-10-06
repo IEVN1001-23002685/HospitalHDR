@@ -1,0 +1,10 @@
+{
+    "@type": "Pharmacy",
+    "@id": "https://hospitalhdr.com/farmacia#farmacia",
+    "name": "Farmacia Lucía",
+    "url": "https://hospitalhdr.com/farmacia",
+    "telephone": "+52-477-714-1973",
+    "address": {
+        "@id": "https://hospitalhdr.com/#address"
+    }
+}
