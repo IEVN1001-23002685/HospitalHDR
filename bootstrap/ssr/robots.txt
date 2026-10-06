@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-
-Disallow: /up
-
-Sitemap: https://hospitalhdr.com/sitemap.xml
