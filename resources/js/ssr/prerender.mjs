@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path'
 import { renderPage } from './app.js'
 import { doctores } from '../data/doctores.js'
 import { META, SITE, doctorMeta } from '../data/seoMeta.js'
+import { compose, doctorNodes, pageNodes } from './jsonld.mjs'
 
 const root = process.cwd()
 
@@ -19,67 +20,8 @@ const STATIC_ROUTES = [
     { path: '/terminos-condiciones', name: 'terminos' },
 ]
 
-function readOrgJsonLd() {
-    const orgPath = join(root, 'resources', 'structured-data', 'hospital', 'organization.json')
-    if (!existsSync(orgPath)) {
-        return ''
-    }
-    return readFileSync(orgPath, 'utf8').trim()
-}
-
 function abs(u) {
     return new URL(u, baseUrl).href
-}
-
-function physicianJsonLd(doctor) {
-    const data = {
-        '@context': 'https://schema.org',
-        '@type': 'Physician',
-        name: `${doctor.nombre} ${doctor.apellido}`.trim(),
-        url: abs(`/directorio-medico/${doctor.slug}`),
-        image: abs(doctor.imagenPerfil || SITE.defaultImage),
-        telephone: '+52-477-714-1973',
-        address: {
-            '@type': 'PostalAddress',
-            streetAddress: '5 de Febrero 724',
-            addressLocality: 'León',
-            addressRegion: 'Guanajuato',
-            postalCode: '37000',
-            addressCountry: 'MX',
-        },
-        worksFor: {
-            '@type': 'Hospital',
-            name: SITE.name,
-            url: abs('/'),
-        },
-    }
-
-    if (doctor.especialidad) {
-        data.medicalSpecialty = doctor.especialidad
-        data.jobTitle = doctor.especialidad
-    }
-
-    if (doctor.cedula) {
-        data.identifier = {
-            '@type': 'PropertyValue',
-            name: 'Cédula profesional',
-            value: doctor.cedula,
-        }
-    }
-
-    return data
-}
-
-function breadcrumbJsonLd(doctor) {
-    return {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Inicio', item: abs('/') },
-            { '@type': 'ListItem', position: 2, name: 'Directorio Médico', item: abs('/directorio-medico') },
-            { '@type': 'ListItem', position: 3, name: `${doctor.nombre} ${doctor.apellido}`.trim(), item: abs(`/directorio-medico/${doctor.slug}`) },
-        ],
-    }
 }
 
 function assetTags() {
@@ -107,13 +49,12 @@ function assetTags() {
     return { links, script }
 }
 
-function buildHtml({ path, title, description, image, jsonldScripts, appHtml }) {
+function buildHtml({ path, title, description, image, schemaGraph, appHtml }) {
     const canonical = abs(path)
     const metaImage = abs(image)
-    const jsonLd = [readOrgJsonLd(), ...jsonldScripts]
-        .filter(Boolean)
-        .map((s) => `        <script type="application/ld+json">${s}</script>`)
-        .join('\n')
+    const jsonLd = schemaGraph
+        ? `        <script type="application/ld+json">${schemaGraph}</script>`
+        : ''
     const { links, script } = assetTags()
 
     return `<!DOCTYPE html>
@@ -155,25 +96,30 @@ ${appHtml}
 }
 
 async function generate() {
-    const routes = STATIC_ROUTES.map((route) => ({
-        path: route.path,
-        title: META[route.name]?.title ?? SITE.name,
-        description: META[route.name]?.description ?? SITE.defaultDescription,
-        image: SITE.defaultImage,
-        jsonldScripts: [],
-    }))
+    const routes = STATIC_ROUTES.map((route) => {
+        const title = META[route.name]?.title ?? SITE.name
+        const description = META[route.name]?.description ?? SITE.defaultDescription
+
+        return {
+            path: route.path,
+            title,
+            description,
+            image: SITE.defaultImage,
+            schemaGraph: compose(pageNodes(route.path, { title, description, doctores })),
+        }
+    })
 
     doctores.forEach((doctor) => {
         const meta = doctorMeta(doctor)
+
         routes.push({
             path: `/directorio-medico/${doctor.slug}`,
             title: meta.title,
             description: meta.description,
             image: meta.image,
-            jsonldScripts: [
-                JSON.stringify(physicianJsonLd(doctor)),
-                JSON.stringify(breadcrumbJsonLd(doctor)),
-            ],
+            schemaGraph: compose(
+                doctorNodes(doctor, { title: meta.title, description: meta.description })
+            ),
         })
     })
 

@@ -7,7 +7,8 @@
         "dev": "vite",
         "preview": "vite preview",
         "ssr:build": "vite build --config vite.ssr.config.js",
-        "prerender": "node bootstrap/ssr/prerender.mjs"
+        "prerender": "node bootstrap/ssr/prerender.mjs",
+        "validate:jsonld": "node scripts/validate-jsonld.mjs"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.3.0",

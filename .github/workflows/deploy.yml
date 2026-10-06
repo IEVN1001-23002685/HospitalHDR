@@ -65,6 +65,10 @@ jobs:
           test -f public/prerendered/index.html || { echo '::error::El prerender no generó public/prerendered/index.html'; exit 1; }
           grep -Fq '"@type":"Physician"' public/prerendered/directorio-medico/raul-hernandez-centeno/index.html || { echo '::error::Falta JSON-LD Physician en página de médico'; exit 1; }
 
+      # 4.0.1. Validar el grafo JSON-LD de todas las páginas prerenderizadas
+      - name: Validate JSON-LD
+        run: npm run validate:jsonld
+
       # 4.1. Verificar código PHP
       # Antes: find ... | grep -v "No syntax errors" || true. El `|| true`
       # anulaba el fallo y `php -l` escribe los errores por stdout, asi que un
@@ -214,6 +218,7 @@ jobs:
             --exclude='vendor/' \
             --exclude='storage/' \
             --exclude='tests/' \
+            --exclude='scripts/' \
             --exclude='README.md' \
             --exclude='.editorconfig' \
             --exclude='.gitattributes' \
