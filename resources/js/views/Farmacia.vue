@@ -1,7 +1,5 @@
 <script setup>
-import { ref } from 'vue'
-
-const currentSlide = ref(0)
+import ImageCarousel from '../components/ImageCarousel.vue'
 
 const slides = [
     {
@@ -26,41 +24,6 @@ const slides = [
     }
 ]
 
-const slideElements = ref([])
-
-const setSlideElement = (element, index) => {
-    if (element) {
-        slideElements.value[index] = element
-    }
-}
-
-const goToSlide = (index) => {
-    currentSlide.value = index
-
-    const element = slideElements.value[index]
-
-    if (!element) return
-
-    element.scrollIntoView({
-        behavior: 'smooth',
-        block: 'nearest',
-        inline: 'start'
-    })
-}
-
-const nextSlide = () => {
-    const nextIndex =
-        (currentSlide.value + 1) % slides.length
-
-    goToSlide(nextIndex)
-}
-
-const prevSlide = () => {
-    const previousIndex =
-        (currentSlide.value - 1 + slides.length) % slides.length
-
-    goToSlide(previousIndex)
-}
 </script>
 <template>
     <section class="grid grid-cols-1 py-3 md:grid-cols-2 md:py-6 place-content-center place-items-center">
@@ -101,56 +64,15 @@ const prevSlide = () => {
                 fetchpriority="high" decoding="async" loading="eager">
         </figure>
     </section>
-    <section class="flex flex-col items-center justify-center w-full gap-4 py-6 md:flex-row md:gap-12 md:h-screen">
-        <div class="flex flex-col items-start justify-center w-full md:w-1/5 md:h-5/6 md:gap-8">
-            <header class="w-full">
-                <span class="py-2 text-sm font-medium tracking-wide text-plata-700">
-                    Medicamentos y promociones de la Farmacia Lucía
-                </span>
-                <h2 class="py-2 text-4xl font-semibold text-azul-700 md:text-5xl">
-                    Medicamentos disponibles en Farmacia Lucía
-                </h2>
-            </header>
-            <aside class="flex flex-col gap-6 mt-8 md:mt-0">
-                <div class="flex items-center justify-center gap-4">
-                    <span class="pl-6 text-sm">
-                        {{ String(currentSlide + 1).padStart(2, '0') }}
-                    </span>
-                    <hr class="w-10 border-2 border-gray-400">
-                    <span class="pr-6 text-sm">
-                        {{ String(slides.length).padStart(2, '0') }}
-                    </span>
-                </div>
-                <div class="flex items-center justify-center gap-4">
-                    <button @click="prevSlide"
-                        class="flex items-center justify-center transition-colors duration-200 border-0 rounded-full h-14 w-14 bg-azul-800 text-azul-400 hover:bg-azul-950"
-                        aria-label="Campaña anterior">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
-                            viewBox="0 0 16 16">
-                            <path fill-rule="evenodd"
-                                d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8" />
-                        </svg>
-                    </button>
-                    <button @click="nextSlide"
-                        class="flex items-center justify-center transition-colors duration-200 border-0 rounded-full h-14 w-14 bg-azul-800 text-azul-400 hover:bg-azul-950"
-                        aria-label="Siguiente campaña">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
-                            viewBox="0 0 16 16">
-                            <path fill-rule="evenodd"
-                                d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8" />
-                        </svg>
-                    </button>
-                </div>
-            </aside>
-        </div>
-        <figure class="flex items-start w-full overflow-x-auto scrollbar-none md:w-4/5" aria-live="polite">
-            <div class="flex items-center gap-6 md:gap-8">
-                <picture v-for="(slide, index) in slides" :key="index"
-                    :ref="(element) => setSlideElement(element, index)" class="w-4/5 shrink-0 md:w-100">
-                    <img :src="slide.image" :alt="slide.alt" class="w-full rounded-lg"
-                        width="268" height="268" loading="lazy">
-                </picture>
-            </div>
-        </figure>
-    </section>
+        <ImageCarousel
+        :slides="slides"
+        eyebrow="Medicamentos y promociones de la Farmacia Lucía"
+        heading="Medicamentos disponibles en Farmacia Lucía"
+        region-label="Medicamentos disponibles en Farmacia Lucía"
+        previous-label="Medicamento anterior"
+        next-label="Siguiente medicamento"
+        sidebar-class="justify-center md:h-5/6 md:gap-8"
+        item-width-class="md:w-100"
+        image-class=""
+    />
 </template>
