@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, onBeforeUnmount, ref, nextTick } from 'vue'
 import ImageCarousel from '../components/ImageCarousel.vue'
+import SectionHeader from '../components/SectionHeader.vue'
 
 const activeTimers = []
 
@@ -99,14 +100,15 @@ onBeforeUnmount(() => {
 
 <template>
     <section class="grid grid-cols-2 md:mb-24 md:mt-16 place-content-center">
-        <header class="col-span-2 text-center place-items-center place-content-center">
-            <span class="mb-4 text-xs font-medium tracking-wide md:text-sm text-plata-600">
-                Sobre nosotros
-            </span>
-            <h1 class="w-2/3 pb-4 text-2xl font-medium text-center md:text-8xl md:pb-12 md:w-11/12 text-azul-600">
-                Hospital con atención médica especializada
-            </h1>
-        </header>
+        <SectionHeader
+            class="col-span-2 w-full place-items-center place-content-center"
+            eyebrow="Sobre nosotros"
+            title="Hospital con atención médica especializada"
+            level="h1"
+            size="xl"
+            eyebrow-color="text-plata-600"
+            title-color="text-azul-600"
+        />
         <picture class="col-span-2 row-start-2 place-content-center place-items-center">
             <source sizes="(min-width: 1400px) 1280px, 93.7vw" srcset="/images/home/oms-cada-paciente-es-unico-382.webp 382w,
                         /images/home/oms-cada-paciente-es-unico-984.webp 984w,
@@ -147,12 +149,16 @@ onBeforeUnmount(() => {
         </ul>
     </section>
     <section class="flex flex-col items-center justify-center py-6">
-        <header class="flex flex-col items-center">
-            <span class="my-2 text-xs font-medium tracking-wide text-plata-700 md:text-sm">Como podemos ayudarte</span>
-            <h2 class="pt-4 pb-8 text-3xl font-medium text-center text-azul-700 md:w-2/3 md:text-5xl">
-                Servicios hospitalarios y especialidades médicas en León
-            </h2>
-        </header>
+        <SectionHeader
+            eyebrow="Como podemos ayudarte"
+            title="Servicios hospitalarios y especialidades médicas en León"
+            level="h2"
+            align="center"
+            size="md"
+            eyebrow-color="text-plata-700"
+            title-color="text-azul-700"
+            class="py-4"
+        />
         <ul class="flex flex-col justify-around w-full gap-4 py-4 md:flex-row">
             <li class="px-8 py-12 text-left border-2 md:w-1/3 rounded-4xl border-plata-200 bg-plata-100">
                 <figure class="flex items-center justify-center w-16 h-16 mb-16 bg-blue-100 rounded-full">
@@ -218,11 +224,16 @@ onBeforeUnmount(() => {
                     alt="Fachada del Hospital Dr. Raúl Hernández" width="335" height="251" loading="lazy"
                     class="w-full h-auto md:rounded-3xl">
             </picture>
-            <header class="flex flex-col justify-center p-6 md:p-10 md:pl-12 md:w-1/2 md:pr-40">
-                <span class="mb-3 text-sm font-medium tracking-wide text-plata-700">Nuestra ubicación</span>
-                <h2 class="mb-6 text-3xl font-semibold leading-tight text-left text-azul-700 md:text-5xl">
-                    Hospital en León, Guanajuato con ubicación en Zona Centro
-                </h2>
+            <div class="flex flex-col justify-center p-6 md:p-10 md:pl-12 md:w-1/2 md:pr-40">
+                <SectionHeader
+                    align="left"
+                    size="md"
+                    eyebrow="Nuestra ubicación"
+                    title="Hospital en León, Guanajuato con ubicación en Zona Centro"
+                    eyebrow-color="text-plata-700"
+                    title-color="text-azul-700"
+                    class="mb-4"
+                />
                 <p class="mb-8 text-base text-gray-700">
                     Nuestro hospital en León ofrece acceso rápido para atención médica, hospitalización y servicios de
                     emergencia, facilitando el ingreso inmediato de pacientes.
@@ -239,16 +250,20 @@ onBeforeUnmount(() => {
                         Ver en mapa
                     </a>
                 </div>
-            </header>
+            </div>
         </div>
     </section>
     <section class="flex flex-col items-center justify-center w-full py-6">
-        <header class="flex flex-col items-center">
-            <p class="my-4 text-sm font-medium tracking-wide text-plata-700">Certificación</p>
-            <h2 class="pt-4 pb-8 text-3xl font-medium text-center text-azul-700 md:w-2/3 md:text-5xl">
-                Hospital certificado en Guanajuato con estándares de calidad médica
-            </h2>
-        </header>
+        <SectionHeader
+            eyebrow="Certificación"
+            title="Hospital certificado en Guanajuato con estándares de calidad médica"
+            level="h2"
+            align="center"
+            size="md"
+            eyebrow-color="text-plata-700"
+            title-color="text-azul-700"
+            class="py-4"
+        />
         <div class="flex flex-col w-full gap-8 md:flex-row">
             <article class="flex flex-col items-center justify-center md:pr-40 md:w-1/2">
                 <p class="mb-12 text-xl leading-relaxed text-gray-700">
@@ -297,12 +312,16 @@ onBeforeUnmount(() => {
         image-class="md:max-h-160"
     />
     <section class="w-full py-6">
-        <header class="text-center">
-            <p class="py-2 text-sm font-medium tracking-wide text-plata-700">Nuestro equipo</p>
-            <h2 class="py-2 text-3xl font-medium text-azul-700 md:text-5xl">
-                Médicos especialistas en nuestro hospital
-            </h2>
-        </header>
+        <SectionHeader
+            eyebrow="Nuestro equipo"
+            title="Médicos especialistas en nuestro hospital"
+            level="h2"
+            align="center"
+            size="md"
+            eyebrow-color="text-plata-700"
+            title-color="text-azul-700"
+            class="py-4"
+        />
         <ul class="grid w-full grid-cols-1 gap-4 md:gap-12 grid-rows-auto md:grid-cols-4 md:py-4">
             <li
                 class="grid w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl h-80 place-content-center">
