@@ -1,13 +1,15 @@
 <template>
     <section class="py-3 md:py-0 md:my-14 rounded-2xl bg-plata-100">
-        <header class="flex flex-col items-center md:py-11">
-            <span class="text-xs font-medium tracking-wide md:text-sm text-plata-600">
-                Directorio del Hospital
-            </span>
-            <h1 class="py-4 text-2xl font-medium text-center md:text-6xl text-azul-600">
-                Directorio de médicos
-            </h1>
-        </header>
+        <SectionHeader
+            class="md:py-11"
+            eyebrow="Directorio del Hospital"
+            title="Directorio de médicos"
+            level="h1"
+            size="lg"
+            align="center"
+            eyebrow-color="text-plata-600"
+            title-color="text-azul-600"
+        />
         <form class="grid grid-cols-2 grid-rows-3 gap-3 mx-2 my-4 rounded-lg md:mx-17 md:grid-cols-6 md:grid-rows-1"
             @submit.prevent="buscarPorNombre">
             <select v-model="filtros.grado" aria-label="Selecciona la profesión" name="grado"
@@ -78,6 +80,7 @@
 import { ref, computed, watch } from 'vue'
 import { doctores } from '../data/doctores.js'
 import { setSlugsFiltrados } from '../data/directorioState.js'
+import SectionHeader from '../components/SectionHeader.vue'
 
 const consultorios = [...new Set(doctores.map(d => d.consultorio))].sort()
 
