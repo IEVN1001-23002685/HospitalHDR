@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { servicios } from '../data/servicios.js'
+import SectionHeader from '../components/SectionHeader.vue'
 
 const listaServicios = ref(servicios)
 const servicioInicial = servicios[0]
@@ -13,14 +14,16 @@ const seleccionarServicio = (servicio) => {
 
 <template>
     <section class="flex flex-col items-center justify-center md:h-11/12 md:py-12">
-        <header class="flex flex-col items-center justify-center md:w-5xl w-80">
-            <span class="text-xs font-medium tracking-wide md:text-sm text-plata-600">
-                Nuestros servicios
-            </span>
-            <h1 class="py-4 text-2xl font-medium text-center md:text-6xl text-azul-600">
-                Servicios médicos y promociones
-            </h1>
-        </header>
+        <SectionHeader
+            class="w-full place-items-center md:w-5xl"
+            eyebrow="Nuestros servicios"
+            title="Servicios médicos y promociones"
+            level="h1"
+            size="lg"
+            align="center"
+            eyebrow-color="text-plata-600"
+            title-color="text-azul-600"
+        />
         <article class="flex flex-col w-full gap-4 md:flex-row md:items-center md:justify-center md:gap-0">
             <nav class="md:w-1/3">
                 <ul class="space-y-4">
