@@ -1,14 +1,26 @@
+<script setup>
+import SectionHeader from '../components/SectionHeader.vue'
+</script>
 <template>
     <section class="max-w-4xl mx-auto px-5 py-12 md:py-20">
-        <header class="mb-10">
-            <span class="text-xs font-medium tracking-wide text-plata-600 md:text-sm">
-                Aviso Legal
-            </span>
-            <h1 class="pt-4 text-3xl font-medium text-azul-700 md:text-5xl">
-                Términos y Condiciones
-            </h1>
-            <p class="mt-4 text-sm text-gray-500">Última actualización: Septiembre 2026</p>
-        </header>
+        <SectionHeader
+            class="mb-10"
+            eyebrow="Aviso Legal"
+            title="Términos y Condiciones"
+            level="h1"
+            size="md"
+            align="left"
+            eyebrow-color="text-plata-600"
+            title-color="text-azul-700"
+        >
+            <template #eyebrow>
+                <span class="text-xs font-medium tracking-wide text-plata-600 md:text-sm">Aviso Legal</span>
+            </template>
+            <template #default>
+                <span class="block">Términos y Condiciones</span>
+                <span class="block mt-4 text-sm font-normal text-gray-500">Última actualización: Septiembre 2026</span>
+            </template>
+        </SectionHeader>
 
         <article class="space-y-8 text-gray-700 leading-relaxed">
             <div>
