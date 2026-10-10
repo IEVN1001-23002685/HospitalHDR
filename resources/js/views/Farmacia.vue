@@ -1,5 +1,6 @@
 <script setup>
 import ImageCarousel from '../components/ImageCarousel.vue'
+import SectionHeader from '../components/SectionHeader.vue'
 
 const slides = [
     {
@@ -27,14 +28,16 @@ const slides = [
 </script>
 <template>
     <section class="grid grid-cols-1 py-3 md:grid-cols-2 md:py-6 place-content-center place-items-center">
-        <header class="text-center md:col-span-2">
-            <span class="text-xs font-medium tracking-wide md:text-sm text-plata-600">
-                Lucía del Hospital Dr. Raúl Hernández
-            </span>
-            <h1 class="py-2 text-3xl font-medium text-center md:text-6xl text-azul-600">
-                Farmacia Lucía
-            </h1>
-        </header>
+        <SectionHeader
+            class="md:col-span-2 w-full"
+            eyebrow="Lucía del Hospital Dr. Raúl Hernández"
+            title="Farmacia Lucía"
+            level="h1"
+            size="lg"
+            align="center"
+            eyebrow-color="text-plata-600"
+            title-color="text-azul-600"
+        />
         <article class="my-2 space-y-4 md:py-24 md:row-start-2 place-content-center place-items-center md:my-0">
             <p class="text-base md:text-lg text-plata-900">
                 La <strong>Farmacia Lucía del Hospital Dr. Raúl Hernández</strong> forma parte de los servicios que
