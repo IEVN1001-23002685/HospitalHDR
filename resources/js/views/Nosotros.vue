@@ -1,13 +1,15 @@
 <template>
     <section class="py-3">
-        <header class="flex flex-col items-center">
-            <span class="text-xs font-medium tracking-wide md:text-sm text-plata-600">
-                Comprometidos con tu bienestar
-            </span>
-            <h1 class="py-4 text-2xl font-medium text-center md:text-6xl text-azul-600">
-                Dr. Raúl Hernández
-            </h1>
-        </header>
+        <SectionHeader
+            eyebrow="Comprometidos con tu bienestar"
+            title="Dr. Raúl Hernández"
+            level="h1"
+            size="lg"
+            align="center"
+            eyebrow-color="text-plata-600"
+            title-color="text-azul-600"
+            class="py-2"
+        />
         <article class="grid items-center gap-8 mx-auto md:gap-20 md:w-5/6 lg:grid-cols-2">
             <figure>
                 <img src="/images/nosotros/portada.jpg" alt="Equipo médico del hospital" width="1320" height="1980"
@@ -48,12 +50,15 @@
         </article>
     </section>
     <section class="px-4 py-4 my-16 bg-azul-100 md:p-12 rounded-3xl">
-        <header class="text-center">
-            <span class="text-xs font-medium tracking-wide text-plata-700 md:text-sm">Valores</span>
-            <h2 class="my-4 text-3xl font-medium text-center text-azul-700 md:text-5xl">
-                Nuestros valores en el Hospital Dr. Raúl Hernández
-            </h2>
-        </header>
+        <SectionHeader
+            eyebrow="Valores"
+            title="Nuestros valores en el Hospital Dr. Raúl Hernández"
+            level="h2"
+            size="md"
+            align="center"
+            eyebrow-color="text-plata-700"
+            title-color="text-azul-700"
+        />
         <article class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             <div class="p-8 transition border shadow-md rounded-3xl hover:shadow-xl bg-azul-200 border-azul-300">
                 <h3 class="mb-2 text-xl font-semibold text-azul-950">Honestidad</h3>
@@ -82,12 +87,15 @@
         </article>
     </section>
     <section>
-        <header class="text-center">
-            <span class="text-xs font-medium tracking-wide text-plata-700 md:text-sm">Video institucional</span>
-            <h2 class="my-4 text-3xl font-medium text-center text-azul-700 md:text-5xl">
-                Institucionalidad del Hospital Dr. Raúl Hernández
-            </h2>
-        </header>
+        <SectionHeader
+            eyebrow="Video institucional"
+            title="Institucionalidad del Hospital Dr. Raúl Hernández"
+            level="h2"
+            size="md"
+            align="center"
+            eyebrow-color="text-plata-700"
+            title-color="text-azul-700"
+        />
         <figure>
             <video controls playsinline preload="metadata" poster="/images/nosotros/portadavideo.jpeg"
                 class="w-full rounded-3xl" aria-label="Video institucional del Hospital Dr. Raúl Hernández">
