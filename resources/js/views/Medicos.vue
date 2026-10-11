@@ -5,6 +5,7 @@ import { doctores } from '../data/doctores.js'
 import { directorioState } from '../data/directorioState.js'
 import { doctorMeta } from '../data/seoMeta.js'
 import { setMetaOverrides, clearMetaOverrides } from '../composables/useSeo.js'
+import SectionHeader from '../components/SectionHeader.vue'
 
 const route = useRoute()
 const router = useRouter()

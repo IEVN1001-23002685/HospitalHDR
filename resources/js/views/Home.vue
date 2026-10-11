@@ -1,7 +1,8 @@
 <script setup>
 import { onMounted, onBeforeUnmount, ref, nextTick } from 'vue'
+import ImageCarousel from '../components/ImageCarousel.vue'
+import SectionHeader from '../components/SectionHeader.vue'
 
-const currentSlide = ref(0)
 const activeTimers = []
 
 const slides = [
@@ -43,41 +44,6 @@ const slides = [
     }
 ]
 
-const slideElements = ref([])
-
-const setSlideElement = (element, index) => {
-    if (element) {
-        slideElements.value[index] = element
-    }
-}
-
-const goToSlide = (index) => {
-    currentSlide.value = index
-
-    const element = slideElements.value[index]
-
-    if (!element) return
-
-    element.scrollIntoView({
-        behavior: 'smooth',
-        block: 'nearest',
-        inline: 'start'
-    })
-}
-
-const nextSlide = () => {
-    const nextIndex =
-        (currentSlide.value + 1) % slides.length
-
-    goToSlide(nextIndex)
-}
-
-const prevSlide = () => {
-    const previousIndex =
-        (currentSlide.value - 1 + slides.length) % slides.length
-
-    goToSlide(previousIndex)
-}
 
 const observer = ref(null)
 
@@ -134,14 +100,15 @@ onBeforeUnmount(() => {
 
 <template>
     <section class="grid grid-cols-2 md:mb-24 md:mt-16 place-content-center">
-        <header class="col-span-2 text-center place-items-center place-content-center">
-            <span class="mb-4 text-xs font-medium tracking-wide md:text-sm text-plata-600">
-                Sobre nosotros
-            </span>
-            <h1 class="w-2/3 pb-4 text-2xl font-medium text-center md:text-8xl md:pb-12 md:w-11/12 text-azul-600">
-                Hospital con atención médica especializada
-            </h1>
-        </header>
+        <SectionHeader
+            class="col-span-2 w-full place-items-center place-content-center"
+            eyebrow="Sobre nosotros"
+            title="Hospital con atención médica especializada"
+            level="h1"
+            size="xl"
+            eyebrow-color="text-plata-600"
+            title-color="text-azul-600"
+        />
         <picture class="col-span-2 row-start-2 place-content-center place-items-center">
             <source sizes="(min-width: 1400px) 1280px, 93.7vw" srcset="/images/home/oms-cada-paciente-es-unico-382.webp 382w,
                         /images/home/oms-cada-paciente-es-unico-984.webp 984w,
@@ -182,12 +149,16 @@ onBeforeUnmount(() => {
         </ul>
     </section>
     <section class="flex flex-col items-center justify-center py-6">
-        <header class="flex flex-col items-center">
-            <span class="my-2 text-xs font-medium tracking-wide text-plata-700 md:text-sm">Como podemos ayudarte</span>
-            <h2 class="pt-4 pb-8 text-3xl font-medium text-center text-azul-700 md:w-2/3 md:text-5xl">
-                Servicios hospitalarios y especialidades médicas en León
-            </h2>
-        </header>
+        <SectionHeader
+            eyebrow="Como podemos ayudarte"
+            title="Servicios hospitalarios y especialidades médicas en León"
+            level="h2"
+            align="center"
+            size="md"
+            eyebrow-color="text-plata-700"
+            title-color="text-azul-700"
+            class="py-4"
+        />
         <ul class="flex flex-col justify-around w-full gap-4 py-4 md:flex-row">
             <li class="px-8 py-12 text-left border-2 md:w-1/3 rounded-4xl border-plata-200 bg-plata-100">
                 <figure class="flex items-center justify-center w-16 h-16 mb-16 bg-blue-100 rounded-full">
@@ -253,11 +224,16 @@ onBeforeUnmount(() => {
                     alt="Fachada del Hospital Dr. Raúl Hernández" width="335" height="251" loading="lazy"
                     class="w-full h-auto md:rounded-3xl">
             </picture>
-            <header class="flex flex-col justify-center p-6 md:p-10 md:pl-12 md:w-1/2 md:pr-40">
-                <span class="mb-3 text-sm font-medium tracking-wide text-plata-700">Nuestra ubicación</span>
-                <h2 class="mb-6 text-3xl font-semibold leading-tight text-left text-azul-700 md:text-5xl">
-                    Hospital en León, Guanajuato con ubicación en Zona Centro
-                </h2>
+            <div class="flex flex-col justify-center p-6 md:p-10 md:pl-12 md:w-1/2 md:pr-40">
+                <SectionHeader
+                    align="left"
+                    size="md"
+                    eyebrow="Nuestra ubicación"
+                    title="Hospital en León, Guanajuato con ubicación en Zona Centro"
+                    eyebrow-color="text-plata-700"
+                    title-color="text-azul-700"
+                    class="mb-4"
+                />
                 <p class="mb-8 text-base text-gray-700">
                     Nuestro hospital en León ofrece acceso rápido para atención médica, hospitalización y servicios de
                     emergencia, facilitando el ingreso inmediato de pacientes.
@@ -274,16 +250,20 @@ onBeforeUnmount(() => {
                         Ver en mapa
                     </a>
                 </div>
-            </header>
+            </div>
         </div>
     </section>
     <section class="flex flex-col items-center justify-center w-full py-6">
-        <header class="flex flex-col items-center">
-            <p class="my-4 text-sm font-medium tracking-wide text-plata-700">Certificación</p>
-            <h2 class="pt-4 pb-8 text-3xl font-medium text-center text-azul-700 md:w-2/3 md:text-5xl">
-                Hospital certificado en Guanajuato con estándares de calidad médica
-            </h2>
-        </header>
+        <SectionHeader
+            eyebrow="Certificación"
+            title="Hospital certificado en Guanajuato con estándares de calidad médica"
+            level="h2"
+            align="center"
+            size="md"
+            eyebrow-color="text-plata-700"
+            title-color="text-azul-700"
+            class="py-4"
+        />
         <div class="flex flex-col w-full gap-8 md:flex-row">
             <article class="flex flex-col items-center justify-center md:pr-40 md:w-1/2">
                 <p class="mb-12 text-xl leading-relaxed text-gray-700">
@@ -320,65 +300,28 @@ onBeforeUnmount(() => {
             </figure>
         </div>
     </section>
-    <section class="flex flex-col items-center justify-center w-full gap-4 py-6 md:flex-row md:gap-12 md:h-screen">
-        <div class="flex flex-col items-start justify-between w-full md:w-1/5 md:h-[85%]">
-            <header class="w-full ">
-                <span class="py-2 text-sm font-medium tracking-wide text-plata-700">
-                    Actualidad médica
-                </span>
-                <h2 class="py-2 text-4xl font-semibold text-azul-700 md:text-5xl">
-                    Campañas de salud del hospital
-                </h2>
-            </header>
-            <aside class="flex flex-col gap-6 mt-8 md:mt-0">
-                <div class="flex items-center justify-center gap-4">
-                    <span class="pl-6 text-sm">
-                        {{ String(currentSlide + 1).padStart(2, '0') }}
-                    </span>
-                    <hr class="w-10 border-2 border-gray-400">
-                    <span class="pr-6 text-sm">
-                        {{ String(slides.length).padStart(2, '0') }}
-                    </span>
-                </div>
-                <div class="flex items-center justify-center gap-4">
-                    <button @click="prevSlide"
-                        class="flex items-center justify-center transition-colors duration-200 border-0 rounded-full h-14 w-14 bg-azul-800 text-azul-400 hover:bg-azul-950"
-                        aria-label="Campaña anterior">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
-                            viewBox="0 0 16 16">
-                            <path fill-rule="evenodd"
-                                d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8" />
-                        </svg>
-                    </button>
-                    <button @click="nextSlide"
-                        class="flex items-center justify-center transition-colors duration-200 border-0 rounded-full h-14 w-14 bg-azul-800 text-azul-400 hover:bg-azul-950"
-                        aria-label="Siguiente campaña">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
-                            viewBox="0 0 16 16">
-                            <path fill-rule="evenodd"
-                                d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8" />
-                        </svg>
-                    </button>
-                </div>
-            </aside>
-        </div>
-        <figure class="flex items-start w-full overflow-x-auto scrollbar-none md:w-4/5" aria-live="polite">
-            <div class="flex items-center gap-6 md:gap-8">
-                <picture v-for="(slide, index) in slides" :key="index"
-                    :ref="(element) => setSlideElement(element, index)" class="w-4/5 shrink-0 md:w-150">
-                    <img :src="slide.image" :alt="slide.alt" class="w-full rounded-lg md:max-h-160"
-                        width="268" height="268" loading="lazy">
-                </picture>
-            </div>
-        </figure>
-    </section>
+    <ImageCarousel
+        :slides="slides"
+        eyebrow="Actualidad médica"
+        heading="Campañas de salud del hospital"
+        region-label="Campañas de salud del hospital"
+        previous-label="Campaña anterior"
+        next-label="Siguiente campaña"
+        sidebar-class="justify-between md:h-[85%]"
+        item-width-class="md:w-150"
+        image-class="md:max-h-160"
+    />
     <section class="w-full py-6">
-        <header class="text-center">
-            <p class="py-2 text-sm font-medium tracking-wide text-plata-700">Nuestro equipo</p>
-            <h2 class="py-2 text-3xl font-medium text-azul-700 md:text-5xl">
-                Médicos especialistas en nuestro hospital
-            </h2>
-        </header>
+        <SectionHeader
+            eyebrow="Nuestro equipo"
+            title="Médicos especialistas en nuestro hospital"
+            level="h2"
+            align="center"
+            size="md"
+            eyebrow-color="text-plata-700"
+            title-color="text-azul-700"
+            class="py-4"
+        />
         <ul class="grid w-full grid-cols-1 gap-4 md:gap-12 grid-rows-auto md:grid-cols-4 md:py-4">
             <li
                 class="grid w-full text-center border-2 border-plata-200 bg-plata-100 rounded-4xl h-80 place-content-center">
