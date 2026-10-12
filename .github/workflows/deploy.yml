@@ -114,8 +114,7 @@ jobs:
             -4 \
             -i ~/.ssh/github_actions_hospitalhdr \
             -p "${{ secrets.HOSTINGER_PORT }}" \
-            -o StrictHostKeyChecking=accept-new \
-            -o ConnectTimeout=15 \
+            -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 -o ServerAliveInterval=60 -o ServerAliveCountMax=10 -o TCPKeepAlive=yes \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
             "echo 'SSH connection successful'"
 
@@ -234,7 +233,7 @@ jobs:
             -e "ssh -4 \
               -i ~/.ssh/github_actions_hospitalhdr \
               -p ${{ secrets.HOSTINGER_PORT }} \
-              -o StrictHostKeyChecking=accept-new" \
+              -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 -o ServerAliveInterval=60 -o ServerAliveCountMax=10 -o TCPKeepAlive=yes" \
             ./ \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR/"
 
@@ -245,7 +244,7 @@ jobs:
             -e "ssh -4 \
               -i ~/.ssh/github_actions_hospitalhdr \
               -p ${{ secrets.HOSTINGER_PORT }} \
-              -o StrictHostKeyChecking=accept-new" \
+              -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 -o ServerAliveInterval=60 -o ServerAliveCountMax=10 -o TCPKeepAlive=yes" \
             .env.production \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR/.env"
 
@@ -256,7 +255,7 @@ jobs:
             -4 \
             -i ~/.ssh/github_actions_hospitalhdr \
             -p "${{ secrets.HOSTINGER_PORT }}" \
-            -o StrictHostKeyChecking=accept-new \
+            -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 -o ServerAliveInterval=60 -o ServerAliveCountMax=10 -o TCPKeepAlive=yes \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
             "cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR && \
              composer install \
@@ -271,7 +270,7 @@ jobs:
             -4 \
             -i ~/.ssh/github_actions_hospitalhdr \
             -p "${{ secrets.HOSTINGER_PORT }}" \
-            -o StrictHostKeyChecking=accept-new \
+            -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 -o ServerAliveInterval=60 -o ServerAliveCountMax=10 -o TCPKeepAlive=yes \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
             "cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR && \
              mkdir -p \
@@ -289,7 +288,7 @@ jobs:
             -4 \
             -i ~/.ssh/github_actions_hospitalhdr \
             -p "${{ secrets.HOSTINGER_PORT }}" \
-            -o StrictHostKeyChecking=accept-new \
+            -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 -o ServerAliveInterval=60 -o ServerAliveCountMax=10 -o TCPKeepAlive=yes \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
             "cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR && \
              php artisan optimize:clear && \
@@ -307,7 +306,7 @@ jobs:
             -4 \
             -i ~/.ssh/github_actions_hospitalhdr \
             -p "${{ secrets.HOSTINGER_PORT }}" \
-            -o StrictHostKeyChecking=accept-new \
+            -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 -o ServerAliveInterval=60 -o ServerAliveCountMax=10 -o TCPKeepAlive=yes \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}" \
             "cd /home/u932571146/domains/hospitalhdr.com/laravel_HospitalDR && \
              php artisan optimize"
@@ -319,7 +318,7 @@ jobs:
             -e "ssh -4 \
               -i ~/.ssh/github_actions_hospitalhdr \
               -p ${{ secrets.HOSTINGER_PORT }} \
-              -o StrictHostKeyChecking=accept-new" \
+              -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 -o ServerAliveInterval=60 -o ServerAliveCountMax=10 -o TCPKeepAlive=yes" \
             public/ \
             "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/home/u932571146/domains/hospitalhdr.com/public_html/"
 
