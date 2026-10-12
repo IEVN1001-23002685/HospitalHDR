@@ -5,7 +5,7 @@ import { cookiePlugin } from './composables/useCookies.js'
 
 const isPrerendered =
     typeof document !== 'undefined' &&
-    document.documentElement.dataset.prerendered !== undefined
+    document.documentElement.hasAttribute('data-prerendered')
 
 const app = isPrerendered ? createSSRApp(App) : createApp(App)
 
@@ -14,7 +14,11 @@ app
     .use(cookiePlugin)
 
 if (isPrerendered) {
-    app.hydrate('#app')
+    try {
+        app.hydrate('#app')
+    } catch (e) {
+        app.mount('#app')
+    }
 } else {
     app.mount('#app')
 }
