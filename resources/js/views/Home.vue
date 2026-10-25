@@ -43,7 +43,7 @@ const slides = [
         alt: 'Campaña del Día Mundial del Corazón'
     },
     {
-        image: '/images/home/acontecimientos/7-ocutubre-dia-mundial-del-cancer-mama-masculino.jpeg',
+        image: '/images/home/acontecimientos/7-ocutubre-dia-mundial-del-cancer-mama-masculino.webp',
         alt: 'Campaña del Día Mundial del Cáncer de Mama Masculino'
     }
 ]
