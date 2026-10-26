@@ -41,6 +41,10 @@ const slides = [
     {
         image: '/images/home/acontecimientos/29-septiembre-dia-mundial-del-corazon.webp',
         alt: 'Campaña del Día Mundial del Corazón'
+    },
+    {
+        image: '/images/home/acontecimientos/7-octubre-dia-mundial-del-cancer-mama-masculino.webp',
+        alt: 'Campaña del Día Mundial del Cáncer de Mama Masculino'
     }
 ]
 
@@ -101,7 +105,7 @@ onBeforeUnmount(() => {
 <template>
     <section class="grid grid-cols-2 md:mb-24 md:mt-16 place-content-center">
         <SectionHeader
-            class="col-span-2 w-full place-items-center place-content-center"
+            class="w-full col-span-2 place-items-center place-content-center"
             eyebrow="Sobre nosotros"
             title="Hospital con atención médica especializada"
             level="h1"

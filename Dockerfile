@@ -13,8 +13,17 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www
 
-RUN chown -R www-data:www-data /var/www
+# Crea node_modules ANTES del chown: el volumen anónimo de docker-compose
+# hereda la propiedad del directorio en la imagen. Sin esto, Docker lo crea
+# como root:root y www-data no puede escribir (EACCES).
+RUN mkdir -p /var/www/node_modules && chown -R www-data:www-data /var/www
 
-USER www-data
+RUN git config --global --add safe.directory /var/www
+
+# Dev sobre bind mount Windows: Docker Desktop muestra los archivos como
+# owned by root dentro del contenedor. www-data no puede hacer touch() (EPERM
+# en BladeCompiler al actualizar mtime). Como root funciona. No usar esta
+# imagen en producción con esta línea.
+# USER www-data
 
 EXPOSE 8000 5173

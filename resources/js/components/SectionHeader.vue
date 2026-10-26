@@ -38,9 +38,7 @@ defineProps({
             'text-center': align === 'center',
             'text-left': align === 'left',
             'items-center': align === 'center',
-            'items-start': align === 'left',
-        }"
-    >
+            'items-start': align === 'left',}">
         <slot name="eyebrow">
             <span
                 v-if="eyebrow"
@@ -61,8 +59,7 @@ defineProps({
                     'text-3xl md:text-5xl': size === 'md',
                     'text-2xl md:text-4xl': size === 'sm',
                 },
-            ]"
-        >
+            ]">
             <slot>{{ title }}</slot>
         </component>
     </header>
