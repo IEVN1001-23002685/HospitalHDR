@@ -1,6 +1,6 @@
 /**
  * Metadatos SEO centralizados.
- * Se reutilizan en el prerender (SSG) y en useSeo (navegación SPA).
+ * Se reutilizan en useSeo (navegación SPA).
  */
 
 export const SITE = {

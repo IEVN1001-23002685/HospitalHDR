@@ -24,7 +24,6 @@ const globalConsentState = reactive({
 function initializeConsent() {
   if (globalConsentState.isInitialized) return;
 
-  // SSR/SSG: no hay documento ni cookies; el banner se evalúa al hidratar en el cliente.
   if (typeof document === 'undefined') {
     globalConsentState.isInitialized = true;
     return;

@@ -7,9 +7,8 @@ use App\Models\Doctor;
 /**
  * Construye los nodos del grafo JSON-LD del sitio.
  *
- * Espejo PHP de resources/js/ssr/jsonld.mjs: ambos leen los mismos fragmentos
- * de resources/structured-data/ y deben producir nodos idénticos para que el
- * HTML prerenderado (SSG) y el fallback Blade no diverjan.
+ * Lee los fragmentos de resources/structured-data/ y los datos de
+ * resources/js/data/ para componer el JSON-LD que se inyecta en las vistas.
  *
  * Los @id y las URLs son absolutos sobre BASE (dominio canónico), nunca sobre
  * config('app.url'), para que el grafo sea el mismo en local, tests y producción.
@@ -198,9 +197,8 @@ class SchemaGraph
     }
 
     /**
-     * Médicos canónicos (resources/js/data/doctores.json), la misma fuente y el
-     * mismo orden que consume el prerender, proyectados a las claves que usa
-     * directoryItemList.
+     * Médicos canónicos (resources/js/data/doctores.json), proyectados a las
+     * claves que usa directoryItemList.
      *
      * @return array<int, array{slug: string, nombre: string, apellido: string, grado_prefijo: string|null}>
      */

@@ -6,8 +6,7 @@ namespace App\Support\JsonLd;
  * Grafo JSON-LD de cada página estática, calculado desde la ruta actual.
  *
  * El view composer de components.main lo inyecta cuando el controlador no ha
- * pasado nodos propios (las páginas de médico sí los pasan). Debe mantenerse en
- * paridad con pageNodes()/doctorNodes() de resources/js/ssr/jsonld.mjs.
+ * pasado nodos propios (las páginas de médico sí los pasan).
  */
 class PageSchema
 {

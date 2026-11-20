@@ -56,21 +56,10 @@ function scrollBehavior(to, from) {
     return { top: 0 }
 }
 
-/**
- * Factory del router: permite crear una instancia con distinta historia
- * (web para el cliente, memory para SSR/SSG).
- */
-export function createAppRouter(history = createWebHistory()) {
-    return createRouter({
-        history,
-        routes,
-        scrollBehavior
-    })
-}
+const router = createRouter({
+    history: createWebHistory(),
+    routes,
+    scrollBehavior
+})
 
-/**
- * Instancia por defecto para el cliente. No se crea en SSR (Node) porque
- * createWebHistory() requiere window; el prerender usa createAppRouter()
- * con createMemoryHistory().
- */
-export default typeof window !== 'undefined' ? createAppRouter() : null
+export default router

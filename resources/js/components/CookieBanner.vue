@@ -1,5 +1,5 @@
 <template>
-  <Teleport to="body" v-if="showBanner && hydrated">
+  <Teleport to="body" v-if="showBanner && isMounted">
     <div class="fixed inset-0 z-40 transition-opacity bg-black/50" @click="hideConsentBanner" />
     <div class="fixed z-50 max-w-2xl p-6 bg-white rounded-lg shadow-xl bottom-4 left-4 right-4 md:left-auto md:right-4">
       <header class="mb-4">
@@ -89,7 +89,7 @@ import { initializeThirdPartyScripts } from '../utils/cookieLoaders.js';
 const GA_ID = 'G-670PPK6R47';
 const { showBanner, acceptAll, rejectAll, saveCustomConsent, hideConsentBanner, isInitialized, consent } = useCookies();
 
-const hydrated = ref(false);
+const isMounted = ref(false);
 const view = ref('main');
 const customConsent = ref(getDefaultConsentState());
 const expandedTypes = ref([]);
@@ -132,7 +132,6 @@ const handleSaveCustom = async () => {
 };
 
 onMounted(() => {
-  // El banner solo se evalúa tras la hidratación para evitar mismatches SSR.
   hydrated.value = true;
 
   if (isInitialized.value) {
