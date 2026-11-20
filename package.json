@@ -3,17 +3,13 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vite build && npm run ssr:build && npm run prerender",
+        "build": "vite build",
         "dev": "vite",
-        "preview": "vite preview",
-        "ssr:build": "vite build --config vite.ssr.config.js",
-        "prerender": "node bootstrap/ssr/prerender.mjs",
-        "validate:jsonld": "node scripts/validate-jsonld.mjs"
+        "preview": "vite preview"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.3.0",
         "@vitejs/plugin-vue": "^6.0.4",
-        "@vue/server-renderer": "^3.5.29",
         "laravel-vite-plugin": "^2.0.0",
         "tailwindcss": "^4.3.0",
         "vite": "^7.0.7"
