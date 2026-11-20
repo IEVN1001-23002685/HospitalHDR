@@ -55,19 +55,9 @@ jobs:
             exit 1
           fi
 
-      # 4. Generar build Vue/Vite + prerender (SSG)
+      # 4. Generar build Vue/Vite
       - name: Build frontend
         run: npm run build
-
-      # 4.0. Verificar el prerender (SSG) generado
-      - name: Verify prerendered HTML
-        run: |
-          test -f public/prerendered/index.html || { echo '::error::El prerender no generó public/prerendered/index.html'; exit 1; }
-          grep -Fq '"@type":"Physician"' public/prerendered/directorio-medico/raul-hernandez-centeno/index.html || { echo '::error::Falta JSON-LD Physician en página de médico'; exit 1; }
-
-      # 4.0.1. Validar el grafo JSON-LD de todas las páginas prerenderizadas
-      - name: Validate JSON-LD
-        run: npm run validate:jsonld
 
       # 4.1. Verificar código PHP
       # Antes: find ... | grep -v "No syntax errors" || true. El `|| true`
@@ -228,7 +218,6 @@ jobs:
             --exclude='docker-compose.yml' \
             --exclude='phpunit.xml' \
             --exclude='vite.config.js' \
-            --exclude='vite.ssr.config.js' \
             --exclude='package.json' \
             --exclude='package-lock.json' \
             -e "ssh -4 \
