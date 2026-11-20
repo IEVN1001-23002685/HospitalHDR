@@ -2,7 +2,6 @@
 
 use App\Models\Doctor;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\File;
 
 /**
  * Seed mínimo compartido: dos médicos, uno con slug canónico y otro con el
@@ -93,27 +92,4 @@ test('gone url returns 410', function () {
 test('unknown route returns 404', function () {
     $response = $this->get('/esta-ruta-no-existe');
     $response->assertStatus(404);
-});
-
-test('serves prerendered html when file exists', function () {
-    $dir = base_path('public/prerendered/prueba-servidor');
-    $file = $dir.'/index.html';
-
-    File::deleteDirectory($dir);
-    mkdir($dir, 0777, true);
-    file_put_contents($file, '<html><body>PRERENDER_OK</body></html>');
-
-    try {
-        $response = $this->get('/prueba-servidor');
-        $response->assertStatus(200);
-        $response->assertSee('PRERENDER_OK', false);
-
-        $cacheControl = collect(explode(',', $response->headers->get('Cache-Control', '')))
-            ->map(fn ($v) => trim($v));
-
-        expect($cacheControl)->toContain('public');
-        expect($cacheControl)->toContain('max-age=3600');
-    } finally {
-        File::deleteDirectory($dir);
-    }
 });

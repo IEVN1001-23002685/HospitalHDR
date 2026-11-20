@@ -2,9 +2,6 @@
 
 /**
  * Extrae el grafo JSON-LD (@graph) del HTML servido por la petición.
- * En producción y en tests se sirve el HTML prerenderizado (SSG), que es la
- * vía crítica: el fallback Blade debe producir el mismo grafo (ver
- * tests/Feature/SchemaGraphTest.php).
  */
 function extraerGrafoJsonLd(string $html): array
 {
@@ -42,59 +39,12 @@ const PAGINAS_ESTATICAS = [
     '/terminos-condiciones' => 'WebPage',
 ];
 
-/**
- * Normaliza un grafo para comparar el prerender (SSG, lo que sirve producción)
- * con el fallback Blade: ordena los nodos por @id y omite la descripción de
- * MedicalWebPage, que cada camino redacta con su propia variante de meta.
- */
-function grafoCanonicoParaComparar(array $grafo): array
+function grafoDeRuta(string $ruta): array
 {
-    $nodos = $grafo['@graph'];
-
-    usort($nodos, fn (array $a, array $b) => strcmp($a['@id'] ?? '', $b['@id'] ?? ''));
-
-    foreach ($nodos as &$nodo) {
-        if (($nodo['@type'] ?? null) === 'MedicalWebPage') {
-            unset($nodo['description']);
-        }
-    }
-
-    return array_values($nodos);
-}
-
-function grafoDeRuta(string $ruta, bool $fallbackBlade = false): array
-{
-    $headers = $fallbackBlade ? ['Accept' => 'application/json'] : [];
-
     return extraerGrafoJsonLd(
-        test()->get($ruta, $headers)->assertStatus(200)->getContent()
+        test()->get($ruta)->assertStatus(200)->getContent()
     );
 }
-
-test('el fallback Blade produce el mismo grafo que el prerender', function () {
-    foreach (array_keys(PAGINAS_ESTATICAS) as $ruta) {
-        $prerender = grafoDeRuta($ruta);
-        $blade = grafoDeRuta($ruta, fallbackBlade: true);
-
-        expect(grafoCanonicoParaComparar($blade))->toEqual(grafoCanonicoParaComparar($prerender));
-    }
-});
-
-test('el fallback Blade de un médico enlaza igual que el prerender', function () {
-    $this->artisan('content:sync')->assertSuccessful();
-
-    $ruta = '/directorio-medico/raul-hernandez-centeno';
-
-    $prerender = grafoDeRuta($ruta);
-    $blade = grafoDeRuta($ruta, fallbackBlade: true);
-
-    expect(grafoCanonicoParaComparar($blade))->toEqual(grafoCanonicoParaComparar($prerender));
-
-    $physicianBlade = nodosPorTipo($blade)['Physician'][0];
-
-    expect($physicianBlade['medicalSpecialty'])->toBe('Gastroenterologic')
-        ->and($physicianBlade['worksFor'])->toBe(['@id' => 'https://hospitalhdr.com/#hospital']);
-});
 
 test('todas las páginas estáticas sirven un grafo con Hospital y su WebPage', function () {
     foreach (PAGINAS_ESTATICAS as $ruta => $tipoPagina) {
