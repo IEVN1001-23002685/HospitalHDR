@@ -192,18 +192,62 @@ HospitalHDR/
 
 ## Requisitos previos
 
-- PHP ≥ 8.3
-- Composer 2
-- Node.js ≥ 18
-- npm
-- MySQL 8
-- Docker (opcional)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (incluye Docker Compose)
+
+Para ejecución sin Docker (opcional): PHP ≥ 8.3, Composer 2, Node.js ≥ 18, npm y MySQL 8.
 
 ---
 
 ## Instalación
 
-### Desarrollo local
+### Desarrollo local con Docker
+
+```bash
+# 1. Clonar
+git clone https://github.com/saul-greyna/HospitalHDR.git
+cd HospitalHDR
+
+# 2. Configurar entorno
+cp .env.example .env
+```
+
+Revisa `.env`. Los valores por defecto de `.env.example` ya están alineados con `docker-compose.yml` para desarrollo local:
+
+```env
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=mysql
+DB_HOST=mysql
+DB_PORT=3306
+DB_DATABASE=u932571146_HospitalDR
+DB_USERNAME=root
+DB_PASSWORD=root
+```
+
+```bash
+# 3. Levantar contenedores (construye la imagen, instala dependencias y arranca Laravel + Vite)
+docker compose up -d --build
+
+# 4. Generar APP_KEY (obligatorio; sin esto Laravel responde 500)
+docker compose exec app php artisan key:generate
+
+# 5. Ejecutar migraciones
+docker compose exec app php artisan migrate
+
+# 6. (Opcional) Cargar datos de ejemplo
+# docker compose exec app php artisan db:seed
+```
+
+Servicios disponibles:
+
+| Servicio | URL |
+|----------|-----|
+| App (Laravel) | http://localhost:8000 |
+| Vite (HMR) | http://localhost:5173 |
+| phpMyAdmin | http://localhost:8080 |
+| MySQL | `localhost:3306` |
+
+### Desarrollo local sin Docker (opcional)
 
 ```bash
 # Clonar
@@ -218,34 +262,30 @@ npm install
 cp .env.example .env
 php artisan key:generate
 
-# Configurar MySQL en .env, luego:
+# Configurar MySQL local en .env, luego:
 php artisan migrate
 
 # Ejecutar todo (servidor + queue + Vite)
 composer run dev
 ```
 
-### Docker
-
-```bash
-docker compose up
-# App: http://localhost:8000
-# phpMyAdmin: http://localhost:8080
-# Vite: http://localhost:5173
-```
-
 ---
 
 ## Uso
 
+Comandos con Docker (contenedor `app`):
+
 | Comando | Descripción |
 |---------|-------------|
-| `composer run dev` | Servidor + queue + Vite en paralelo |
-| `php artisan serve` | Solo Laravel en `localhost:8000` |
-| `npm run dev` | Solo Vite en `localhost:5173` |
-| `npm run build` | Build de producción (→ `public/build/`) |
-| `composer run test` | Ejecutar pruebas Pest |
-| `php artisan sitemap:generate --url=https://hospitalhdr.com` | Generar sitemap |
+| `docker compose up -d --build` | Levantar/reconstruir entorno de desarrollo |
+| `docker compose logs -f app` | Ver logs de Laravel/Vite |
+| `docker compose exec app php artisan <comando>` | Ejecutar comandos Artisan |
+| `docker compose exec app php artisan test --compact` | Ejecutar pruebas |
+| `docker compose exec app npm run build` | Build de producción (→ `public/build/`) |
+| `docker compose exec app php artisan sitemap:generate --url=https://hospitalhdr.com` | Generar sitemap |
+| `docker compose down` | Detener contenedores |
+
+> Si ves `500` y el log muestra `No application encryption key has been specified`, falta `APP_KEY`: ejecuta `docker compose exec app php artisan key:generate`. Si cambias dependencias o el Dockerfile, reconstruye con `docker compose up -d --build`.
 
 ---
 
@@ -301,10 +341,10 @@ Requiere su propio archivo `api/.env` (independiente de Laravel).
 ## Sitemap
 
 ```bash
-php artisan sitemap:generate --url=https://hospitalhdr.com
+docker compose exec app php artisan sitemap:generate --url=https://hospitalhdr.com
 ```
 
-Genera `public/sitemap.xml` con rutas estáticas y todos los slugs de doctores.
+Genera `public/sitemap.xml` con rutas estáticas y todos los slugs de doctores. Sin Docker, usa `php artisan sitemap:generate --url=https://hospitalhdr.com`.
 
 ---
 
