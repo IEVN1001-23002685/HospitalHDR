@@ -132,7 +132,7 @@ const handleSaveCustom = async () => {
 };
 
 onMounted(() => {
-  hydrated.value = true;
+  isMounted.value = true;
 
   if (isInitialized.value) {
     customConsent.value = { ...getDefaultConsentState(), ...consent.value };
