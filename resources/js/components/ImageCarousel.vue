@@ -131,7 +131,10 @@ const prevSlide = () => {
                     class="w-4/5 shrink-0" :class="itemWidthClass">
                     <slot name="slide" :slide="slide" :index="index">
                         <img :src="slide.image" :alt="slide.alt" class="w-full rounded-lg" :class="imageClass"
-                            width="268" height="268" loading="lazy" />
+                            width="268" height="268"
+                            :loading="index === 0 ? 'eager' : 'lazy'"
+                            :fetchpriority="index === 0 ? 'high' : undefined"
+                            decoding="async" />
                     </slot>
                 </li>
             </ul>
