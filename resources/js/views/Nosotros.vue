@@ -1,3 +1,7 @@
+<script setup>
+import SectionHeader from '../components/SectionHeader.vue'
+</script>
+
 <template>
     <section class="py-3">
         <SectionHeader
