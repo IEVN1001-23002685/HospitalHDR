@@ -52,12 +52,14 @@
             </button>
         </div>
         <ul class="grid grid-cols-1 gap-4 py-4 md:py-8 md:grid-cols-4 place-items-center">
-            <li v-for="doctor in doctoresFiltrados" :key="doctor.id" class="text-left">
+            <li v-for="(doctor, index) in doctoresFiltrados" :key="doctor.id" class="text-left">
                 <RouterLink :to="{ name: 'detalle', params: { slug: doctor.slug } }">
                     <figure class="place-items-center">
                         <img :src="doctor.imagen" :alt="`${doctor.gradoPrefijo} ${doctor.nombre} ${doctor.apellido}`"
                             class="transition cursor-pointer rounded-2xl hover:scale-105" width="288" height="370"
-                            loading="lazy">
+                            :loading="index < 4 ? 'eager' : 'lazy'"
+                            :fetchpriority="index < 4 ? 'high' : undefined"
+                            decoding="async">
                     </figure>
                 </RouterLink>
                 <div class="max-w-72 md:w-full">
