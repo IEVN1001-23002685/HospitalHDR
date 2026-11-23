@@ -48,42 +48,67 @@ const slides = [
     }
 ]
 
+const counters = ref([
+    { target: 30, value: 0, label: 'Años de experiencia' },
+    { target: 60, value: 0, label: 'Profesionales de la salud' },
+    { target: 5, value: 0, label: 'Áreas quirúrgicas' },
+    { target: 3, value: 0, label: 'Quirófanos disponibles' },
+    { target: 15, value: 0, label: 'Especialidades médicas' }
+])
 
+const counterRefs = ref([])
 const observer = ref(null)
+
+const setCounterRef = (el, index) => {
+    if (el) {
+        counterRefs.value[index] = el
+    }
+}
+
+const animateCounter = (counter) => {
+    let current = 0
+    const increment = Math.max(1, Math.ceil(counter.target / 30))
+
+    const timer = setInterval(() => {
+        current += increment
+
+        if (current >= counter.target) {
+            counter.value = counter.target
+            clearInterval(timer)
+            return
+        }
+
+        counter.value = current
+    }, 50)
+
+    activeTimers.push(timer)
+}
 
 onMounted(async () => {
     await nextTick()
 
-    const counters = document.querySelectorAll(
-        '[data-target-value]'
-    )
+    if (typeof IntersectionObserver === 'undefined') {
+        counters.value.forEach((counter) => {
+            counter.value = counter.target
+        })
+        return
+    }
 
     observer.value = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
                 if (!entry.isIntersecting) return
 
-                const element = entry.target
-                const target = Number(
-                    element.dataset.targetValue
-                )
+                const index = Number(entry.target.dataset.counterIndex)
+                const counter = counters.value[index]
 
-                let current = 0
-                const increment = Math.ceil(target / 30)
+                if (!counter || counter.value === counter.target) {
+                    observer.value?.unobserve(entry.target)
+                    return
+                }
 
-                const timer = setInterval(() => {
-                    current += increment
-
-                    if (current >= target) {
-                        current = target
-                        clearInterval(timer)
-                    }
-
-                    element.textContent = current + '+'
-                }, 50)
-
-                activeTimers.push(timer)
-                observer.value?.unobserve(element)
+                animateCounter(counter)
+                observer.value?.unobserve(entry.target)
             })
         },
         {
@@ -91,13 +116,15 @@ onMounted(async () => {
         }
     )
 
-    counters.forEach((counter) => {
-        observer.value?.observe(counter)
+    counterRefs.value.forEach((el) => {
+        if (el) {
+            observer.value?.observe(el)
+        }
     })
 })
 
 onBeforeUnmount(() => {
-    activeTimers.forEach(timer => clearInterval(timer))
+    activeTimers.forEach((timer) => clearInterval(timer))
     observer.value?.disconnect()
 })
 </script>
@@ -125,30 +152,19 @@ onBeforeUnmount(() => {
         </picture>
         <ul
             class="grid grid-cols-2 col-span-2 grid-rows-3 row-start-3 gap-y-8 gap-x-5 mt-7 md:grid-cols-5 md:grid-rows-1 md:my-16 place-items-center">
-            <li class="text-center">
-                <span class="inline-block md:text-5xl font-semibold tabular-nums min-w-[4ch] text-4xl"
-                    data-target-value="30">0</span>
-                <p class="font-medium">Años de experiencia</p>
-            </li>
-            <li class="text-center">
-                <span class="inline-block md:text-5xl font-semibold tabular-nums min-w-[4ch] text-4xl"
-                    data-target-value="60">0</span>
-                <p class="font-medium">Profesionales de la salud</p>
-            </li>
-            <li class="row-start-2 text-center md:row-start-auto">
-                <span class="inline-block md:text-5xl font-semibold tabular-nums min-w-[4ch] text-4xl"
-                    data-target-value="5">0</span>
-                <p class="font-medium">Áreas quirúrgicas</p>
-            </li>
-            <li class="row-start-2 text-center md:row-start-auto">
-                <span class="inline-block md:text-5xl font-semibold tabular-nums min-w-[4ch] text-4xl"
-                    data-target-value="3">0</span>
-                <p class="font-medium">Quirófanos disponibles</p>
-            </li>
-            <li class="col-span-2 row-start-3 text-center md:col-auto md:row-start-auto">
-                <span class="inline-block md:text-5xl font-semibold tabular-nums min-w-[4ch] text-4xl"
-                    data-target-value="15">0</span>
-                <p class="font-medium">Especialidades médicas</p>
+            <li
+                v-for="(counter, index) in counters"
+                :key="counter.label"
+                :ref="(el) => setCounterRef(el, index)"
+                :data-counter-index="index"
+                class="text-center"
+                :class="{
+                    'row-start-2 md:row-start-auto': index === 2 || index === 3,
+                    'col-span-2 row-start-3 md:col-auto md:row-start-auto': index === 4
+                }"
+            >
+                <span class="inline-block md:text-5xl font-semibold tabular-nums min-w-[4ch] text-4xl">{{ counter.value }}+</span>
+                <p class="font-medium">{{ counter.label }}</p>
             </li>
         </ul>
     </section>
