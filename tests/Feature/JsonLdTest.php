@@ -1,5 +1,11 @@
 <?php
 
+use Illuminate\Support\Facades\Artisan;
+
+beforeEach(function () {
+    Artisan::call('content:sync');
+});
+
 /**
  * Extrae el grafo JSON-LD (@graph) del HTML servido por la petición.
  */

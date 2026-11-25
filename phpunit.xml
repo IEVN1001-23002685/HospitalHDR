@@ -19,6 +19,8 @@
     </source>
     <php>
         <env name="APP_ENV" value="testing"/>
+        <env name="APP_URL" value="https://hospitalhdr.com" force="true"/>
+        <server name="APP_URL" value="https://hospitalhdr.com" force="true"/>
         <env name="APP_KEY" value="base64:xpEFW/QnV7hgNFjK3QUMABbGb8MKbpH42kPBGj6YUgI=" force="true"/>
         <server name="APP_KEY" value="base64:xpEFW/QnV7hgNFjK3QUMABbGb8MKbpH42kPBGj6YUgI=" force="true"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
