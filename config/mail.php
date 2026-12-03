@@ -115,4 +115,15 @@ return [
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Contact Form Recipient
+    |--------------------------------------------------------------------------
+    |
+    | Address that receives the messages sent from the public contact form.
+    |
+    */
+
+    'contact_address' => env('CONTACT_EMAIL', 'contabilidad@hospitalhdr.com'),
+
 ];
