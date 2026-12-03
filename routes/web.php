@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DoctorPageController;
 use App\Http\Controllers\LegacyUrlController;
 use Illuminate\Support\Facades\Route;
@@ -53,6 +54,10 @@ Route::view('/terminos-condiciones', 'home.index', [
     'title' => 'Términos y Condiciones | Hospital Dr. Raúl Hernández',
     'description' => 'Términos y condiciones de uso del sitio web del Hospital Dr. Raúl Hernández.',
 ])->name('terminos');
+
+Route::post('/contacto', ContactController::class)
+    ->middleware('throttle:5,1')
+    ->name('contacto.store');
 
 /*
 |--------------------------------------------------------------------------

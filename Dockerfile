@@ -13,9 +13,9 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www
 
-# Crea node_modules ANTES del chown: el volumen anónimo de docker-compose
-# hereda la propiedad del directorio en la imagen. Sin esto, Docker lo crea
-# como root:root y www-data no puede escribir (EACCES).
+# Crea node_modules ANTES del chown: el volumen con nombre de docker-compose
+# (node_modules:/var/www/node_modules) hereda la propiedad del directorio en
+# la imagen. El `npm install` del command rellena ese volumen al arrancar.
 RUN mkdir -p /var/www/node_modules && chown -R www-data:www-data /var/www
 
 RUN git config --global --add safe.directory /var/www

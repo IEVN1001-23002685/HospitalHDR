@@ -179,8 +179,15 @@ jobs:
           REDIS_PASSWORD=null
           REDIS_PORT=6379
 
+          MAIL_MAILER=${{ secrets.MAIL_MAILER || 'smtp' }}
+          MAIL_SCHEME=${{ secrets.MAIL_SCHEME || 'ssl' }}
+          MAIL_HOST=${{ secrets.MAIL_HOST || 'smtp.hostinger.com' }}
+          MAIL_PORT=${{ secrets.MAIL_PORT || '465' }}
+          MAIL_USERNAME=${{ secrets.MAIL_USERNAME || 'hello@hospitalhdr.com' }}
+          MAIL_PASSWORD=${{ secrets.MAIL_PASSWORD }}
           MAIL_FROM_ADDRESS="hello@hospitalhdr.com"
           MAIL_FROM_NAME="Hospital-DR"
+          CONTACT_EMAIL="contabilidad@hospitalhdr.com"
 
           AWS_ACCESS_KEY_ID=
           AWS_SECRET_ACCESS_KEY=

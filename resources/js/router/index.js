@@ -49,6 +49,32 @@ const routes = [
 ]
 
 function scrollBehavior(to, from) {
+    if (to.hash) {
+        return new Promise((resolve) => {
+            let attempts = 0
+            const maxAttempts = 120
+
+            const scrollToHash = () => {
+                const element = document.querySelector(to.hash)
+
+                if (element) {
+                    resolve({ el: element, top: 96, behavior: 'smooth' })
+                    return
+                }
+
+                if (attempts < maxAttempts) {
+                    attempts += 1
+                    requestAnimationFrame(scrollToHash)
+                    return
+                }
+
+                resolve({ top: 0 })
+            }
+
+            requestAnimationFrame(scrollToHash)
+        })
+    }
+
     if (to.name === 'lista' && from.name === 'detalle') {
         return false
     }
