@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import { RouterLink } from 'vue-router';
 
 const menuAbierto = ref(false)
 
@@ -20,8 +21,9 @@ function cerrarMenu() {
                 <img src="/icons/HospitalDrRaulHernadez_horizontal.svg" alt="Logo del Hospital Dr. Raul Hernandez"
                     width="350" height="75">
             </RouterLink>
-            <button @click="toggleMenu" :aria-label="menuAbierto ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'" :aria-expanded="menuAbierto"
-                class="p-2 focus:outline-none text-primary md:hidden">
+            <button @click="toggleMenu"
+                :aria-label="menuAbierto ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'"
+                :aria-expanded="menuAbierto" class="p-2 focus:outline-none text-primary md:hidden">
                 <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-list"
                     viewBox="0 0 16 16">
                     <path fill-rule="evenodd"
@@ -55,10 +57,10 @@ function cerrarMenu() {
                     </RouterLink>
                 </li>
             </ul>
-            <!-- <button
+            <RouterLink to="/quienes-somos#contacto" title="Ir a la sección de contacto" @click="cerrarMenu"
                 class="hidden px-2 py-2 text-sm font-medium bg-gray-100 border-2 border-gray-300 cursor-pointer rounded-4xl md:block">
                 Contáctanos
-            </button> -->
+            </RouterLink>
         </nav>
     </header>
 </template>
