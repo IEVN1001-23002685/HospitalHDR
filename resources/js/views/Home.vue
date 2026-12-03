@@ -45,7 +45,35 @@ const slides = [
     {
         image: '/images/home/acontecimientos/7-octubre-dia-mundial-del-cancer-mama-masculino.webp',
         alt: 'Campaña del Día Mundial del Cáncer de Mama Masculino'
-    }
+    },
+    {
+        image: '/images/home/acontecimientos/14-noviembre-dia-mundial-de-la-diabetes.webp',
+        alt: 'Campaña del Día Mundial de la Diabetes'
+    },
+    {
+        image: '/images/home/acontecimientos/15-noviembre-dia-mundial-sin-alcohol.webp',
+        alt: 'Campaña del Día Mundial sin Alcohol'
+    },
+    {
+        image: '/images/home/acontecimientos/15-noviembre-dia-mundial-en-recuerdo-de-las-victimas-de-los-accidentes-de-trafico.webp',
+        alt: 'Campaña del Día Mundial en Recuerdo de las Víctimas de los Accidentes de Tráfico'
+    },
+    {
+        image: '/images/home/acontecimientos/17-noviembre-dia-mundial-del-nino-prematuro.webp',
+        alt: 'Campaña del Día Mundial del Niño Prematuro'
+    },
+    {
+        image: '/images/home/acontecimientos/19-noviembre-dia-mundial-de-la-vasectomia.webp',
+        alt: 'Campaña del Día Mundial de la Vasectomía'
+    },
+    {
+        image: '/images/home/acontecimientos/19-noviembre-dia-mundial-de-la-lucha-contra-el-abuso-sexual-infantil.webp',
+        alt: 'Campaña del Día Mundial de la Lucha contra el Abuso Sexual Infantil'
+    },
+    {
+        image: '/images/home/acontecimientos/25-noviembre-dia-internacional-de-la-eliminacion-de-la-violencia-contra-la-mujer.webp',
+        alt: 'Campaña del Día Internacional de la Eliminación de la Violencia contra la Mujer'
+    },
 ]
 
 const counters = ref([
